@@ -1,0 +1,30 @@
+name: Send booking alerts
+# Checks every 10 minutes for booking-open alerts that are due and sends them.
+# GitHub may start scheduled runs a few minutes late, so alerts fire 15 minutes early.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: send-alerts
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund --prefix scripts
+      - run: node scripts/send-alerts.mjs
+        env:
+          SUPABASE_URL: https://bymaworjhoweznntzfng.supabase.co
+          VAPID_PUBLIC_KEY: BGcCsLAFQ07KiUkj5ZHNXZG4jwvf8dqZTcyfQqHTBXPXRG7DdS4iegXOGq4UPzNmMOKsgdH7XNlt7E-mUSdQeUA
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          ALERT_FROM_EMAIL: ${{ secrets.ALERT_FROM_EMAIL }}

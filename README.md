@@ -31,6 +31,18 @@ It is a plain website (no build step) that installs on phones from the browser. 
 3. The site appears at `https://<your-username>.github.io/<repo-name>/` within a minute or two.
 4. Back in Supabase, **Authentication > URL Configuration**: set **Site URL** to that address.
 
+### 3. Booking-open alerts (push and email)
+
+1. Supabase > SQL Editor > New query: paste `supabase/notify.sql` and click Run.
+2. GitHub repo > Settings > Secrets and variables > Actions > New repository secret:
+   - `SUPABASE_SERVICE_KEY`: Supabase > Project Settings > API Keys > Secret keys (starts with `sb_secret_`). Never put it in any file.
+   - `VAPID_PRIVATE_KEY`: the private half of the push key pair. The public half is in `config.js`.
+3. Optional, for email: make a free Brevo account, verify a sender address, then add secrets `BREVO_API_KEY` and `ALERT_FROM_EMAIL`.
+4. Actions tab > "Send booking alerts" > Run workflow, to check it runs green.
+
+The workflow runs every 10 minutes and alerts fire 15 minutes before booking opens. GitHub sometimes starts scheduled runs late, so an alert can arrive a little later than that.
+On iPhone, notifications only work after Share > Add to Home Screen and opening the app from there.
+
 ## Good to know
 
 - Free Supabase projects pause after about a week with no activity. Opening the app or the Supabase dashboard counts. If it pauses, click **Restore** in the dashboard; nobody's data is lost. Until then the app still works, with saves kept in the browser.
