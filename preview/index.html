@@ -78,6 +78,7 @@ dt{color:var(--mute)}dd{margin:0}
 .why{border-left:4px solid var(--ball);padding:6px 10px;margin:8px 0;background:light-dark(#fbfde8,#1d2a1a);font-size:15px;border-radius:0 8px 8px 0}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
 .src{font-size:13px;color:var(--mute)}
+.hl{margin:2px 0 4px;font-size:15px;border-left:3px solid var(--ball);padding:2px 0 2px 9px;color:var(--ink)}
 .sum{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 6px;font-size:15px}.sum b{font-weight:700}
 .more summary{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;color:var(--link);font-weight:600;font-size:15px;list-style:none}
 .more summary::-webkit-details-marker{display:none}.more summary::after{content:"▾";margin-left:6px;transition:transform .2s}
@@ -367,13 +368,13 @@ function card(p,open){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),t=trip(p
  return`<article class="card"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>
 <div class="tags">${nx?`<span class="tag tag-date">${esc(nx)}</span>`:""}${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${dTag&&!(dTag==="Weekends"&&/weekend/i.test(p.type))?`<span class="tag">${dTag}</span>`:""}</div>
 <p class="sum">${p.mob?`<span><b>Comes to you</b> · ${esc(p.where)}</span>`:t?`<span><b>${fmtMi(t.mi)} mi</b> · ${esc(t.go)}</span>`:""}${pp&&!/not published|see registration|^varies/i.test(pp)?`<span><b>${esc(pp)}</b></span>`:""}${p.size&&!/not published/i.test(p.size)?`<span>${esc(/^[\d–-]+$/.test(p.size)?p.size+" players":p.size)}</span>`:""}</p>
-<details class="more"${open?" open":""}><summary>Show details</summary>
+<p class="hl">${esc(p.why)}</p>
+<details class="more"><summary>Show details</summary>
 <div class="tags"><span class="tag">${esc(p.type)}</span><span class="tag">NTRP ${lvTxt(p)}</span></div>
 ${p.mob?"":tripHtml(p)}
 <div class="facts"><div class="fact"><span>Session length</span><b>${esc(p.len)}</b></div><div class="fact"><span>Price per lesson</span><b>${esc(p.ppl)}</b></div><div class="fact"><span>Players per class</span><b>${esc(p.size)}</b></div></div>
 ${cl.length?`<ul class="cls">${cl.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul>`:""}
 <dl><dt>Where</dt><dd>${esc(p.where)}</dd><dt>Price</dt><dd>${esc(p.price)}</dd><dt>Details</dt><dd>${esc(p.when)}</dd></dl>
-<div class="why">${esc(p.why)}</div>
 <p class="src">${ST[p.st]} · ${CHECKED} · <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a></p></details>
 <div class="foot">${p.reg?`<a class="reg" href="${esc(p.reg)}" target="_blank" rel="noopener">${esc(p.regT||"Register")} ↗</a>`:`<span class="src">No online sign-up. See details.</span>`}<button class="save" type="button" data-s="${p.id}" aria-pressed="${sv}">${sv?"Saved ✓":"☆ Save"}</button></div></article>`}
 const WE=/\b(sat|sun|weekends?)\b/i,WD=/\b(mon|tue|tues|wed|thu|thur|thurs|fri|weekdays?|monday|tuesday|wednesday|thursday|friday)\b/i,WEw=/\b(saturday|sunday)\b/i;
