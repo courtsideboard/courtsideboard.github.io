@@ -129,7 +129,17 @@ h1{padding-right:170px}@media(max-width:520px){h1{padding-top:44px;padding-right
 .abig{font:600 16px Barlow,sans-serif;min-height:48px;width:100%;border:0;border-radius:12px;background:var(--ball);color:#10203a;cursor:pointer;margin-top:4px}
 .arow{margin:12px 0}.amsg{font-weight:600;color:var(--warn)}.amsg:empty{display:none}.ahint{font-size:14px;color:var(--mute)}
 .danger{color:#c0392b}details{margin:10px 0}summary{cursor:pointer;color:var(--mute)}
-.ft{border-top:1px solid var(--line);padding:16px max(4vw,16px) 40px;color:var(--mute);font-size:14px}.ft p{margin:4px 0}
+.ban{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.ban-in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;background:var(--card);color:var(--ink);border:1.5px solid var(--court);border-radius:16px;padding:12px;box-shadow:0 8px 30px rgba(5,12,24,.28)}
+.ban-in img{border-radius:10px;flex:none}
+.ban-t{flex:1;font-size:14px;line-height:1.35}.ban-t b{display:block;font:700 18px/1.15 "Barlow Condensed",sans-serif;margin-bottom:2px}.ban-t span b{display:inline;font:inherit;font-weight:700}
+.ban-b{display:flex;flex-direction:column;gap:6px;flex:none}
+.ban-go,.ban-x{font:600 14px Barlow,sans-serif;min-height:40px;padding:6px 14px;border-radius:20px;cursor:pointer}
+.ban-go{border:0;background:var(--ball);color:#10203a}.ban-x{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.shi{width:15px;height:15px;vertical-align:-2px}
+kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:light-dark(#f2f6fb,#1a2a44)}
+@media(prefers-reduced-motion:no-preference){.ban:not([hidden]) .ban-in{animation:up .35s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
+.ft{padding-bottom:120px!important;border-top:1px solid var(--line);padding:16px max(4vw,16px) 40px;color:var(--mute);font-size:14px}.ft p{margin:4px 0}
 .nw{white-space:nowrap}
 @media(max-width:600px){.day{grid-template-columns:58px minmax(0,1fr)}.dt{font-size:24px}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.card,.day{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
@@ -155,7 +165,8 @@ h1{padding-right:170px}@media(max-width:520px){h1{padding-top:44px;padding-right
 </div>
 </header>
 <main><div class="wrap" id="view"></div></main>
-<footer class="ft"><div class="wrap"><p>Every listing was checked on the club's own website. Confirm prices and times with the club before you pay. <button class="lnk" type="button" id="installBtn">Install on your phone</button></p><p id="installHelp" hidden>On iPhone, open this page in Safari, tap the Share button, then Add to Home Screen. On Android, open the Chrome menu and tap Install app or Add to Home screen.</p><p>Town search by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p></div></footer>
+<footer class="ft"><div class="wrap"><p>Every listing was checked on the club's own website. Confirm prices and times with the club before you pay. <button class="lnk" type="button" id="installBtn">Install on your phone</button></p><p>Town search by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p></div></footer>
+<div id="instBan" class="ban" role="region" aria-label="Add Courtside Board to your phone" hidden><div class="ban-in"><img src="icons/icon-192.png" alt="" width="44" height="44"><div class="ban-t"><b id="banH">Add Courtside Board to your home screen</b><span id="banP"></span></div><div class="ban-b"><button type="button" class="ban-go" id="banGo" hidden>Install</button><button type="button" class="ban-x" id="banX">Not now</button></div></div></div>
 <div id="acctSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="acctH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="acctH" class="ah">Your account</h2><div id="acctBody"></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Class details" hidden><div class="sheet-in"><button class="x" type="button" aria-label="Close">✕ Close</button><div id="sheetBody"></div></div></div>
 <script src="vendor/supabase.js"></script>
@@ -456,8 +467,24 @@ async function onUser(u,out){me=u;acctUI();
 if(sb){acctUI();let last;sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?ses.user:null;if(ev!=="SIGNED_OUT"&&(u?u.id:null)===(last?last.id:null))return;last=u;setTimeout(()=>onUser(u,ev==="SIGNED_OUT"),0)})}
 document.getElementById("shareBtn").addEventListener("click",async()=>{const url=location.origin+location.pathname,d={title:"Courtside Board",text:"Adult tennis clinics and camps by level, with a weekly calendar",url};
  try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(url);msg.textContent="Link copied. Paste it to your friends."}}catch(e){}});
-let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e});
-document.getElementById("installBtn").addEventListener("click",async()=>{if(instEv){instEv.prompt();instEv=null}else document.getElementById("installHelp").hidden=false});
+let instEv=null;
+const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua),isMac=/Mac/.test(navigator.platform||ua);
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ban=document.getElementById("instBan"),banP=document.getElementById("banP"),banH=document.getElementById("banH"),banGo=document.getElementById("banGo"),banX=document.getElementById("banX");
+function banText(){
+ if(instEv){banH.textContent="Install Courtside Board";banP.textContent="Opens like an app from your home screen, with your saved classes one tap away.";banGo.hidden=false;banX.textContent="Not now";return}
+ banGo.hidden=true;
+ if(isIOS){banH.textContent="Add it to your home screen";banP.innerHTML=`Tap <b>Share</b> <svg class="shi" viewBox="0 0 20 20" aria-label="Share icon"><path d="M10 2v11M6 6l4-4 4 4M4 10v7h12v-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> ${/CriOS|FxiOS|EdgiOS/.test(ua)?"next to the address bar":"in Safari (it may be inside the <b>⋯</b> menu)"}, then <b>Add to Home Screen</b>.`;banX.textContent="Got it";return}
+ if(isAnd){banH.textContent="Add it to your home screen";banP.innerHTML="Open your browser menu <b>⋮</b>, then tap <b>Add to Home screen</b> or <b>Install app</b>.";banX.textContent="Got it";return}
+ banH.textContent="Bookmark Courtside Board";banP.innerHTML=`Press <kbd>${isMac?"⌘":"Ctrl"}</kbd> + <kbd>D</kbd> so you can find this week's classes fast.`;banX.textContent="Got it"}
+function showBan(){if(standalone())return;const until=+ls.get("cb.banUntil",0);if(until&&Date.now()<until)return;banText();ban.hidden=false}
+function hideBan(days){ban.hidden=true;ls.set("cb.banUntil",days?Date.now()+days*864e5:8.64e15)}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;if(!ban.hidden)banText()});
+addEventListener("appinstalled",()=>hideBan(0));
+banGo.addEventListener("click",async()=>{if(!instEv)return;instEv.prompt();try{const c=await instEv.userChoice;hideBan(c&&c.outcome==="accepted"?0:14)}catch(e){hideBan(14)}instEv=null});
+banX.addEventListener("click",()=>hideBan(banX.textContent==="Not now"?14:60));
+setTimeout(showBan,1200);
+document.getElementById("installBtn").addEventListener("click",async()=>{if(instEv){instEv.prompt();instEv=null}else{ls.set("cb.banUntil",0);banText();ban.hidden=false}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!acctSheet.hidden)closeAcct()});
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
