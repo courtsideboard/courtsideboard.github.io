@@ -124,7 +124,12 @@ dt{color:var(--mute)}dd{margin:0}
 .sh-when{font:700 22px/1.2 "Barlow Condensed",sans-serif;margin:8px 0 12px;padding-right:110px}
 .acct{position:absolute;top:0;right:0;display:flex;gap:6px;z-index:2}
 .abtn{font:600 14px Barlow,sans-serif;min-height:40px;padding:6px 12px;border-radius:20px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-h1{padding-right:170px}@media(max-width:520px){h1{padding-top:44px;padding-right:0}}
+h1{padding-right:260px}@media(max-width:620px){h1{padding-top:46px;padding-right:0}}
+.fbn{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--ball);color:#10203a;font-size:12px;line-height:18px}
+#fbForm textarea{width:100%;min-height:130px;font:16px/1.4 Barlow,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px;resize:vertical}
+#fbForm label{display:block;font-weight:600;margin:0 0 10px}#fbForm input{display:block;width:100%;margin-top:4px}
+.fbi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ball);border-radius:10px;padding:10px 12px;margin:0 0 8px}.fbi.done{border-left-color:var(--line);opacity:.75}
+.fbi p{margin:4px 0;white-space:pre-wrap}.fbi small{color:var(--mute);display:block}.fbi .arow2{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .ovl{position:fixed;inset:0;z-index:20;background:rgba(5,12,24,.6);display:flex;align-items:flex-end;justify-content:center}
 @media(min-width:700px){.ovl{align-items:center}}
 .ah{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:8px 0 12px}
@@ -156,7 +161,7 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 <header>
 <svg class="lines" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><rect x="20" y="20" width="360" height="160"/><line x1="20" y1="40" x2="380" y2="40"/><line x1="20" y1="160" x2="380" y2="160"/><line x1="200" y1="20" x2="200" y2="180" stroke-width="3"/><line x1="110" y1="40" x2="110" y2="160"/><line x1="290" y1="40" x2="290" y2="160"/><line x1="110" y1="100" x2="290" y2="100"/></g></svg>
 <div class="wrap">
-<div class="acct" id="acct"><button class="abtn" type="button" id="shareBtn">Share</button><button class="abtn" type="button" id="acctBtn" hidden>Sign in</button></div>
+<div class="acct" id="acct"><button class="abtn" type="button" id="fbBtn">Feedback<span class="fbn" id="fbN" hidden></span></button><button class="abtn" type="button" id="shareBtn">Share</button><button class="abtn" type="button" id="acctBtn" hidden>Sign in</button></div>
 <h1><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#dcef3a"/><path d="M4 7c6 3 6 13 0 16M26 7c-6 3-6 13 0 16" stroke="#fff" stroke-width="2" fill="none"/></svg>Courtside Board</h1>
 <p class="sub">Adult clinics, coaches and camps in Evanston near Northwestern, North Jersey, Philadelphia and San Francisco, plus the best-value camps across the US.</p>
 <div class="filters">
@@ -174,6 +179,7 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 <main><div class="wrap" id="view"></div></main>
 <footer class="ft"><div class="wrap"><p>Every listing was checked on the club's own website. Confirm prices and times with the club before you pay. <button class="lnk" type="button" id="installBtn">Install on your phone</button></p><p>Town search by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p></div></footer>
 <div id="instBan" class="ban" role="region" aria-label="Add Courtside Board to your phone" hidden><div class="ban-in"><img src="../icons/icon-192.png" alt="" width="44" height="44"><div class="ban-t"><b id="banH">Add Courtside Board to your home screen</b><span id="banP"></span></div><div class="ban-b"><button type="button" class="ban-go" id="banGo" hidden>Install</button><button type="button" class="ban-x" id="banX">Not now</button></div></div></div>
+<div id="fbSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="fbH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="fbH" class="ah">Feedback</h2><div id="fbBody"></div></div></div>
 <div id="acctSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="acctH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="acctH" class="ah">Your account</h2><div id="acctBody"></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Class details" hidden><div class="sheet-in"><button class="x" type="button" aria-label="Close">✕ Close</button><div id="sheetBody"></div></div></div>
 <script src="../vendor/supabase.js"></script>
@@ -524,13 +530,41 @@ acctSheet.addEventListener("submit",async e=>{e.preventDefault();const F=new For
  let r;if(amode==="up")r=await sb.auth.signUp({email,password:pw,options:{data:{name:String(F.get("name")||"").trim().slice(0,40)}}});else r=await sb.auth.signInWithPassword({email,password:pw});
  if(r.error){amsg=/invalid login/i.test(r.error.message)?"Email or password is wrong.":/already registered/i.test(r.error.message)?"That email already has an account. Sign in instead.":r.error.message;acctUI();return}
  if(amode==="up"&&!r.data.session){amsg="Account created. Check your email to confirm it, then sign in.";amode="in";acctUI();return}});
-async function onUser(u,out){me=u;acctUI();
+async function onUser(u,out){me=u;acctUI();checkAdmin();
  if(!u){dbRef=null;if(out){S.saved=new Set();S.booked=new Set();ls.set("cb.saved",[]);ls.set("cb.booked",[]);render()}return}
  try{const{data,error}=await sb.from("prefs").select("*").eq("user_id",u.id).maybeSingle();if(error)throw error;
   applyRemote(data);baseUI();render();
   dbRef={set:d=>sb.from("prefs").upsert({user_id:u.id,...d,updated_at:new Date().toISOString()}).then(r=>{if(r.error)throw r.error})};persist();
   if(!acctSheet.hidden)closeAcct()}catch(err){amsg="Signed in, but your saved data couldn't load. Try again later.";acctUI()}}
 if(sb){acctUI();let last;sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?ses.user:null;if(ev!=="SIGNED_OUT"&&(u?u.id:null)===(last?last.id:null))return;last=u;setTimeout(()=>onUser(u,ev==="SIGNED_OUT"),0)})}
+const fbSheet=document.getElementById("fbSheet"),fbBody=document.getElementById("fbBody"),fbN=document.getElementById("fbN");
+let isAdmin=false,fbTab="send",fbList=[],fbShow="open",fbMsg="";
+async function checkAdmin(){isAdmin=false;if(!sb||!me)return fbBadge();try{const{data}=await sb.from("admins").select("user_id").eq("user_id",me.id).maybeSingle();isAdmin=!!data;if(isAdmin)await loadFb()}catch(e){}fbBadge()}
+async function loadFb(){const{data,error}=await sb.from("feedback").select("*").order("created_at",{ascending:false}).limit(300);if(!error)fbList=data||[]}
+function fbBadge(){const n=fbList.filter(x=>x.status==="open").length;fbN.hidden=!(isAdmin&&n);fbN.textContent=n}
+function fbUI(){const tabs=isAdmin?`<div class="atabs" role="tablist"><button type="button" role="tab" aria-selected="${fbTab==="send"}" data-ft="send">Send feedback</button><button type="button" role="tab" aria-selected="${fbTab==="inbox"}" data-ft="inbox">Inbox (${fbList.filter(x=>x.status==="open").length} open)</button></div>`:"";
+ if(fbTab==="inbox"&&isAdmin){const L=fbList.filter(x=>fbShow==="all"||x.status===fbShow);
+  fbBody.innerHTML=tabs+`<div class="arow2" style="display:flex;gap:6px;margin-bottom:10px">${[["open","Open"],["resolved","Resolved"],["all","All"]].map(o=>`<button class="chip" type="button" data-fs="${o[0]}" aria-pressed="${fbShow===o[0]}">${o[1]}</button>`).join("")}</div>`+
+  (L.length?L.map(x=>`<div class="fbi${x.status==="resolved"?" done":""}"><small>${esc(new Date(x.created_at).toLocaleString())} · ${esc(x.email||"no email")}${x.page?" · "+esc(x.page):""}</small><p>${esc(x.message)}</p>${x.note?`<small>Note: ${esc(x.note)}</small>`:""}${x.status==="resolved"&&x.resolved_at?`<small>Resolved ${esc(new Date(x.resolved_at).toLocaleDateString())}</small>`:""}<div class="arow2">${x.status==="open"?`<button class="chip" type="button" data-fr="${x.id}">Mark resolved</button>`:`<button class="chip" type="button" data-fo="${x.id}">Reopen</button>`}</div></div>`).join(""):`<p class="ahint">Nothing here.</p>`);return}
+ fbBody.innerHTML=tabs+`<form id="fbForm" novalidate><label>What should we fix or add? <textarea name="msg" maxlength="2000" required placeholder="A wrong time, a club we missed, an idea…"></textarea></label><label>Your email (optional, so we can reply) <input name="email" type="email" autocomplete="email" maxlength="200" value="${esc(me?me.email:"")}"></label><button class="abig" type="submit">Send feedback</button></form><p class="amsg" aria-live="polite">${esc(fbMsg)}</p>`}
+function openFb(){fbMsg="";fbUI();fbSheet.hidden=false;document.body.style.overflow="hidden";fbSheet.querySelector("textarea,button[data-ft]")?.focus()}
+function closeFb(){fbSheet.hidden=true;document.body.style.overflow="";document.getElementById("fbBtn").focus()}
+document.getElementById("fbBtn").addEventListener("click",async()=>{if(isAdmin){await loadFb();fbBadge()}openFb()});
+fbSheet.addEventListener("click",async e=>{if(e.target===fbSheet||e.target.closest("[data-close]"))return closeFb();
+ const t=e.target.closest("[data-ft]");if(t){fbTab=t.dataset.ft;fbMsg="";if(fbTab==="inbox")await loadFb();fbUI();return}
+ const fs=e.target.closest("[data-fs]");if(fs){fbShow=fs.dataset.fs;fbUI();return}
+ const r=e.target.closest("[data-fr],[data-fo]");if(r){const id=r.dataset.fr||r.dataset.fo,res=!!r.dataset.fr;let note=null;
+  if(res){const n=prompt("Optional note on how it was resolved:","");if(n===null)return;note=n.trim().slice(0,1000)||null}
+  const{error}=await sb.from("feedback").update(res?{status:"resolved",resolved_at:new Date().toISOString(),note}:{status:"open",resolved_at:null}).eq("id",id);
+  if(!error){await loadFb();fbBadge()}fbUI()}});
+fbSheet.addEventListener("submit",async e=>{e.preventDefault();const F=new FormData(e.target),m=String(F.get("msg")||"").trim(),em=String(F.get("email")||"").trim();
+ if(!m){fbMsg="Write a short note first.";return fbUI()}if(em&&!/^\S+@\S+\.\S+$/.test(em)){fbMsg="That email doesn't look right.";return fbUI()}
+ if(!sb){location.href="https://github.com/quweining518/courtside-board/issues/new?title="+encodeURIComponent("Feedback")+"&body="+encodeURIComponent(m);return}
+ const b=e.target.querySelector("button[type=submit]");b.disabled=true;b.textContent="Sending…";
+ const{error}=await sb.from("feedback").insert({message:m.slice(0,2000),email:em||null,user_id:me?me.id:null,page:(location.pathname+location.hash).slice(0,200)});
+ if(error){fbMsg="Couldn't send. Please try again.";fbUI();return}
+ fbMsg="";fbBody.innerHTML=`<p><b>Thanks!</b> Your feedback was sent${em?" and we can reply by email":""}.</p><button class="abig" type="button" data-close>Close</button>`;if(isAdmin){await loadFb();fbBadge()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!fbSheet.hidden)closeFb()});
 document.getElementById("shareBtn").addEventListener("click",async()=>{const url=location.origin+location.pathname,d={title:"Courtside Board",text:"Adult tennis clinics and camps by level, with a weekly calendar",url};
  try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(url);msg.textContent="Link copied. Paste it to your friends."}}catch(e){}});
 let instEv=null;
