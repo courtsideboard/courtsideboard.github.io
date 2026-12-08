@@ -78,6 +78,7 @@ dt{color:var(--mute)}dd{margin:0}
 .why{border-left:4px solid var(--ball);padding:6px 10px;margin:8px 0;background:light-dark(#fbfde8,#1d2a1a);font-size:15px;border-radius:0 8px 8px 0}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
 .src{font-size:13px;color:var(--mute)}
+.ics{font-size:14px;margin:0 0 2px;min-height:32px}
 .hl{margin:2px 0 4px;font-size:15px;border-left:3px solid var(--ball);padding:2px 0 2px 9px;color:var(--ink)}
 .sum{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 6px;font-size:15px}.sum b{font-weight:700}
 .more summary{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;color:var(--link);font-weight:600;font-size:15px;list-style:none}
@@ -368,7 +369,7 @@ function card(p,open){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),t=trip(p
  return`<article class="card"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>
 <div class="tags">${nx?`<span class="tag tag-date">${esc(nx)}</span>`:""}${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${dTag&&!(dTag==="Weekends"&&/weekend/i.test(p.type))?`<span class="tag">${dTag}</span>`:""}</div>
 <p class="sum">${p.mob?`<span><b>Comes to you</b> · ${esc(p.where)}</span>`:t?`<span><b>${fmtMi(t.mi)} mi</b> · ${esc(t.go)}</span>`:""}${pp&&!/not published|see registration|^varies/i.test(pp)?`<span><b>${esc(pp)}</b></span>`:""}${p.size&&!/not published/i.test(p.size)?`<span>${esc(/^[\d–-]+$/.test(p.size)?p.size+" players":p.size)}</span>`:""}</p>
-<p class="hl">${esc(p.why)}</p>
+<p class="hl">${esc(p.why)}</p>${nextEv(p)?`<button class="lnk ics" type="button" data-ics="${p.id}">🔔 Add dates to my calendar</button>`:""}
 <details class="more"><summary>Show details</summary>
 <div class="tags"><span class="tag">${esc(p.type)}</span><span class="tag">NTRP ${lvTxt(p)}</span></div>
 ${p.mob?"":tripHtml(p)}
@@ -390,7 +391,7 @@ function sortList(L){const rk={good:0,stretch:1,low:2},D=p=>dist(p)??1e9;
  else if(S.sort==="fit")L.sort((a,b)=>rk[(fit(a)||["good"])[0]]-rk[(fit(b)||["good"])[0]]||D(a)-D(b));
  else L.sort((a,b)=>D(a)-D(b));return L}
 function programs(saved){
- if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));return bookedList()+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(card).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
+ if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return bookedList()+(nD?`<p class="note"><button class="chip" type="button" data-icsall>🔔 Add all ${nD} saved program${nD===1?"'s":"s'"} dates to my calendar</button></p>`:"")+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(card).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
  const L=sortList(P.filter(p=>okLvl(p)&&okDay(p)&&okDist(p)));
  const far=P.filter(p=>okLvl(p)&&okDay(p)&&!okDist(p)).length,off=P.filter(p=>!okLvl(p)).length,offD=P.filter(p=>okLvl(p)&&!okDay(p)).length;
  let n=`${L.length} program${L.length===1?"":"s"} within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}`;
@@ -446,6 +447,17 @@ function bookedList(){const L=[...S.booked].map(k=>{const q=k.split("|"),p=P.fin
   return{k,s:q[4]==="*"?"0"+q[1]:q[4],t:`${when}, ${tRange(q[2],(WK[p.id]?.x.find(x=>x[2]===q[2]&&x[4]===q[3])||[])[3])} · ${esc(SH[p.id]||p.o)} · ${esc(q[3])}`}}).filter(Boolean).sort((a,b)=>a.s<b.s?-1:1);
  if(!L.length)return"";
  return`<h2 class="bkh">Booked classes</h2><ul class="bkl">${L.map(x=>`<li><span>${x.t}</span><button class="lnk" type="button" data-ub="${esc(x.k)}">Unbook</button></li>`).join("")}</ul><h2 class="bkh">Saved programs</h2>`}
+function icsFor(ps){const pad=n=>String(n).padStart(2,"0"),dt=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),now=new Date(),st=now.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",tx=t=>String(t).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
+ const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Courtside Board//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+ for(const p of ps)(p.ev||[]).forEach((e,i)=>{const a=ld(e[0]),b=e[1]?ld(e[1]):a;if(b<TODAY)return;const span=(b-a)/864e5,lab=e[2]||p.n,reg=/regist/i.test(lab);
+  const one=span>4||span===0,end=new Date(one?a:b);end.setDate(end.getDate()+1);
+  L.push("BEGIN:VEVENT","UID:"+p.id+"-"+e[0]+"-"+i+"@courtside-board","DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+dt(a),"DTEND;VALUE=DATE:"+dt(end),
+   "SUMMARY:"+tx((reg?"🎾 ":"🎾 Starts: ")+lab),"DESCRIPTION:"+tx(p.o+". "+(p.reg?"Sign up: "+p.reg:"Details: "+p.src)),"URL:"+(p.reg||p.src),
+   "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+tx(lab+" tomorrow"),"TRIGGER:-PT15H","END:VALARM",
+   "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+tx(lab+" today"),"TRIGGER:PT9H","END:VALARM","END:VEVENT")});
+ L.push("END:VCALENDAR");return L.join("\r\n")}
+function dlIcs(ps,name){const n=ps.reduce((k,p)=>k+(p.ev||[]).filter(e=>(e[1]?ld(e[1]):ld(e[0]))>=TODAY).length,0);if(!n){msg.textContent="No upcoming dates to add yet.";return}
+ const url=URL.createObjectURL(new Blob([icsFor(ps)],{type:"text/calendar"})),a=document.createElement("a");a.href=url;a.download=name+".ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 function closeSheet(){sheet.hidden=true;document.body.style.overflow="";if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
 function levels(){const on={beg:[0],ab:[1,2],int:[2,3],adv:[4]}[S.lvl]||[];
  const rs=[["2.0","new player"],["2.5","rallies slowly"],["3.0","consistent at medium pace"],["3.5","directs the ball"],["4.0","dependable, plans points"]];
@@ -493,11 +505,14 @@ dySel.addEventListener("change",()=>{S.dys=dySel.value;persist();render()});
 view.addEventListener("change",e=>{if(e.target.id==="cv"){S.cv=e.target.value;persist();render()}});
 view.addEventListener("click",e=>{if(e.target.closest("[data-more]")){S.maxd="0";persist();render();return}
  const w=e.target.closest("[data-w]");if(w){wkOff=w.dataset.w==="0"?0:wkOff+ +w.dataset.w;render();return}
+ const ic=e.target.closest("[data-ics]");if(ic){const p=P.find(x=>x.id===ic.dataset.ics);if(p)dlIcs([p],"courtside-"+p.id);return}
+ if(e.target.closest("[data-icsall]")){dlIcs(P.filter(p=>S.saved.has(p.id)),"courtside-saved");return}
  const ub=e.target.closest("[data-ub]");if(ub){S.booked.delete(ub.dataset.ub);persist();render();return}
  const ci=e.target.closest(".ci");if(ci){openSheet(ci);return}
  const s=e.target.closest("[data-s]");if(s){const id=s.dataset.s;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();render()}});
 sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest(".x"))return closeSheet();
  const bk=e.target.closest("[data-bk]");if(bk)return setBk(bk.dataset.bk);
+ const ic=e.target.closest("[data-ics]");if(ic){const p=P.find(x=>x.id===ic.dataset.ics);if(p)dlIcs([p],"courtside-"+p.id);return}
  const s=e.target.closest("[data-s]");if(s){const id=s.dataset.s;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();const on=S.saved.has(id);s.setAttribute("aria-pressed",on);s.textContent=on?"Saved ✓":"☆ Save";render()}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet()});
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});
