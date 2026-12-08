@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PREVIEW · Courtside Board · adult tennis clinics and camps</title>
+<meta name="description" content="Adult tennis clinics, lessons and camps near Northwestern (Evanston), in North Jersey and across the US, by level, with a weekly calendar, bookings and saved lists.">
+<meta name="theme-color" content="#1f5aa6">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Courtside">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a friendly club noticeboard, brisk and practical, every fact with its source.
+   IDEA: the order-of-play sheet pinned outside a tennis club desk.
+   PICTURE: the board itself, large hanging dates down a court-blue band with white lines.
+   COLOUR and TYPE: hard-court blue dominant, white lines, optic-yellow accent; Barlow Condensed for heads, Barlow for text.
+   LAYOUT: compact header with level and home base, tab row, then one column of cards up to 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0d1726);--card:light-dark(#fff,#15233a);--ink:light-dark(#0f1a2b,#e9eef6);--mute:light-dark(#566479,#9fb0c8);--line:light-dark(#dbe3ee,#24364f);--court:#1f5aa6;--link:light-dark(#1f5aa6,#8fb7ef);--ball:#dcef3a;--warn:light-dark(#9a5b00,#f2b75a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+header{background:var(--court);color:#fff;position:relative;overflow:hidden;padding:20px max(4vw,16px) 0}
+header svg.lines{position:absolute;inset:0;width:100%;height:100%;opacity:.2;pointer-events:none}
+.wrap{max-width:760px;margin:0 auto;position:relative}
+h1{font:700 clamp(32px,7vw,46px)/1.05 "Barlow Condensed",sans-serif;margin:0;display:flex;align-items:center;gap:12px}
+h1 svg{width:30px;height:30px;flex:none}
+.sub{margin:6px 0 12px;color:#dbe6f7;font-size:15px}
+[hidden]{display:none!important}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.f span{display:block;font:600 13px Barlow,sans-serif;color:#cfdcf2;margin:0 0 4px}
+.f select{width:100%;border-color:transparent}
+#townF{display:flex;gap:6px;margin:0 0 10px}#townF input{flex:1}
+#townF button{font:600 15px Barlow,sans-serif;min-height:44px;border-radius:10px;border:0;background:var(--ball);color:#10203a;padding:8px 14px;cursor:pointer}
+.msg{font-size:14px;color:#e7eefb;margin:0 0 10px}.msg:empty{display:none}
+@media(max-width:700px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+nav{display:flex;gap:2px;overflow-x:auto;margin:0 calc(-1*max(4vw,16px));padding:0 max(4vw,16px)}
+nav a{flex:none;text-decoration:none;font:600 17px "Barlow Condensed",sans-serif;padding:12px 14px;color:#cfdcf2;border-bottom:4px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:#fff;border-color:var(--ball)}
+main{padding:18px max(4vw,16px) 60px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.chip{font:600 14px Barlow,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:8px 12px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--court);color:#fff;border-color:var(--court)}
+select,input{font:16px Barlow,sans-serif;min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px}
+#q{flex:1 1 200px}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.day{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dt{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--link);text-align:right;white-space:nowrap}
+.dt small{display:block;font:600 13px Barlow,sans-serif;color:var(--mute);margin-top:4px;white-space:normal}
+.ev b{font:600 19px/1.2 "Barlow Condensed",sans-serif;display:block}
+.ev p{margin:2px 0;color:var(--mute);font-size:15px}
+.month{font:700 22px "Barlow Condensed",sans-serif;margin:22px 0 2px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h3{font:600 22px/1.15 "Barlow Condensed",sans-serif;margin:0 0 2px}
+.org{color:var(--mute);font-size:14px;margin:0 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:12px;background:light-dark(#eaf1fb,#1d3150);white-space:nowrap}
+.fit-good{background:var(--ball);color:#10203a}
+.fit-stretch{background:light-dark(#fff1d6,#4a3510);color:var(--warn)}
+.fit-low{background:light-dark(#eee,#2a3445);color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.fact{background:light-dark(#f2f6fb,#1a2a44);border-radius:10px;padding:8px 10px}
+.fact span{display:block;font-size:13px;color:var(--mute)}
+.fact b{font-weight:600;font-size:15px}
+dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;margin:6px 0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.tag-date{background:var(--court);color:#fff}
+.lnk{font:inherit;color:var(--link);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:24px}
+.trip{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:8px 0;margin:8px 0;font-size:15px}
+.trip .mi{font:700 22px "Barlow Condensed",sans-serif}
+.trip .go{font-weight:600}
+.trip small{color:var(--mute);font-size:13px;flex-basis:100%}
+.cls{margin:6px 0 4px;padding-left:18px;font-size:15px}.cls li{margin:3px 0}
+.why{border-left:4px solid var(--ball);padding:6px 10px;margin:8px 0;background:light-dark(#fbfde8,#1d2a1a);font-size:15px;border-radius:0 8px 8px 0}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+.src{font-size:13px;color:var(--mute)}
+.sum{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 6px;font-size:15px}.sum b{font-weight:700}
+.more summary{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;color:var(--link);font-weight:600;font-size:15px;list-style:none}
+.more summary::-webkit-details-marker{display:none}.more summary::after{content:"▾";margin-left:6px;transition:transform .2s}
+.more[open] summary::after{transform:rotate(180deg)}.more[open] summary{font-size:0}.more[open] summary::before{content:"Hide details";font-size:15px}
+.more .trip{margin-top:4px}
+.reg{font:600 15px Barlow,sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:22px;background:var(--court);color:#fff;text-decoration:none}
+.reg:focus-visible,.reg:hover{filter:brightness(1.12)}
+.save{font:600 15px Barlow,sans-serif;min-height:44px;padding:8px 18px;border-radius:22px;border:1.5px solid var(--court);background:transparent;color:var(--link);cursor:pointer}
+.save[aria-pressed=true]{background:var(--court);color:#fff}
+.note{font-size:14px;color:var(--mute);margin:8px 0 16px}
+.empty{padding:30px 10px;text-align:center;color:var(--mute)}
+.lv h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:24px 0 6px}
+.lv ul{padding-left:20px;margin:6px 0}.lv li{margin:4px 0}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 4px}
+.rung{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 4px;text-align:center;font:600 17px "Barlow Condensed",sans-serif}
+.rung.on{background:var(--ball);color:#10203a;border-color:var(--ball)}
+.rung small{display:block;font:500 12px Barlow,sans-serif}
+.wrap.wide{max-width:1280px}
+.wkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.wkbar h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 auto 0 0;flex:1 1 100%}
+@media(min-width:700px){.wkbar h2{flex:1 1 auto}}
+.week{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.week{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
+@media(min-width:640px) and (max-width:999px){.week{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dcol{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.dcol h3{font:700 20px/1 "Barlow Condensed",sans-serif;margin:2px 2px 8px;display:flex;justify-content:space-between;align-items:center}
+.dcol.today{border:2px solid var(--court)}.dcol.today h3 small{font:600 12px Barlow,sans-serif;background:var(--ball);color:#10203a;padding:2px 8px;border-radius:10px}
+.ci{display:block;width:100%;text-align:left;font:14px/1.3 Barlow,sans-serif;background:light-dark(#f2f6fb,#1a2a44);color:var(--ink);border:0;border-left:4px solid var(--court);border-radius:8px;padding:6px 8px;margin:0 0 6px;cursor:pointer;min-height:44px}
+.ci:hover{background:light-dark(#e3ecf8,#22365a)}
+.ci .tm{display:block;font-weight:600;color:var(--link)}.ci b{display:block;font-weight:600}.ci .lb{display:block}.ci small{display:block;color:var(--mute);font-size:12px}
+.ci-camp,.ci-start{border-left-color:var(--ball)}.ci-dl{border-left-color:var(--warn)}
+.none{color:var(--mute);font-size:14px;margin:4px 2px}
+.ci-bk{border-left-color:var(--ball);background:light-dark(#f6fbd0,#2a3a1a);box-shadow:inset 0 0 0 1.5px var(--ball)}
+.bkd{display:inline-block;margin-top:3px;font-size:12px;font-weight:700;background:var(--ball);color:#10203a;padding:1px 8px;border-radius:10px}
+.cvl{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
+.bkbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.bkbox.on{border-color:var(--ball);box-shadow:inset 4px 0 0 var(--ball)}
+.bkh{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:8px 0 8px}
+.bkl{list-style:none;padding:0;margin:0 0 18px}.bkl li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ball);border-radius:10px;padding:8px 12px;margin-bottom:6px;font-size:15px}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(5,12,24,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--bg);width:100%;max-width:760px;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px 14px 20px}
+@media(min-width:700px){#sheet{align-items:center}.sheet-in{border-radius:16px}}
+.x{font:600 15px Barlow,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;float:right}
+.sh-when{font:700 22px/1.2 "Barlow Condensed",sans-serif;margin:8px 0 12px;padding-right:110px}
+.acct{position:absolute;top:0;right:0;display:flex;gap:6px;z-index:2}
+.abtn{font:600 14px Barlow,sans-serif;min-height:40px;padding:6px 12px;border-radius:20px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h1{padding-right:170px}@media(max-width:520px){h1{padding-top:44px;padding-right:0}}
+.ovl{position:fixed;inset:0;z-index:20;background:rgba(5,12,24,.6);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.ovl{align-items:center}}
+.ah{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:8px 0 12px}
+.atabs{display:flex;gap:6px;margin-bottom:12px}.atabs button{flex:1;font:600 16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.atabs button[aria-selected=true]{background:var(--court);color:#fff;border-color:var(--court)}
+#aform label{display:block;font-weight:600;margin:0 0 10px}#aform input{display:block;width:100%;margin-top:4px}
+.abig{font:600 16px Barlow,sans-serif;min-height:48px;width:100%;border:0;border-radius:12px;background:var(--ball);color:#10203a;cursor:pointer;margin-top:4px}
+.arow{margin:12px 0}.amsg{font-weight:600;color:var(--warn)}.amsg:empty{display:none}.ahint{font-size:14px;color:var(--mute)}
+.danger{color:#c0392b}details{margin:10px 0}summary{cursor:pointer;color:var(--mute)}
+.ban{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.ban-in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;background:var(--card);color:var(--ink);border:1.5px solid var(--court);border-radius:16px;padding:12px;box-shadow:0 8px 30px rgba(5,12,24,.28)}
+.ban-in img{border-radius:10px;flex:none}
+.ban-t{flex:1;font-size:14px;line-height:1.35}.ban-t b{display:block;font:700 18px/1.15 "Barlow Condensed",sans-serif;margin-bottom:2px}.ban-t span b{display:inline;font:inherit;font-weight:700}
+.ban-b{display:flex;flex-direction:column;gap:6px;flex:none}
+.ban-go,.ban-x{font:600 14px Barlow,sans-serif;min-height:40px;padding:6px 14px;border-radius:20px;cursor:pointer}
+.ban-go{border:0;background:var(--ball);color:#10203a}.ban-x{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.shi{width:15px;height:15px;vertical-align:-2px}
+kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:light-dark(#f2f6fb,#1a2a44)}
+@media(prefers-reduced-motion:no-preference){.ban:not([hidden]) .ban-in{animation:up .35s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
+.ft{padding-bottom:120px!important;border-top:1px solid var(--line);padding:16px max(4vw,16px) 40px;color:var(--mute);font-size:14px}.ft p{margin:4px 0}
+.pv{background:#dcef3a;color:#10203a;font:700 14px Barlow,sans-serif;text-align:center;padding:6px 10px}.pv a{color:#10203a}
+.nw{white-space:nowrap}
+@media(max-width:600px){.day{grid-template-columns:58px minmax(0,1fr)}.dt{font-size:24px}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card,.day{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="pv" role="note">PREVIEW · changes here are not live yet · <a href="../">Open the live site</a></div>
+<header>
+<svg class="lines" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><rect x="20" y="20" width="360" height="160"/><line x1="20" y1="40" x2="380" y2="40"/><line x1="20" y1="160" x2="380" y2="160"/><line x1="200" y1="20" x2="200" y2="180" stroke-width="3"/><line x1="110" y1="40" x2="110" y2="160"/><line x1="290" y1="40" x2="290" y2="160"/><line x1="110" y1="100" x2="290" y2="100"/></g></svg>
+<div class="wrap">
+<div class="acct" id="acct"><button class="abtn" type="button" id="shareBtn">Share</button><button class="abtn" type="button" id="acctBtn" hidden>Sign in</button></div>
+<h1><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#dcef3a"/><path d="M4 7c6 3 6 13 0 16M26 7c-6 3-6 13 0 16" stroke="#fff" stroke-width="2" fill="none"/></svg>Courtside Board</h1>
+<p class="sub">Adult clinics, coaches and camps in Evanston near Northwestern, North Jersey, Philadelphia and San Francisco, plus the best-value camps across the US.</p>
+<div class="filters">
+<label class="f"><span>My level</span><select id="lvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label>
+<label class="f"><span>Near</span><select id="baseSel"></select></label>
+<label class="f"><span>Distance</span><select id="md"><option value="5">Within 5 mi</option><option value="10">Within 10 mi</option><option value="25">Within 25 mi</option><option value="60">Within 60 mi</option><option value="100">Within 100 mi</option><option value="250">Within 250 mi</option><option value="0">Any distance, incl. travel camps</option></select></label>
+<label class="f"><span>Days</span><select id="dys"><option value="any">Any day</option><option value="wd">Weekdays</option><option value="we">Weekends</option></select></label>
+<label class="f"><span>Sort by</span><select id="so"><option value="dist">Nearest</option><option value="soon">Starting soonest</option><option value="price">Lowest price per lesson</option><option value="fit">Best fit for my level</option></select></label>
+</div>
+<form id="townF" role="search"><input id="town" type="search" placeholder="Search any US city or town, e.g. Philadelphia, PA" aria-label="Search a city or town for your home base" autocomplete="off" list="townList"><datalist id="townList"></datalist><button type="submit">Search</button></form>
+<p class="msg" id="baseMsg" aria-live="polite"></p>
+<nav id="tabs"><a href="#programs">Programs</a><a href="#calendar">Calendar</a><a href="#saved">Saved</a><a href="#levels">Level guide</a></nav>
+</div>
+</header>
+<main><div class="wrap" id="view"></div></main>
+<footer class="ft"><div class="wrap"><p>Every listing was checked on the club's own website. Confirm prices and times with the club before you pay. <button class="lnk" type="button" id="installBtn">Install on your phone</button></p><p>Town search by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).</p></div></footer>
+<div id="instBan" class="ban" role="region" aria-label="Add Courtside Board to your phone" hidden><div class="ban-in"><img src="../icons/icon-192.png" alt="" width="44" height="44"><div class="ban-t"><b id="banH">Add Courtside Board to your home screen</b><span id="banP"></span></div><div class="ban-b"><button type="button" class="ban-go" id="banGo" hidden>Install</button><button type="button" class="ban-x" id="banX">Not now</button></div></div></div>
+<div id="acctSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="acctH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="acctH" class="ah">Your account</h2><div id="acctBody"></div></div></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Class details" hidden><div class="sheet-in"><button class="x" type="button" aria-label="Close">✕ Close</button><div id="sheetBody"></div></div></div>
+<script src="../vendor/supabase.js"></script>
+<script src="../config.js"></script>
+<script>
+{
+const TODAY=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())})();
+const CHECKED="Dec 7–8, 2026";
+const R={ev:"Evanston & nearby",chi:"Chicago area",nj:"North New Jersey",us:"US camps"};
+const NL="Not published";
+// gm = Google Maps from Northwestern (633 Clark St, Evanston), Dec 7, 2026 evening: [miles, drive, transit, walk, bike]
+// cls = [level key, text]; level keys: beg, ab, int, adv, any
+const P=[
+{id:"nu-rec",reg:"https://nutennis.com/register/",regT:"Register on nutennis.com",r:"ev",n:"Adult classes by level",o:"Northwestern Tennis (NU Recreation)",where:"Combe Tennis Center, 2311 Campus Dr, Evanston (indoor)",c:[42.06023,-87.67429],gm:[1.0,"6 min",null,"20 min","6 min"],type:"10-week session",lv:[1,5],allLv:1,len:"Winter: Jan 3–Mar 12, 2027 (about 10 weeks); 60–90 min classes",ppl:"About $24–$40 per class",size:NL,price:"$216–$400 per session. Private lessons $85/hr for 1–2 people",pn:243,
+ cls:[["beg","Beginner: Tue 9:45–11:15am $360, Thu 12:45–2pm $340, Fri 12:30–1:30pm $270"],["ab","Advanced Beginner: Mon 5–6:30pm $320, Thu 11:30am–12:45pm $340"],["ab","Adv. Beginner/Intermediate: Mon 11:15am–12:30pm $272, Tue 11:15am–12:45pm $360, Wed 9:45–10:45am $243"],["int","Adv. Beginner/Intermediate: Mon 11:15am $272, Tue 11:15am $360, Wed 9:45am $243"],["int","Intermediate: Mon 9:45am and 6:30pm $394, Tue 12:45pm $394, Wed 12:15pm $306, Fri 9:45am $400 and 11:15am $340, Sun 3pm and 4:15pm $272"],["adv","Adv. Intermediate/Advanced: Mon 9:45am $320, Tue 7pm $360, Wed 6:30pm $360. Advanced: Tue 7pm $360, Wed 10:45am $360, Thu 6:30pm $400"],["any","Cardio tennis: Mon 12:30pm and 1:30pm $216, Thu 10:30am $270, Fri 12:30pm $270"]],
+ when:"Open to the public, no membership needed. Their Advanced Beginner means 3.0 and below; Intermediate means 3.0 and above",why:"Your closest match: a real Advanced Beginner class on campus, Monday evenings, about $32 a class.",src:"https://nutennis.com/tennis-programs/adult/",st:"ok",ev:[["2027-01-03","2027-03-12","Northwestern Tennis winter adult session"]]},
+{id:"wilmette",reg:"https://web2.myvscloud.com/wbwsc/ilwilmettewt.wsc/search.html?module=AR",regT:"Wilmette registration site",r:"ev",n:"Adult Skill Builder and Intermediate I–III",o:"Wilmette Park District, Wilmette Tennis Club",where:"2300 Old Glenview Rd, Wilmette (8 indoor courts)",c:[42.06977,-87.73385],gm:[3.8,"12 min","33 min","1h 19m","25 min"],type:"Winter session",lv:[1,4],allLv:1,len:"Winter 2027 session",ppl:"See registration",size:NL,price:"Listed per section on the registration site",pn:null,
+ cls:[["beg","Adult Skill Builder: for players starting or restarting (3 sections)"],["ab","Adult Intermediate I: stroke development, volleys and doubles (5 sections)"],["int","Adult Intermediate II and III: consistency, positioning, then play-based strategy"]],
+ when:"Winter registration opened Dec 8 for residents and opens Dec 15 for non-residents. Days and fees are on each section in the registration system",why:"Indoor courts close to campus with a clear ladder. Intermediate I is the likely fit for a 2.5.",src:"https://wilmettepark.org/seasonal-program-pages/tennis-programs/",st:"ok",ev:[["2026-12-15",null,"Wilmette winter registration opens for non-residents"]]},
+{id:"evanston-city",r:"ev",n:"Adult Beginner and Intermediate/Advanced",o:"City of Evanston Parks & Recreation",where:"Lovelace Park, 2200 Gross Point Rd, Evanston (outdoor)",c:[42.06801,-87.72619],gm:[3.6,"11 min","48 min","1h 10m","23 min"],type:"Summer session",lv:[1,4.5],allLv:1,len:"Summer, outdoor",ppl:NL,size:NL,price:"In the city's online catalog",pn:null,when:"Summer registration opens in April",why:"Cheap outdoor summer option, lower price for Evanston residents.",src:"https://content.govdelivery.com/accounts/ILEVANSTON/bulletins/411e764",st:"tba"},
+{id:"skokie",dy:"wd we",reg:"https://web2.myvscloud.com/wbwsc/ilskokiewt.wsc/splash.html",regT:"Skokie Parks registration",r:"ev",n:"Social mixed-doubles league",o:"Skokie Park District",where:"Skokie Tennis Center, 8330 Niles Center Rd, Skokie",c:[42.03245,-87.75327],gm:[5.1,"15 min","39 min","1h 45m","30 min"],type:"League",lv:[3,3.5],len:"May–September",ppl:"$40–$50 for the season",size:"Doubles",price:"$40 residents, $50 non-residents",pn:40,when:"Tue and Thu evenings plus some Saturdays. Private lessons Apr–Oct",why:"Very cheap match play once you are a solid 3.0.",src:"https://skokieparks.org/tennis",st:"ok"},
+{id:"glenview",reg:"https://app.courtreserve.com/Online/Portal/CreateAccountAndRequestAccessToOrg/5902",regT:"CourtReserve account (Glenview)",r:"ev",n:"Start/Restart and numbered adult levels",o:"Glenview Park District, Glenview Tennis Club",where:"1800 Wagner Rd, Glenview",c:[42.08667,-87.78184],gm:[6.9,"18 min","1h 46m","2h 32m","46 min"],type:"12-week session",lv:[1,4.5],len:"Winter: Nov 30, 2026–Mar 6, 2027, 12 weeks (break Dec 21–Jan 3); 60 or 90 min",ppl:"60 min about $33–$43; 90 min about $50–$64",size:NL,price:"60 min $396 member, $475 resident, $515 non-resident; 90 min $594 / $713 / $772",pn:396,
+ cls:[["beg","Start/Restart (Levels 7/8/9), 60 min: Mon 12pm and 6:30pm, Tue 4pm, Wed 9am, Fri 10:30am, 3:30pm and 4:30pm, Sat 2:30pm"],["ab","Levels 6/7/8, 90 min: Mon 1pm and 6:30pm, Tue 6:30pm, Wed 11:30am and 6:30pm, Thu 11am, Fri 10:30am, Sat 11:30am"],["ab","Levels 5/6/7, 90 min: Mon 10:30am, Tue 1pm, 6:30pm and 8pm, Wed 5pm, Fri 1pm, Sat 1pm"],["int","Levels 4/5/6 and 5/6, 90 min: Mon 9am and 6:30pm, Wed 10am and 8pm, Thu 9:30am; Level 4/5 Mon 8pm"],["adv","Levels 3/4 (Tue and Fri 9am) and 1/2/3 (Mon 8pm), approval required"]],
+ when:"Higher level numbers are newer players. Matching 6/7/8 and 5/6/7 to advanced beginner is my reading; ask Mark Baladad, 224-521-2137, to confirm placement",why:"Many evening and Saturday options; the session is running now, so ask about joining mid-session or the spring session.",src:"https://glenviewparks.org/wp-content/uploads/2026/10/GTC-2026-2027-Winter-Adult-Schedule-Fees-V2.pdf",st:"ok",ev:[["2026-11-30","2027-03-06","Glenview winter adult session"]]},
+{id:"totl",dy:"wd we",reg:"https://tennisonthelake.intennis.com.au/secure/customer/login",regT:"Tennis on the Lake portal",r:"chi",n:"Group lessons by level",o:"Tennis on the Lake, McClurg Indoor",where:"333 E Ontario St, Chicago (Streeterville)",c:[41.89303,-87.61879],gm:[12.5,"29 min","1h 11m","4h 28m","1h 30m"],type:"4-week session",lv:[1,4.5],len:"4 weeks; 60, 90 or 120 min",ppl:"About $31–$52 per class; drop-in $35–$65",size:NL,price:"Weekend $129–$209 (4 classes), weekday $249–$389 (8 classes)",pn:129,
+ cls:[["beg","Beginner I (1.0–1.5), Beginner II (1.6–2.0)"],["ab","Advanced Beginner (2.1–2.7)"],["int","Intermediate (2.8–3.6)"],["adv","Advanced Intermediate (3.7+)"]],
+ when:"Confirm current session at (773) 278-8877",why:"Clear level labels, and a single drop-in to try it.",src:"https://tennisonthelake.com/indoor-tennis",st:"ok"},
+{id:"lsf",dy:"wd",reg:"https://lakeshoresf.com/lincoln-park/club-info/programs-schedules/",regT:"Lakeshore programs and schedules",r:"chi",n:"Adult group classes by NTRP",o:"Lakeshore Sport & Fitness, Lincoln Park",where:"1320 W Fullerton Ave, Chicago",c:[41.92576,-87.66166],gm:[16.8,"31 min","59 min","3h 20m","56 min"],type:"10-week session",lv:[1.5,3.5],len:"10 weeks; 60–120 min",ppl:"$38 (1 hr) to $76 (2 hr)",size:NL,price:"$380–$760 per session; membership required",pn:380,
+ cls:[["beg","Tennis 360 Intro (1.5–2.0)"],["ab","2.1–2.5 and 2.6–3.0 groups"],["int","3.1–3.5 groups"]],when:"Members register two weeks before each session",why:"Has a 2.6–3.0 group, but needs a club membership.",src:"https://lakeshoresf.com/wp-content/uploads/2026/03/LSF-LP-Adult-Tennis-Programs-032326.pdf.pdf",st:"check"},
+{id:"midtown",r:"chi",n:"Adult Instructional Pathway",o:"Midtown Athletic Club Chicago",where:"2444 N Elston Ave, Chicago",c:[41.92558,-87.6794],gm:[16.0,"28 min","1h 10m","3h 23m","56 min"],type:"Weekly classes",lv:[1,4.5],allLv:1,len:"Tennis in No Time is 4 weeks",ppl:NL,size:NL,price:"Membership club",pn:null,when:"Beginner course, pathway classes up to 4.5, cardio tennis, leagues",why:"A full ladder in one club, with membership.",src:"https://midtown.com/tennis/adult-tennis",st:"check"},
+{id:"usta-chi",dy:"wd",reg:"https://playtennis.usta.com/USTAChicago/Coaching/Course/af7f6705-6b89-4c89-acba-1401489aaf05",regT:"USTA booking page",r:"chi",n:"Adult Tennis 101",o:"USTA Chicago Serve",where:"Riis Park, 6100 W Fullerton Ave, Chicago",c:[41.92221,-87.76985],gm:[16.8,"38 min","1h 41m","4h 41m","1h 21m"],type:"6-week course",lv:[1,2],len:"6 weeks, 60 min",ppl:"About $15 per class",size:"Limited",price:"$88 for 6 sessions",pn:88,when:"Ran Thursdays Jun 25–Jul 30, 2026. Watch for summer 2027",why:"Great value for a friend who is just starting.",src:"https://playtennis.usta.com/USTAChicago/Coaching/Course/af7f6705-6b89-4c89-acba-1401489aaf05",st:"past"},
+{id:"maywood",gw:[11.8, "25 min", "1h 4m", "3h 48m", "1h 2m"],reg:"https://book.maywoodracquetsclub.com/Online/Public/EmbedCode/8892/58528",regT:"Adult program sign-up (CourtReserve)",r:"nj",n:"Intro, Rally Ready, Adult Clinics and match play",o:"Maywood Racquets Club",where:"263 W Passaic St, Maywood, NJ (5 indoor courts)",c:[40.90766,-74.06877],type:"Pay per clinic or package",lv:[1,4.5],len:"60 min (Intro, Rally Ready) or 90 min (Adult Clinics). Single, 10-pack or 14–16 week package",ppl:"$30–$65 per clinic; 10-packs about 10% off",size:NL,price:"Adult Clinic $65, 10-pack $585, fall package $774–$884",pn:30,
+ cls:[["beg","Intro to Tennis (1.0–1.5): $30, most weekdays 12–1pm, Thu 6pm, Sat and Sun 9am"],["beg","Rally Ready (1.5–2.0): $43, weekdays 12–1pm, Wed 8pm and 9pm, Thu 7pm, Fri 6pm, Sun 5:30pm"],["ab","Adult Clinic 2.5–3.0: Tue, Wed and Thu 10:30am–12pm, $65"],["ab","Adult Clinic 2.5–3.5: Mon 10:30am, Wed 9am. 2.0–4.0 mixed: Mon and Wed 8–9:30pm, Fri 9am"],["int","Adult Clinic 3.0–3.5: Tue 9am, Fri 10:30am. 3.0–4.0: Sun 6:30pm"],["int","Round Robin 3.0+: Tue 12pm, Tue and Thu 9pm, Sun 8pm, $43 for 2 hrs. Hotshots Fri 8pm, from $43"],["adv","Adult Clinic 3.5–4.0: Mon and Thu 9–10:30am. Singles Matchplay 3.0–4.5: Mon and Wed 9:30pm, $52"]],
+ when:"Fall schedule runs Sep 8–Dec 23; winter schedule not posted yet. Contact (201) 843-2022",why:"Lots of 2.5–3.0 clinics and a cheap Rally Ready step if you want more rally practice.",src:"https://www.maywoodracquetsclub.com/adult-programs",st:"ok"},
+{id:"infinite",gw:[4, "13 min", "44 min", "1h 21m", "19 min"],reg:"https://infinitefuturetennis.com/adult-programs/adult-winter-registration/",regT:"Winter registration form",r:"nj",n:"Group lessons and match play",o:"Infinite Future Tennis, Edgewater Tennis Center",where:"737 River Rd, Edgewater, NJ (9 indoor courts)",c:[40.82099,-73.97657],type:"14-week session",lv:[1,5],len:"Winter: Jan 4–Apr 11, 2027, 14 weeks; 1.5 or 2 hr",ppl:"About $67–$86 per lesson; drop-in $70–$90",size:NL,price:"Group lesson session $938 (1.5 hr) or $1,204 (2 hr); match play $504–$630",pn:504,
+ cls:[["beg","Beginner: Mon and Wed 8–10pm, Thu 10am, Fri 6:30am, Sat 11am, Sun 9am"],["ab","Advanced Beginner: Mon and Wed 8–10pm, Tue 10am, Fri 6:30am and 10am, Sat 9am and 11am, Sun 9am and 11am"],["ab","Adv. Beginner match play: doubles Tue and Thu 12–2pm, Sun 7pm; singles and doubles Fri 8pm. Drop-in $40–$45"],["int","Intermediate: Tue and Thu 8–10pm, Wed 10am, Sat 9am, Sun 9am and 11am; match play several evenings"],["adv","Advanced: Tue and Thu 8–10pm; approved match play for 4.0+"]],
+ when:"Registration closes Dec 26. No credits or refunds",why:"Many Advanced Beginner slots including weekends, but the priciest per class here.",src:"https://infinitefuturetennis.com/adult-programs/adult-winter/",st:"ok",ev:[["2026-12-26",null,"Infinite Future Tennis winter registration closes"],["2027-01-04","2027-04-11","Infinite Future Tennis winter adult session"]]},
+{id:"tprime",dy:"we",gw:[6.1, "18 min", "44 min", "1h 56m", "30 min"],reg:"https://fortlee.playbypoint.com/programs?facility_id=571&category=Adult+Clinics&search=&view=grid",regT:"Book a class (PlayByPoint)",r:"nj",n:"Adult clinics: Beginner, Advanced Beginner, Intermediate",o:"Tennis Prime",where:"Fort Lee Racquet Club, 532 North Ave, Fort Lee, NJ (indoor). Outdoor at 361 River Rd, Edgewater",c:[40.85287,-73.98236],type:"Pay per class",lv:[1,3.5],len:"60 min, book class by class",ppl:"$61 indoor, $40 outdoor",size:"Small groups; 4–6 per court for group classes; runs with 2 or more",price:"$61 per class (Fort Lee indoor), $40 (Edgewater outdoor)",pn:40,
+ cls:[["beg","Beginner, 60 min, weekends"],["ab","Advanced Beginner, Sat 10–11am and 2–3pm (Dec 12 both full)"],["int","Intermediate, 60 min, weekends"]],
+ when:"Ages 21+. Cancel 48 hrs ahead for club credit. (551) 239-0258",why:"Pay-as-you-go with a true Advanced Beginner level. Book early, weekend slots fill.",src:"https://tennis-prime.com/pages/adult-tennis-lessons",st:"ok"},
+{id:"knoll",gw:[25.1, "37 min", "3h 23m", null, null],r:"nj",n:"Winter 2027 adult clinics",o:"The Knoll Indoor Tennis Club",where:"1130 Knoll Rd, Lake Hiawatha (Parsippany), NJ",c:[40.8924,-74.37863],type:"15–17 week session",lv:[1,4.5],len:"Jan 2–Apr 29, 2027; 15–17 weeks; 60 min (Advanced 90)",ppl:"About $35 per class",size:NL,price:"$525–$595 per session; Advanced $890",pn:525,
+ cls:[["beg","Beginner: Thu 8–9pm $595, Sat 2:30–3:30pm $560"],["ab","Adv Beginner: Thu 6–7pm $595, Sat 1:30–2:30pm $560"],["ab","High Adv Beginner: Mon 7–8pm $525, Thu 7–8pm $595"],["int","Intermediate: Thu 7–8pm $595, Sat 1:30–2:30pm $560"],["adv","Advanced: Tue 7:30–9pm $890"]],
+ when:"First come, first served. Contact Mitch, mruben999@aol.com",why:"Cheapest per class in North Jersey, with two Advanced Beginner tiers.",src:"https://www.knolltennis.com/",st:"ok",ev:[["2027-01-02","2027-04-29","Knoll winter adult clinics"]]},
+{id:"strand",dy:"wd we",gw:[24.6, "34 min", "2h 40m", null, null],reg:"https://strandtennis.racquetdesk.net/login/index.html",regT:"Strand RacquetDesk login",r:"nj",n:"Rookies to Advanced clinics",o:"Strand Tennis Center",where:"40 Watchung Ave, Chatham, NJ",c:[40.73157,-74.38134],type:"Season, 10-pack or drop-in",lv:[1,4.5],len:"Winter: Dec 22, 2026–Mar 29, 2027; 60 or 90 min",ppl:"$41 (60 min) or $53 (90 min); drop-in $63",size:NL,price:"Season $533–$742; 10-pack $570, no expiry",pn:533,
+ cls:[["beg","Rookies and Beginner"],["ab","Advanced Beginner"],["int","Intermediate and High Intermediate"],["adv","Advanced Drill & Play, Advanced Cardio"]],
+ when:"Clinic times are in an image on their site; call for the grid",why:"Clear Advanced Beginner level and a 10-pack that never expires.",src:"https://strandtc.com/adult-tennis-clinics",st:"ok",ev:[["2026-12-22","2027-03-29","Strand winter clinic season"]]},
+{id:"crestmont",gw:[19.1, "31 min", "3h 4m", null, null],reg:"https://pci.jotform.com/form/262995770628979",regT:"Winter 2027 registration form",r:"nj",n:"Men's and women's adult clinics",o:"Crestmont Indoor Tennis",where:"750 Eagle Rock Ave, West Orange, NJ",c:[40.80993,-74.27487],type:"13–14 week session",lv:[1,4.5],len:"Jan 3–Apr 11, 2027; 13–14 weeks; 90 min",ppl:"About $52–$57 per class",size:NL,price:"$676–$798 per session",pn:676,
+ cls:[["beg","Beginner: Thu 6–7:30pm $798, Fri 12–1:30pm $728"],["abn","No Advanced Beginner class; choose Beginner or Intermediate"],["int","Intermediate men: Thu 8:30–10pm $798 (others closed). Intermediate ladies: all closed"],["adv","Intermediate/Advanced ladies: Mon 12:30pm $676"]],
+ when:"Winter registration open now. 973-533-8404",why:"Many classes are already closed, so register soon if you want one.",src:"https://crestmontindoortennis.com/adult-program/",st:"ok",ev:[["2027-01-03","2027-04-11","Crestmont winter adult clinics"]]},
+{id:"tiger",gw:[18.1, "27 min", "1h 3m", null, null],r:"nj",n:"Elite Tennis adult clinics",o:"Tiger Tennis & Fitness",where:"36 Two Bridges Rd, Fairfield, NJ (also West Caldwell)",c:[40.89196,-74.27214],type:"11-week session",lv:[1,4.5],allLv:1,len:"11 sessions; 60 or 90 min",ppl:"About $43 (60 min) or $64 (90 min)",size:NL,price:"$470 (11 × 1 hr), $700 (11 × 1.5 hr)",pn:470,when:"Apply by email; times arranged with the office, (973) 575-9305",why:"Fixed-price 11-week block; ask for a 2.5 group.",src:"https://www.tigertennisandfitness.com/services-3",st:"ok"},
+{id:"firstserve",gw:[18.7, "29 min", "1h 6m", null, null],reg:"https://www.firstservetennisnj.com/register",regT:"First Serve sign-ups",r:"nj",n:"Winter clinics for adults",o:"First Serve Tennis",where:"Wayne Indoor Tennis Club, 50 Nellis Dr, Wayne. Also Montclair and Fair Lawn",c:[40.92901,-74.2336],type:"9–10 week session",lv:[1,4],allLv:1,len:"Session 2: Jan 25–Mar 28, 2027 (10 classes)",ppl:"$40 per hour",size:NL,price:"$40/hour, sold as a package",pn:400,when:"Contact (973) 330-9399",why:"Good price per hour, three North Jersey locations.",src:"https://www.firstservetennisnj.com/winter-2026-2027",st:"ok",ev:[["2027-01-25","2027-03-28","First Serve winter session 2"]]},
+{id:"parkridge",gw:[22.1, "38 min", "1h 37m", null, null],reg:"https://parkridgetennisacademy.com/contact",regT:"Booking request form",r:"nj",n:"Adult program",o:"Park Ridge Tennis Academy",where:"200 Hawthorne Ave, Park Ridge, NJ",c:[41.03728,-74.03266],type:"Weekly classes",lv:[1,4.5],allLv:1,len:"90–120 min classes",ppl:NL,size:NL,price:"Call (201) 391-2999",pn:null,when:"Mon–Sat daytime classes, plus Wed 7pm and 9pm and Thu 6pm evenings",why:"Lots of daytime slots; ask which suits a 2.5.",src:"https://parkridgetennisacademy.com/adult-program",st:"check"},
+{id:"ridgewood",dy:"wd we",gw:[20.3, "33 min", "1h 36m", null, null],r:"nj",n:"Adult clinics, drills and organized play",o:"Ridgewood Racquet Club",where:"249 Ackerman Ave, Ridgewood, NJ (5 indoor courts)",c:[40.97345,-74.12501],type:"Weekly programs",lv:[1,4.5],allLv:1,len:"Seasonal; no lessons Dec 23–Jan 1",ppl:NL,size:NL,price:"In program PDFs; call (201) 652-1991",pn:null,when:"Ladies drills, early risers, working people's clinic, round robins, men's singles",why:"An after-work clinic is offered; ask for the 2.5 group.",src:"https://ridgewoodracquet.com/adult-instructional-programs/",st:"check"},
+{id:"courtsense",gw:[11.2, "29 min", "1h 2m", null, "1h 4m"],r:"nj",n:"Adult instruction, fitness and match play",o:"CourtSense",where:"Tenafly Racquet Club, Tenafly, NJ; also Bogota Racquet Club",c:[40.92827,-73.95658],type:"Weekly programs",lv:[1,5],allLv:1,len:"Season calendar on their site",ppl:NL,size:NL,price:"Emailed after request",pn:null,when:"Free on-court evaluation places you. 201-266-3708",why:"Placement by evaluation, so you start at the right level.",src:"https://www.courtsense.com/adult-tennis/",st:"check"},
+{id:"centercourt",dy:"wd we",gw:[24.9, "35 min", "2h 12m", null, null],reg:"https://centercourtchatham.playbypoint.com/programs?facility_id=1213&category=Adult+Tennis+Clinics&search=&view=grid",regT:"Centercourt app (PlayByPoint)",r:"nj",n:"Live Ball, Fast Start and Sunday Mixer",o:"Centercourt Club & Sports",where:"222 N Passaic Ave, Chatham, NJ",c:[40.75084,-74.37094],type:"Weekly clinic",lv:[1,4.5],allLv:1,len:"Weekly; trial class available",ppl:NL,size:NL,price:"Members and non-members",pn:null,when:"Their booking app showed no adult clinics open on Dec 7; trial classes listed separately. Club 973-635-1222",why:"Fast Start and Sunday Mixer bridge lessons and match play.",src:"https://centercourtacademy.com/sports/adult-tennis/",st:"check"},
+{id:"hoboken",gw:[3.8, "17 min", "26 min", "1h 15m", "19 min"],reg:"https://hobokentennis.racquetdesk.net/login",regT:"Hoboken Tennis RacquetDesk",r:"nj",n:"Summer group clinics",o:"Hoboken Tennis Programs",where:"Battista Family Tennis Courts, Stevens, Hoboken, NJ (outdoor)",c:[40.74418,-74.02419],type:"Summer drop-in",lv:[1,4.5],allLv:1,len:"May 31–Aug 30 (2026); 90 min",ppl:"$95, or $85 with $180 season membership",size:NL,price:"$95 per clinic",pn:95,when:"Tue and Wed 6pm and 7:30pm, Sun 9am and 10:30am. Mixed levels",why:"Summer only and pricey, but very convenient in Hoboken.",src:"https://tennishoboken.com/",st:"past"},
+{id:"usta-nj",r:"nj",n:"Find Your Level events",o:"USTA Eastern, New Jersey",where:"Various NJ locations",c:null,type:"Event",lv:[1.5,3.5],len:"One-off events",ppl:"Varies",size:"Varies",price:"Varies",pn:null,when:"Meet players at your level and get back into matches",why:"Find partners and an informal rating.",src:"https://www.usta.com/en/home/play/adult-tennis/programs/eastern.html",st:"check"},
+{id:"penn",dy:"wd we",reg:"https://penntennis.clubautomation.com/",regT:"Penn Tennis Center sign-up",r:"phl",n:"Adult clinics, Live Ball and Tennis 101/201",o:"Penn Tennis Center (University of Pennsylvania)",where:"Penn Tennis Center, 3130 Walnut St area, University City, Philadelphia (indoor)",c:[39.9513,-75.1875],type:"Drop-in clinics and 5-week courses",lv:[1,4.5],len:"2-hr clinics, booked 3 days ahead; Tennis 101/201 run 5 weeks",ppl:"$60–$83 per clinic for non-members ($40–$70 members)",size:NL,price:"Clinics $60–$83 non-member; Tennis 101 or 201 $320 for 5 weeks ($220 members)",pn:60,
+ cls:[["beg","Tennis 101 (new players) and Adult 1.0–2.0 clinic, $60"],["ab","Tennis 201 for advanced beginners (2.0–2.5), 5 weeks, $320"],["ab","Adult 2.5 clinic: Wed 6–8pm, $83"],["ab","2.5–3.0 Live Ball: Fri 6–8pm and Sat 12–2pm, $83"],["int","3.5 Clinic: Thu 6–8pm, $83. Lunch drill 3.0–3.5 and Mix It Up Doubles also listed"],["adv","3.5–4.0 and 4.0+ clinics"]],
+ when:"Open to non-members. Register online or in the Penn Tennis Center app, 3 days before each clinic. Times come from each clinic's page; check the app for the current week",why:"Has both a true 2.5 clinic and a 2.5–3.0 Live Ball, on weeknights and Saturday, in Center City reach.",src:"https://pennracquetsports.com/sports/2019/9/15/adult-tennis-programs.aspx",st:"ok"},
+{id:"legacy",dy:"wd we",reg:"https://legacy.clubautomation.com/",regT:"Legacy registration portal",r:"phl",n:"Beginner, Advanced Beginner, 2.5–3.0 and 3.5 clinics",o:"LEGACY Youth Tennis and Education, Legacy Tennis Center",where:"4842 Ridge Ave, Philadelphia, PA 19129 (indoor in winter)",c:[40.0088,-75.1898],type:"6-week session or drop-in",lv:[1,4.5],len:"Winter session started Nov 30, 2026; 60 or 90 min",ppl:"About $50 per class; drop-in $42–$60 (summer 2026 prices)",size:NL,price:"Summer 2026: $200–$300 for 6 weeks, drop-in $42–$60. Ask for winter prices",pn:300,
+ cls:[["beg","Beginner clinic, 60 or 90 min"],["ab","Advanced Beginner clinic, 90 min, for players who can rally"],["ab","2.5–3.0 clinic, 90 min (needs a USTA rating)"],["int","2.5–3.0 clinic and 3.5 clinic, 90 min"],["adv","3.5+ clinic, 90 min"]],
+ when:"Nonprofit center. Adult Tennis Director Laurence Primus, lprimus@legacyyte.org, 215-487-3477. Day and time grid is in the registration portal",why:"A real Advanced Beginner clinic at a nonprofit price, with drop-ins.",src:"https://legacyyte.org/adult_clinics/advanced-beginner-clinic/",st:"ok",ev:[["2026-11-30",null,"Legacy winter adult clinics started"]]},
+{id:"court16-phl",dy:"wd we",reg:"https://www.court16.com/locations",regT:"Book a group class (Mindbody)",r:"phl",n:"Adult tennis classes by level",o:"Court 16 Philadelphia (Fishtown)",where:"1400 N Howard St, Philadelphia (4 indoor courts)",c:[39.9727,-75.1375],type:"Pay per class or class packs",lv:[1,4.5],len:"Same weekly slot for the season, or book week by week",ppl:"$45 a class; 10-pack $41 ($37 members)",size:"6 players max",price:"1 class $45; 5 for $215; 10 for $410 (members $193.50 / $369)",pn:45,
+ cls:[["beg","Introduction to Tennis; Beginner (USTA 1.0–2.5)"],["ab","Advanced Beginner (USTA 2.0–2.5): rally from the baseline, add topspin and slice"],["int","Intermediate (USTA 2.5–3.5)"],["adv","Advanced (USTA 3.5+)"]],
+ when:"Membership not required. Create a Mindbody profile first. Free trial class offered. Reschedule 24 hrs ahead",why:"Small classes of 6 and a clear Advanced Beginner level, pay as you go.",src:"https://www.court16.com/adult-tennis-classes",st:"ok"},
+{id:"spta",dy:"wd we",reg:"https://www.meetup.com/thespta/",regT:"SPTA on Meetup",r:"phl",n:"Adult group classes, Red Ball and match play",o:"South Philadelphia Tennis Association (USTA community group)",where:"Barry Playground, 1800 Johnston St, and other South Philly courts (outdoor)",c:[39.9155,-75.1786],type:"Seasonal drop-in",lv:[1,4],allLv:1,len:"Outdoor season; classes 1–2 hrs",ppl:"About $24–$30 per class",size:NL,price:"Red Ball class $24 members, $30 non-members; membership gives 20% off",pn:30,
+ when:"Schedule changes through the season and is posted on Meetup. Wednesday Night Match Play, weekend socials. Coach Bryan Hughes, 215-715-4662",why:"The cheapest way to play in Philly when the outdoor season starts.",src:"https://playtennis.usta.com/SouthPhiladelphiaTennisAssociation",st:"tba"},
+{id:"ptc",r:"phl",n:"Adult clinics, Ladies' Night and Men's Night",o:"Philadelphia Tennis Club (Germantown, since 1959)",where:"422 E Locust Ave, Philadelphia (Germantown)",c:[40.0445,-75.1745],type:"Weekly clinics",lv:[1,4.5],allLv:1,len:"Weekly",ppl:NL,size:NL,price:"Email for rates",pn:null,
+ when:"Book by email: philatennis@gmail.com. Club hours 8am–7:30pm",why:"Historic community club with weekly drills and match play.",src:"https://www.thephiladelphiatennisclub.com/coaching",st:"check"},
+{id:"jkst",r:"phl",n:"Beginner (1.0–2.0) and Intermediate (2.5–3.5) clinics",o:"Julian Krinsky School of Tennis, Narberth Tennis Club",where:"612 Montgomery Ave, Narberth, PA (indoor)",c:[40.0088,-75.2537],type:"Indoor season sessions",lv:[1,3.5],len:"Indoor season; sessions start in September",ppl:NL,size:NL,price:"Call for current rates; daily rate is $5 more",pn:null,
+ cls:[["beg","Beginner clinic (1.0–2.0)"],["ab","Intermediate clinic (2.5–3.5)"],["int","Intermediate clinic (2.5–3.5), cardio tennis, leagues"]],
+ when:"Their dates and rates page is out of date. Call 610-664-2696 or email narberthtennis@jkst.com",why:"Indoor club on the Main Line with an Intermediate 2.5–3.5 group.",src:"https://www.narberthtennis.com/adult-indoor-tennis-programs",st:"check"},
+{id:"jphilip",mob:1,r:"phl",reg:"https://sites.coach/john-philip",regT:"Book John Philip",n:"Private lessons",o:"John Philip, private coach (USPTR)",where:"9 courts around Philadelphia",c:[39.9526,-75.1652],type:"Private coach",lv:[1,5],allLv:1,len:"60 min",ppl:"$65 per lesson in a 4-pack",size:"Private (1-on-1)",price:"4 lessons $260",pn:65,
+ when:"35 years coaching; 5.0 from 113 ratings on his booking page. Gear provided",why:"Affordable private coach if you want 1-on-1 work on top of a clinic.",src:"https://sites.coach/john-philip",st:"ok"},
+{id:"goldman",dy:"wd we",reg:"https://app.courtreserve.com/Online/Portal/Index/12465",regT:"Register on CourtReserve",r:"sf",n:"Winter 2027 adult classes by level",o:"Lisa & Douglas Goldman Tennis Center (SF Rec & Park, run by Lifetime Activities)",where:"50 Bowling Green Dr, Golden Gate Park, San Francisco",c:[37.7699,-122.4598],type:"8-week session",lv:[1,4.5],allLv:1,len:"Jan 4–Feb 28, 2027; 8 weeks; 80 min classes",ppl:"$42–$46 per class (8 per coach); $59–$65 small groups (5 per coach)",size:"8 per coach, or 5 per coach",price:"$336 resident / $370 non-resident for 8 classes; small-group and specialty classes $474 / $522",pn:336,
+ cls:[["beg","Beginning and Advanced Beginning: every day, morning to 9:50pm"],["ab","Intermediate (their 2.0–2.5): Tue 5:30 and 7pm, Wed 7 and 8:30pm, Thu 5:30 and 7pm, Sat 1:10pm, Sun 2:40pm"],["ab","NTRP 3.0: Fri 7pm, Sat 2:40pm, Sun 7:10pm and weekday daytimes. Drill & Play (2.5+): Sat 2:40pm, Sun 1:10pm and 7:10pm"],["int","NTRP 3.5: Fri 7:40pm, Sat 2:40pm, Sun 1:10pm. Live Ball & Doubles (3.0+): weekdays"],["adv","NTRP 4.0+ and 4.5+ (approval form): Fri 11:30am, Sat 4:10pm"],["any","Cardio tennis and Serve & Return"]],
+ when:"Ages 16+. Registration opened Oct 27. Their level names run lower than NTRP: their Intermediate is 2.0–2.5, so a 2.5–3.0 player fits Intermediate, NTRP 3.0 or Drill & Play",why:"The biggest public program in SF, with dozens of evening and weekend classes at your level.",src:"https://www.lifetimeactivities.com/wp-content/uploads/SF-WINTER-2027-ADULT-TENNIS-16.pdf",st:"ok",ev:[["2027-01-04","2027-02-28","Goldman winter adult session"]]},
+{id:"ymca-sf",reg:"https://www.ymcasf.org/tennis",regT:"YMCA tennis page",r:"sf",n:"Adult Tennis Skills Clinics and cardio tennis",o:"Presidio Community YMCA",where:"Presidio, San Francisco (6 courts)",c:[37.7999,-122.4548],type:"Seasonal clinic",lv:[2.5,4],len:"Spring 2027; dates out in late winter",ppl:NL,size:NL,price:"$400 per clinic series ($350 YMCA members)",pn:400,
+ cls:[["ab","Skills Clinics, Beginner/Intermediate (USTA 2.5–3.5)"],["int","Skills Clinics, Beginner/Intermediate (USTA 2.5–3.5)"],["adv","Skills Clinics, Advanced (USTA 3.5–4.0)"]],
+ when:"Each session drills one stroke. Bring court shoes and a racquet. Contact Zachary Vaughn, ZVaughn@ymcasf.org",why:"Stroke-by-stroke clinics for 2.5–3.5 players in the Presidio.",src:"https://www.ymcasf.org/tennis",st:"tba"},
+{id:"tenacious",dy:"wd we",reg:"https://www.tenacioustennis.com/adult-clinics",regT:"Tenacious adult clinics",r:"sf",n:"Drill & Play and Women's 3.0–3.5 clinics",o:"Tenacious Tennis Academy",where:"SF State University tennis courts, Lake Merced Blvd at State Dr, San Francisco",c:[37.7247,-122.4836],type:"Seasonal clinic",lv:[3,4.5],len:"90 min (Sun) or 2 hr (Thu)",ppl:NL,size:"Runs with 4 or more",price:"Listed on registration",pn:null,
+ cls:[["int","Women's 3.0–3.5: Thu 11am–1pm"],["int","Drill & Play (USTA 3.0–4.5): Sun 1–2:30pm"],["adv","Drill & Play (USTA 3.0–4.5): Sun 1–2:30pm"]],
+ when:"Fall 2026 session shown; check for the winter session. Needs 4 players 7 days ahead. info@tenacioustennis.com",why:"Weekend Drill & Play once you reach 3.0.",src:"https://www.tenacioustennis.com/adult-clinics",st:"check"},
+{id:"caltennis",mob:1,dy:"wd we",r:"sf",n:"Adult Beginner, Intermediate and Advanced clinics",o:"CAL Tennis Academy",where:"San Francisco (court given when you book)",c:[37.7749,-122.4194],type:"Weekly clinics",lv:[1,4.5],len:"90 min",ppl:NL,size:NL,price:"Contact for rates",pn:null,
+ cls:[["beg","Adult Beginner: weekdays 6–7:30pm, weekends 12–1:30pm"],["ab","Adult Beginner (for the advanced novice) or Adult Intermediate"],["int","Adult Intermediate, live ball: weekdays 6–7:30pm, weekends 10:30am–12pm"],["adv","Adult Advanced: weekdays 6–7:30pm"]],
+ when:"Contact info@caltennis.com or 415-946-9100",why:"Evening and weekend clinics, with live-ball play at Intermediate.",src:"https://www.caltennis.com/adult-tennis",st:"check"},
+{id:"sftl",r:"sf",n:"Group clinics (4–6 players) and private lessons",o:"SF Tennis Lessons (Coach Paul)",where:"Russian Hill, San Francisco (outdoor)",c:[37.8016,-122.4194],type:"Small-group clinic",lv:[1,4.5],allLv:1,len:"90 min group clinics; 60 or 90 min privates",ppl:NL,size:"4–6 players; runs with 3",price:"Text for rates; pay by Venmo or Zelle",pn:null,
+ when:"Lessons 7 days a week. Text (916) 595-0171. 24-hr cancellation",why:"Small groups of friends welcome, with lots of 5-star reviews.",src:"http://www.sftennislessons.com/",st:"check"},
+{id:"julio",mob:1,r:"sf",reg:"https://www.juliostennisacademy.com/",regT:"Book with Julio",n:"Private and semi-private lessons",o:"Julio's Tennis Academy, private coach (PTR)",where:"San Francisco public courts (he books the court)",c:[37.7749,-122.4194],type:"Private coach",lv:[1,5],allLv:1,len:"60 min",ppl:"$110 private; $75 each for 2 players",size:"1–2 players",price:"$110 private, $150 for two; 10-pack $950 through Dec 31",pn:75,
+ when:"Rackets and balls provided. Holiday packages through Dec 31",why:"Good if you want a coach to take you from 2.5 toward 3.5.",src:"https://www.juliostennisacademy.com/",st:"ok"},
+{id:"pttdh",mob:1,r:"sf",reg:"https://www.pttdh.com/",regT:"Schedule with Dan",n:"Private and small-group lessons",o:"Performance Tennis with Dan Hiddleson",where:"San Francisco and Sausalito courts, Tue–Sun",c:[37.7749,-122.4194],type:"Private coach",lv:[1,5],allLv:1,len:"60 min",ppl:"$65 each in a group of 3; $85 each for 2; $150 private",size:"1–3 players",price:"$150 private; assistant coach $100; packages available",pn:65,
+ when:"48-hr cancellation. Instagram @performancetennisdh. (415) 794-4571",why:"Bring two friends and it's $65 each per hour.",src:"https://www.pttdh.com/",st:"ok"},
+{id:"pyc-chi",mob:1,r:"ev",reg:"https://www.playyourcourt.com/locations/chicago-il-tennis-lessons/",regT:"Browse PlayYourCourt coaches",n:"Private lessons on public courts",o:"PlayYourCourt coaches (Chicago and North Shore)",where:"Public courts near you, including Glenview and Chicago parks",c:[42.0464,-87.6814],type:"Private coach marketplace",lv:[1,5],allLv:1,len:"60 min",ppl:"From $69 an hour",size:"1-on-1 or semi-private",price:"From $69/hr; coaches near Glenview from about $89/hr",pn:69,
+ when:"13 certified coaches in the Chicago area as of Dec 2026. Lessons are mostly outdoors in season",why:"A private coach on a park court near campus, no club needed.",src:"https://www.playyourcourt.com/locations/chicago-il-tennis-lessons/",st:"ok"},
+{id:"flrc",r:"nj",n:"Adult clinics, early-bird contract time and round robins",o:"Fort Lee Racquet Club",where:"532 North Ave, Fort Lee, NJ (indoor)",c:[40.85287,-73.98236],type:"Club programs",lv:[2,4.5],len:"Season Sep–May",ppl:NL,size:NL,price:"Call for clinic rates; Early Bird season $1,699–$1,899",pn:null,
+ when:"Group adult and senior clinics, private and semi-private lessons. Contact Marla, Director of Tennis, marla@fortleeracquetclub.com, 201-461-6212",why:"Same building as Tennis Prime's indoor classes, with its own club clinics.",src:"https://fortleeracquetclub.com/adult-tennis/",st:"check"},
+{id:"vdm",dy:"we",reg:"https://campscui.active.com/orgs/VanderMeerTennis",regT:"Register on Active.com",r:"us",n:"Adult Weekend Clinic",o:"Van der Meer Tennis",where:"116 Shipyard Dr, Hilton Head Island, SC",c:[32.15425,-80.73374],type:"Weekend camp",lv:[2,4.5],len:"3 days, 9 court hours",ppl:"About $108 per 3-hr session",size:NL,price:"$325",pn:325,when:"Fri 2–5pm, Sat and Sun 9am–12pm. Lodging not included",why:"Best value per court hour found, grouped 2.0–4.5.",src:"https://vandermeertennis.com/adult-tennis-clinics-weekend-clinics/",st:"ok",ev:[["2027-01-01","2027-01-03"],["2027-02-12","2027-02-14"],["2027-03-05","2027-03-07"],["2027-04-02","2027-04-04"],["2027-05-14","2027-05-16"],["2027-06-18","2027-06-20"],["2027-07-02","2027-07-04"],["2027-07-30","2027-08-01"],["2027-08-27","2027-08-29"],["2027-09-24","2027-09-26"],["2027-11-26","2027-11-28"]]},
+{id:"vdm-adv",dy:"we",reg:"https://campscui.active.com/orgs/VanderMeerTennis",regT:"Register on Active.com",r:"us",n:"Advanced Adult Weekend Clinic",o:"Van der Meer Tennis",where:"116 Shipyard Dr, Hilton Head Island, SC",c:[32.15425,-80.73374],type:"Weekend camp",lv:[4,5],len:"3 days, 9 court hours",ppl:"About $115 per 3-hr session",size:NL,price:"$345",pn:345,when:"4.0+ only",why:"For advanced players.",src:"https://vandermeertennis.com/adult-tennis-clinics-weekend-clinics/",st:"ok",ev:[["2027-04-30","2027-05-02"],["2027-10-22","2027-10-24"]]},
+{id:"newk",dy:"wd we",reg:"https://newcombe.campmanagement.com/p/request_for_info.php?action=enroll",regT:"Enroll online",r:"us",n:"Tennis weekend or week, all-inclusive",o:"John Newcombe Tennis Ranch",where:"325 Mission Valley Rd, New Braunfels, TX",c:[29.72479,-98.19431],type:"Resort camp",lv:[1,4.5],allLv:1,len:"3 days (3 clinics) or 6 days (9 clinics)",ppl:"About $155–$195 per day with room and meals",size:"4 guests per pro",price:"3 days $465–$585; 6 days $1,145–$1,415 (shared room)",pn:465,when:"Year-round. 2-for-1 Nov–Feb",why:"Cheapest camp here that includes lodging and meals.",src:"https://newktennis.com/adult-tennis/",st:"ok",ev:[["2026-12-08","2027-02-28","Newcombe Ranch 2-for-1 season"]]},
+{id:"nike-acton",dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-acton-racquet-club",regT:"Register on US Sports Camps",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, Acton Racquet Club",where:"10 Granite Rd, Acton, MA",c:[42.51341,-71.41521],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"2 days, 9 court hours",ppl:"About $68 per court hour",size:NL,price:"$609",pn:609,when:"Sat 12–5pm, Sun 12–4pm. Almost full",why:"Indoor winter weekend grouped by level.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-acton-racquet-club",st:"ok",ev:[["2026-12-12","2026-12-13"]]},
+{id:"nike-lq",dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-laquinta-resort",regT:"Register on US Sports Camps",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, La Quinta Resort",where:"49499 Eisenhower Dr, La Quinta, CA",c:[33.68768,-116.31113],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"3 days, about 11 court hours",ppl:"About $93 per court hour",size:NL,price:"$1,025 (tuition only)",pn:1025,when:"Discounted resort rooms available",why:"Winter sun trip, pricier.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-laquinta-resort",st:"ok",ev:[["2026-12-11","2026-12-13"],["2027-01-22","2027-01-24"],["2027-02-19","2027-02-21"],["2027-03-12","2027-03-14"],["2027-04-30","2027-05-02"]]},
+{id:"nike-kzoo",dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-at-kalamazoo-college",regT:"Join priority list",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, Kalamazoo College",where:"1200 Academy St, Kalamazoo, MI",c:[42.29004,-85.59815],gm:[166,"2 hr 49 min",null,null,null],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"3 days, about 13 court hours",ppl:"Not posted",size:NL,price:"Not posted yet",pn:null,when:"Groups: 2.0 and below, about 3.0, 3.5+. 2027 dates coming",why:"Closest Nike adult camp to Northwestern.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-at-kalamazoo-college",st:"tba"},
+{id:"nike-sea",dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-sea-colony-beach-resort",regT:"Join priority list",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, Sea Colony Beach Resort",where:"39539 Racquet Ln, Bethany Beach, DE",c:[38.52804,-75.06507],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"3 days, 8 court hours",ppl:"Not posted",size:NL,price:"Not posted yet",pn:null,when:"Beginner group is 3.0 and below. 2027 dates coming",why:"Beach weekend within driving distance of North Jersey.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-sea-colony-beach-resort",st:"tba"},
+{id:"nike-rv",dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/adult-river-valley-club",regT:"Join priority list",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, River Valley Club",where:"33 Morgan Dr, Lebanon, NH",c:[43.67762,-72.26092],type:"Weekend camp",lv:[1,3.5],len:"3 days, about 8 court hours",ppl:"Not posted",size:NL,price:"Not posted yet",pn:null,when:"Beginner and Intermediate only, indoor",why:"Built for players at your stage.",src:"https://www.ussportscamps.com/tennis/nike/adult-river-valley-club",st:"tba"},
+{id:"stratton",dy:"wd we",reg:"https://www.stratton.com/things-to-do/activities/cliff-drysdale-tennis-center/adult-tennis-camps",regT:"Book on Stratton.com",r:"us",n:"One Day Camp and Doubles Boot Camp",o:"Cliff Drysdale Tennis, Stratton Mountain",where:"Stratton Mountain, VT",c:[43.11342,-72.90814],type:"Day or weekend camp",lv:[1,4.5],allLv:1,len:"1 day: 3-hr clinic plus 90-min private",ppl:"$200–$220 per day",size:NL,price:"$200 midweek, $220 weekend",pn:200,when:"Summer. Doubles Boot Camps with 2 nights lodging Jun–Oct",why:"Affordable way to try a camp, private lesson included.",src:"https://www.stratton.com/things-to-do/activities/cliff-drysdale-tennis-center/adult-tennis-camps",st:"tba"}
+];
+const BASES=[["nu","Northwestern campus, Evanston",42.05051,-87.67925],["wny","West New York, NJ",40.7857,-74.0094],["phl","Philadelphia, Center City",39.9526,-75.1652],["sf","San Francisco, downtown",37.7880,-122.4075],["evd","Downtown Evanston",42.0464,-87.6814],["loop","Chicago Loop",41.8818,-87.6298],["edge","Edgewater, NJ",40.8270,-73.9757],["fl","Fort Lee, NJ",40.8509,-73.9701],["hob","Hoboken, NJ",40.7440,-74.0324],["jc","Jersey City, NJ",40.7178,-74.0431],["hack","Hackensack, NJ",40.8859,-74.0435],["par","Paramus, NJ",40.9445,-74.0754],["ridge","Ridgewood, NJ",40.9793,-74.1165],["mont","Montclair, NJ",40.8259,-74.2090],["morr","Morristown, NJ",40.7968,-74.4815]];
+const LV={beg:{v:1.75,t:"Beginner"},ab:{v:2.75,t:"Advanced beginner"},int:{v:3.25,t:"Intermediate"},adv:{v:4.25,t:"Advanced"},any:{v:null,t:"All levels"}};
+const ST={ok:"Checked on the club's own site",check:"Details not published; contact the club",past:"Last session ended",tba:"Next dates not posted"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ld=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PP={"penn":70,"legacy":50,"court16-phl":45,"spta":30,"jphilip":65,"goldman":44,"ymca-sf":null,"julio":110,"pttdh":65,"pyc-chi":69,"nu-rec":32,"glenview":32,"totl":32,"lsf":38,"usta-chi":15,"skokie":3,"maywood":65,"infinite":67,"tprime":61,"knoll":35,"strand":41,"crestmont":52,"tiger":43,"firstserve":40,"hoboken":95,"vdm":108,"vdm-adv":115,"newk":155,"nike-acton":305,"nike-lq":342,"stratton":200};
+const WK={
+"penn":{x:[["ab","3","18:00",120,"Adult 2.5 clinic"],["ab","5","18:00",120,"2.5–3.0 Live Ball"],["ab","6","12:00",120,"2.5–3.0 Live Ball"],["int","4","18:00",120,"3.5 Clinic"]]},
+"goldman":{f:"2027-01-04",t:"2027-02-28",x:[["beg","1","11:30",80,"Beginning"],["beg","1","17:30",80,"Beginning"],["beg","1","20:30",80,"Beginning"],["beg","2","14:30",80,"Beginning"],["beg","3","10:30",80,"Beginning"],["beg","4","10:00",80,"Beginning"],["beg","5","10:00",80,"Beginning"],["beg","6","17:40",80,"Beginning"],["beg","6","19:10",80,"Beginning"],["beg","0","17:40",80,"Beginning"],
+ ["beg","1","10:00",80,"Advanced Beginning"],["beg","1","19:00",80,"Advanced Beginning"],["beg","2","10:00",80,"Advanced Beginning"],["beg","2","20:30",80,"Advanced Beginning"],["beg","3","12:00",80,"Advanced Beginning"],["beg","3","17:30",80,"Advanced Beginning"],["beg","4","10:00",80,"Advanced Beginning"],["beg","4","20:30",80,"Advanced Beginning"],["beg","5","13:00",80,"Advanced Beginning"],["beg","6","16:10",80,"Advanced Beginning"],["beg","6","19:10",80,"Advanced Beginning"],["beg","0","16:10",80,"Advanced Beginning"],
+ ["ab","1","13:00",80,"Intermediate (2.0–2.5)"],["ab","2","10:00",80,"Intermediate (2.0–2.5)"],["ab","2","17:30",80,"Intermediate (2.0–2.5)"],["ab","2","19:00",80,"Intermediate (2.0–2.5)"],["ab","3","13:30",80,"Intermediate (2.0–2.5)"],["ab","3","19:00",80,"Intermediate (2.0–2.5)"],["ab","3","20:30",80,"Intermediate (2.0–2.5)"],["ab","4","11:30",80,"Intermediate (2.0–2.5)"],["ab","4","17:30",80,"Intermediate (2.0–2.5)"],["ab","4","19:00",80,"Intermediate (2.0–2.5)"],["ab","6","13:10",80,"Intermediate (2.0–2.5)"],["ab","6","17:40",80,"Intermediate (2.0–2.5)"],["ab","0","14:40",80,"Intermediate (2.0–2.5)"],
+ ["ab int","1","11:30",80,"NTRP 3.0"],["ab int","2","11:30",80,"NTRP 3.0"],["ab int","4","14:30",80,"NTRP 3.0"],["ab int","5","10:00",80,"NTRP 3.0"],["ab int","5","19:00",80,"NTRP 3.0"],["ab int","6","14:40",80,"NTRP 3.0"],["ab int","0","19:10",80,"NTRP 3.0"],
+ ["ab int","1","10:00",80,"Drill & Play (2.5+)"],["ab int","2","14:30",80,"Drill & Play (2.5+)"],["ab int","4","14:30",80,"Drill & Play (2.5+)"],["ab int","6","14:40",80,"Drill & Play (2.5+)"],["ab int","0","13:10",80,"Drill & Play (2.5+)"],["ab int","0","19:10",80,"Drill & Play (2.5+)"],
+ ["int","2","13:00",80,"NTRP 3.5"],["int","4","13:00",80,"NTRP 3.5"],["int","5","19:40",80,"NTRP 3.5"],["int","6","14:40",80,"NTRP 3.5"],["int","0","13:10",80,"NTRP 3.5"],
+ ["int","1","14:30",80,"Live Ball & Doubles (3.0+)"],["int","2","11:30",80,"Live Ball & Doubles (3.0+)"],["int","3","13:30",80,"Live Ball & Doubles (3.0+)"],["int","3","19:30",60,"Live Ball & Doubles (3.0+)"],["int","4","11:30",80,"Live Ball & Doubles (3.0+)"],["int","5","11:30",80,"Live Ball & Doubles (3.0+)"],
+ ["adv","5","11:30",80,"NTRP 4.0+ / 4.5+"],["adv","6","16:10",80,"NTRP 4.0+ / 4.5+"],
+ ["any","1","13:00",80,"Cardio tennis"],["any","3","10:30",80,"Cardio tennis"],["any","4","13:00",80,"Cardio tennis"],["any","5","13:00",80,"Cardio tennis"]]},
+"nu-rec":{f:"2027-01-03",t:"2027-03-12",x:[["beg","2","09:45",90,"Beginner"],["beg","4","12:45",75,"Beginner"],["beg","5","12:30",60,"Beginner"],
+ ["ab","1","17:00",90,"Advanced Beginner"],["ab","4","11:30",75,"Advanced Beginner"],["ab int","1","11:15",75,"Adv. Beginner/Intermediate"],["ab int","2","11:15",90,"Adv. Beginner/Intermediate"],["ab int","3","09:45",60,"Adv. Beginner/Intermediate"],
+ ["int","1","09:45",0,"Intermediate"],["int","1","18:30",0,"Intermediate"],["int","2","12:45",0,"Intermediate"],["int","3","12:15",0,"Intermediate"],["int","5","09:45",0,"Intermediate"],["int","5","11:15",0,"Intermediate"],["int","0","15:00",0,"Intermediate"],["int","0","16:15",0,"Intermediate"],
+ ["int adv","1","09:45",0,"Adv. Intermediate/Advanced"],["int adv","2","19:00",0,"Adv. Intermediate/Advanced"],["int adv","3","18:30",0,"Adv. Intermediate/Advanced"],["adv","2","19:00",0,"Advanced"],["adv","3","10:45",0,"Advanced"],["adv","4","18:30",0,"Advanced"],
+ ["any","1","12:30",0,"Cardio tennis"],["any","1","13:30",0,"Cardio tennis"],["any","4","10:30",0,"Cardio tennis"],["any","5","12:30",0,"Cardio tennis"]]},
+"glenview":{f:"2026-11-30",t:"2027-03-06",x:[["beg","1","12:00",60,"Start/Restart (Levels 7/8/9)"],["beg","1","18:30",60,"Start/Restart (Levels 7/8/9)"],["beg","2","16:00",60,"Start/Restart (Levels 7/8/9)"],["beg","3","09:00",60,"Start/Restart (Levels 7/8/9)"],["beg","5","10:30",60,"Start/Restart (Levels 7/8/9)"],["beg","5","15:30",60,"Start/Restart (Levels 7/8/9)"],["beg","5","16:30",60,"Start/Restart (Levels 7/8/9)"],["beg","6","14:30",60,"Start/Restart (Levels 7/8/9)"],
+ ["ab","1","13:00",90,"Levels 6/7/8"],["ab","1","18:30",90,"Levels 6/7/8"],["ab","2","18:30",90,"Levels 6/7/8"],["ab","3","11:30",90,"Levels 6/7/8"],["ab","3","18:30",90,"Levels 6/7/8"],["ab","4","11:00",90,"Levels 6/7/8"],["ab","5","10:30",90,"Levels 6/7/8"],["ab","6","11:30",90,"Levels 6/7/8"],
+ ["ab","1","10:30",90,"Levels 5/6/7"],["ab","2","13:00",90,"Levels 5/6/7"],["ab","2","18:30",90,"Levels 5/6/7"],["ab","2","20:00",90,"Levels 5/6/7"],["ab","3","17:00",90,"Levels 5/6/7"],["ab","5","13:00",90,"Levels 5/6/7"],["ab","6","13:00",90,"Levels 5/6/7"],
+ ["int","1","09:00",90,"Levels 4/5/6"],["int","1","18:30",90,"Levels 4/5/6"],["int","3","10:00",90,"Levels 4/5/6"],["int","3","20:00",90,"Levels 5/6"],["int","4","09:30",90,"Levels 4/5/6"],["int","1","20:00",90,"Levels 4/5"],
+ ["adv","2","09:00",90,"Levels 3/4 (approval)"],["adv","5","09:00",90,"Levels 3/4 (approval)"],["adv","1","20:00",90,"Levels 1/2/3 (approval)"]]},
+"maywood":{f:"2026-09-08",t:"2026-12-23",x:[["beg","12345","12:00",60,"Intro to Tennis or Rally Ready"],["beg","4","18:00",60,"Intro to Tennis"],["beg","60","09:00",60,"Intro to Tennis"],["beg","3","20:00",60,"Rally Ready"],["beg","3","21:00",60,"Rally Ready"],["beg","4","19:00",60,"Rally Ready"],["beg","5","18:00",60,"Rally Ready"],["beg","0","17:30",60,"Rally Ready"],
+ ["ab","234","10:30",90,"Adult Clinic 2.5–3.0"],["ab int","1","10:30",90,"Adult Clinic 2.5–3.5"],["ab int","3","09:00",90,"Adult Clinic 2.5–3.5"],["ab int","13","20:00",90,"Mixed clinic 2.0–4.0"],["ab int","5","09:00",90,"Mixed clinic 2.0–4.0"],
+ ["int","2","09:00",90,"Adult Clinic 3.0–3.5"],["int","5","10:30",90,"Adult Clinic 3.0–3.5"],["int adv","0","18:30",90,"Adult Clinic 3.0–4.0"],["int","2","12:00",120,"Round Robin 3.0+"],["int","24","21:00",120,"Round Robin 3.0+"],["int","0","20:00",120,"Round Robin 3.0+"],["int","5","20:00",0,"Hotshots"],
+ ["adv","14","09:00",90,"Adult Clinic 3.5–4.0"],["int adv","13","21:30",0,"Singles match play 3.0–4.5"]]},
+"infinite":{f:"2027-01-04",t:"2027-04-11",x:[["beg","13","20:00",120,"Beginner"],["beg","4","10:00",0,"Beginner"],["beg","5","06:30",0,"Beginner"],["beg","6","11:00",0,"Beginner"],["beg","0","09:00",0,"Beginner"],
+ ["ab","13","20:00",120,"Advanced Beginner"],["ab","2","10:00",0,"Advanced Beginner"],["ab","5","06:30",0,"Advanced Beginner"],["ab","5","10:00",0,"Advanced Beginner"],["ab","6","09:00",0,"Advanced Beginner"],["ab","6","11:00",0,"Advanced Beginner"],["ab","0","09:00",0,"Advanced Beginner"],["ab","0","11:00",0,"Advanced Beginner"],
+ ["ab","24","12:00",120,"Adv. Beginner doubles match play"],["ab","0","19:00",0,"Adv. Beginner doubles match play"],["ab","5","20:00",0,"Adv. Beginner match play"],
+ ["int","24","20:00",120,"Intermediate"],["int","3","10:00",0,"Intermediate"],["int","6","09:00",0,"Intermediate"],["int","0","09:00",0,"Intermediate"],["int","0","11:00",0,"Intermediate"],["adv","24","20:00",120,"Advanced"]]},
+"tprime":{x:[["ab","6","10:00",60,"Advanced Beginner"],["ab","6","14:00",60,"Advanced Beginner"]]},
+"knoll":{f:"2027-01-02",t:"2027-04-29",x:[["beg","4","20:00",60,"Beginner"],["beg","6","14:30",60,"Beginner"],["ab","4","18:00",60,"Adv Beginner"],["ab","6","13:30",60,"Adv Beginner"],["ab","14","19:00",60,"High Adv Beginner"],["int","4","19:00",60,"Intermediate"],["int","6","13:30",60,"Intermediate"],["adv","2","19:30",90,"Advanced"]]},
+"crestmont":{f:"2027-01-03",t:"2027-04-11",x:[["beg","4","18:00",90,"Beginner"],["beg","5","12:00",90,"Beginner"],["int","4","20:30",90,"Intermediate men"],["int adv","1","12:30",90,"Int./Advanced ladies"]]}
+};
+const SH={"penn":"Penn Tennis Center","goldman":"Goldman Tennis Center","nu-rec":"Northwestern Tennis","glenview":"Glenview Tennis Club","maywood":"Maywood Racquets","infinite":"Infinite Future","tprime":"Tennis Prime","knoll":"The Knoll","crestmont":"Crestmont","vdm":"Van der Meer","vdm-adv":"Van der Meer","newk":"Newcombe Ranch","firstserve":"First Serve","strand":"Strand"};
+const S={lvl:ls.get("cb.lvl","ab"),sort:ls.get("cb.sort","dist"),maxd:ls.get("cb.maxd2","25"),dys:ls.get("cb.dys","any"),cv:ls.get("cb.cv","all"),booked:new Set(ls.get("cb.booked",[])),saved:new Set(ls.get("cb.saved",[])),base:ls.get("cb.base",{k:"nu",name:BASES[0][1],lat:BASES[0][2],lon:BASES[0][3]})};
+if(!LV[S.lvl])S.lvl="ab";if(!["any","wd","we"].includes(S.dys))S.dys="any";if(!["all","sb","b"].includes(S.cv))S.cv="all";
+let dbRef=null,writing=Promise.resolve();
+function persist(){ls.set("cb.lvl",S.lvl);ls.set("cb.sort",S.sort);ls.set("cb.maxd2",S.maxd);ls.set("cb.dys",S.dys);ls.set("cb.cv",S.cv);ls.set("cb.booked",[...S.booked]);ls.set("cb.saved",[...S.saved]);ls.set("cb.base",S.base);
+ if(dbRef){const d={lvl:S.lvl,sort:S.sort,maxd:S.maxd,dys:S.dys,cv:S.cv,booked:[...S.booked],saved:[...S.saved],base:S.base};writing=writing.then(()=>dbRef.set(d)).catch(()=>{})}}
+function hav(a,b,c,d){const r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*3958.8*Math.asin(Math.sqrt(h))}
+const mins=t=>{if(!t)return Infinity;const h=/(\d+)\s*h/.exec(t),m=/(\d+)\s*min/.exec(t),m2=/h\s*(\d+)m/.exec(t);return(h?+h[1]*60:0)+(m?+m[1]:m2?+m2[1]:0)};
+function trip(p){if(!p.c)return null;const B=S.base;
+ const G=B.k==="nu"?p.gm:B.k==="wny"?p.gw:null;
+ if(G){const[mi,dr,tr,wk,bk]=G;let go;
+  if(mins(wk)<=25)go="Walk ("+wk+")";else if(mins(bk)<=20)go="Bike ("+bk+") or drive";else if(tr&&mins(tr)<=45&&mins(tr)<=mins(dr)*3)go="Public transit ("+tr+") or drive";else if(mi>120)go="Drive, as a weekend trip";else go="Drive ("+dr+")";
+  return{mi,exact:B.k,go,modes:[["Drive",dr],["Transit",tr],["Bike",bk],["Walk",wk]].filter(m=>m[1])}}
+ const d=hav(B.lat,B.lon,p.c[0],p.c[1])*1.25;let go;
+ if(d<=1)go="Walk";else if(d<=3)go="Bike, bus or walk";else if(d<=10)go="Drive or public transit";else if(d<=60)go="Drive";else if(d<=350)go="Drive or train, as a weekend trip";else go="Fly";
+ return{mi:d,exact:0,go,modes:[]}}
+const fmtMi=m=>m<10?m.toFixed(1):Math.round(m).toLocaleString();
+function dirUrl(p){const o=S.base.k==="geo"?S.base.lat+","+S.base.lon:S.base.name;return"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(o)+"&destination="+encodeURIComponent(p.c?p.c.join(","):p.where)}
+function fit(p){const L=LV[S.lvl].v;if(L==null)return null;
+ if(p.cls&&!p.allLv){const has=p.cls.some(c=>c[0]===S.lvl);return has?["good","Has a class at your level"]:["low","No class at your level"]}
+ if(p.lv[0]<=L&&L<=p.lv[1])return p.allLv?["good","Open to your level"]:["good","Good fit for you"];
+ if(L<p.lv[0])return p.lv[0]-L<=0.5?["stretch","A stretch for now"]:["low","Above your level"];
+ return["low","Below your level"]}
+const lvTxt=p=>p.allLv?"All levels":p.lv[0].toFixed(1)+"–"+p.lv[1].toFixed(1);
+function nextEv(p){let best=null;for(const e of p.ev||[]){const s=ld(e[0]),en=e[1]?ld(e[1]):s;if(en<TODAY)continue;if(!best||s<best.s)best={s,en,t:e[2]||""}}return best}
+const fd=d=>MO[d.getMonth()]+" "+d.getDate();
+function nextTxt(p){const e=nextEv(p);if(!e)return"";const t=e.t.toLowerCase();
+ if(/registration (closes|opens)/.test(t))return(/closes/.test(t)?"Register by ":"Registration opens ")+fd(e.s);
+ if(e.s<TODAY)return"Running now until "+fd(e.en);
+ return(p.ev.length>1&&!e.t?"Next date: ":"Starts ")+fd(e.s)+(e.en>e.s?"–"+fd(e.en):"")}
+function tripHtml(p){const t=trip(p);if(!t)return"";
+ return`<div class="trip"><span class="mi">${fmtMi(t.mi)} mi</span><span class="go">Suggested: ${esc(t.go)}</span>${t.modes.map(m=>`<span class="nw">${m[0]} ${esc(m[1])}</span>`).join("")}<a href="${esc(dirUrl(p))}" target="_blank" rel="noopener">Directions</a><small>${t.exact==="nu"?"Google Maps routes from Northwestern campus, checked Dec 7, 2026 in the evening":t.exact==="wny"?"Google Maps routes from West New York, NJ, checked Dec 7, 2026 late evening. Transit times vary by time of day":"Estimated road distance from "+esc(S.base.name||"your location")+". Tap Directions for exact Google Maps times"}</small></div>`}
+function card(p,open){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),t=trip(p);
+ const cl=(p.cls||[]).filter(c=>(S.lvl==="any"||c[0]===S.lvl||c[0]===S.lvl+"n"||c[0]==="any")&&(S.dys==="any"||!lineDays(c[1])||lineDays(c[1]).includes(S.dys)));
+ const dd=days(p),dTag=!dd?(S.dys!=="any"?"Days not published":""):dd.includes("wd")&&dd.includes("we")?"Weekdays and weekends":dd.includes("we")?"Weekends":"Weekdays";
+ const pp=p.ppl;
+ return`<article class="card"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>
+<div class="tags">${nx?`<span class="tag tag-date">${esc(nx)}</span>`:""}${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${dTag&&!(dTag==="Weekends"&&/weekend/i.test(p.type))?`<span class="tag">${dTag}</span>`:""}</div>
+<p class="sum">${p.mob?`<span><b>Comes to you</b> · ${esc(p.where)}</span>`:t?`<span><b>${fmtMi(t.mi)} mi</b> · ${esc(t.go)}</span>`:""}${pp&&!/not published|see registration|^varies/i.test(pp)?`<span><b>${esc(pp)}</b></span>`:""}${p.size&&!/not published/i.test(p.size)?`<span>${esc(/^[\d–-]+$/.test(p.size)?p.size+" players":p.size)}</span>`:""}</p>
+<details class="more"${open?" open":""}><summary>Show details</summary>
+<div class="tags"><span class="tag">${esc(p.type)}</span><span class="tag">NTRP ${lvTxt(p)}</span></div>
+${p.mob?"":tripHtml(p)}
+<div class="facts"><div class="fact"><span>Session length</span><b>${esc(p.len)}</b></div><div class="fact"><span>Price per lesson</span><b>${esc(p.ppl)}</b></div><div class="fact"><span>Players per class</span><b>${esc(p.size)}</b></div></div>
+${cl.length?`<ul class="cls">${cl.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul>`:""}
+<dl><dt>Where</dt><dd>${esc(p.where)}</dd><dt>Price</dt><dd>${esc(p.price)}</dd><dt>Details</dt><dd>${esc(p.when)}</dd></dl>
+<div class="why">${esc(p.why)}</div>
+<p class="src">${ST[p.st]} · ${CHECKED} · <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a></p></details>
+<div class="foot">${p.reg?`<a class="reg" href="${esc(p.reg)}" target="_blank" rel="noopener">${esc(p.regT||"Register")} ↗</a>`:`<span class="src">No online sign-up. See details.</span>`}<button class="save" type="button" data-s="${p.id}" aria-pressed="${sv}">${sv?"Saved ✓":"☆ Save"}</button></div></article>`}
+const WE=/\b(sat|sun|weekends?)\b/i,WD=/\b(mon|tue|tues|wed|thu|thur|thurs|fri|weekdays?|monday|tuesday|wednesday|thursday|friday)\b/i,WEw=/\b(saturday|sunday)\b/i;
+function lineDays(t){const e=WE.test(t)||WEw.test(t),d=WD.test(t);return(d?"wd":"")+(e?" we":"")}
+function days(p){if(p.dy)return p.dy;const t=[(p.cls||[]).map(c=>c[1]).join(" "),p.len,p.when].join(" ");return lineDays(t).trim()}
+const okDay=p=>{if(S.dys==="any")return true;const d=days(p);return!d||d.includes(S.dys)};
+const okLvl=p=>{const f=fit(p);return!f||f[0]!=="low"};
+const dist=p=>{const t=trip(p);return t?t.mi:null};
+const okDist=p=>{if(S.maxd==="0")return true;const d=dist(p);return d!=null&&d<=+S.maxd};
+function sortList(L){const rk={good:0,stretch:1,low:2},D=p=>dist(p)??1e9;
+ if(S.sort==="price")L.sort((a,b)=>(PP[a.id]??1e9)-(PP[b.id]??1e9)||D(a)-D(b));
+ else if(S.sort==="soon")L.sort((a,b)=>{const x=nextEv(a),y=nextEv(b);return(x?Math.max(x.s,TODAY):1e15)-(y?Math.max(y.s,TODAY):1e15)||D(a)-D(b)});
+ else if(S.sort==="fit")L.sort((a,b)=>rk[(fit(a)||["good"])[0]]-rk[(fit(b)||["good"])[0]]||D(a)-D(b));
+ else L.sort((a,b)=>D(a)-D(b));return L}
+function programs(saved){
+ if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));return bookedList()+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(card).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
+ const L=sortList(P.filter(p=>okLvl(p)&&okDay(p)&&okDist(p)));
+ const far=P.filter(p=>okLvl(p)&&okDay(p)&&!okDist(p)).length,off=P.filter(p=>!okLvl(p)).length,offD=P.filter(p=>okLvl(p)&&!okDay(p)).length;
+ let n=`${L.length} program${L.length===1?"":"s"} within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}`;
+ if(far)n+=`. <button class="lnk" type="button" data-more>Show ${far} farther away</button>`;
+ if(off&&S.lvl!=="any")n+=` · ${off} hidden as not your level`;
+ if(offD)n+=` · ${offD} hidden as ${S.dys==="we"?"weekday only":"weekend only"}`;
+ return`<p class="note">${n}.</p>`+(L.length?L.map(card).join(""):`<div class="empty">Nothing this close. Choose a larger distance.</div>`)}
+
+let wkOff=0,lastFocus=null,cur=null;
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const bkKey=(p,dw,t,l)=>p.id+"|"+dw+"|"+t+"|"+l;
+const bkState=(b,day)=>S.booked.has(b+"|*")?"week":S.booked.has(b+"|"+ymd(day))?"once":"";
+const t12=(h,m)=>(h%12||12)+(m?":"+String(m).padStart(2,"0"):"")+(h<12?"am":"pm");
+function tRange(t,d){const[h,m]=t.split(":").map(Number);if(!d)return t12(h,m);const e=h*60+m+d;return t12(h,m).replace(/(am|pm)$/,(x)=>((h<12)===(Math.floor(e/60)%24<12)?"":x))+"–"+t12(Math.floor(e/60)%24,e%60)}
+const lvOk=k=>S.lvl==="any"||k==="any"||k.split(" ").includes(S.lvl);
+const sameD=(a,b)=>a.getTime()===b.getTime();
+function calItems(day){const dw=String(day.getDay()),out=[];
+ const keep=(p,bk,lvPass)=>S.cv==="b"?!!bk:bk?true:(S.cv==="sb"&&!S.saved.has(p.id))?false:lvPass&&okDist(p);
+ for(const p of P){const w=WK[p.id];
+  if(w&&(!w.f||ld(w.f)<=day)&&(!w.t||day<=ld(w.t)))w.x.forEach((it,i)=>{if(!it[1].includes(dw))return;const b=bkKey(p,dw,it[2],it[4]),bk=bkState(b,day);
+   if(keep(p,bk,lvOk(it[0])))out.push({p,i,t:it[2],d:it[3],l:it[4],k:"cls",b,bk})});
+  (p.ev||[]).forEach((e,i)=>{const a=ld(e[0]),en=e[1]?ld(e[1]):a,span=(en-a)/864e5,b=p.id+"|ev|"+e[0],bk=S.booked.has(b)?"ev":"";
+   const k=span<=4?(day>=a&&day<=en?(span===0?"dl":"camp"):""):(sameD(day,a)?"start":"");
+   if(k&&keep(p,bk,okLvl(p)))out.push({p,e:i,l:e[2]||p.n,k,b,bk})})}
+ return out.sort((x,y)=>(x.t||"")<(y.t||"")?-1:(x.t||"")>(y.t||"")?1:0)}
+function calendar(){const mon=new Date(TODAY);mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+7*wkOff);
+ let ds=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
+ if(S.dys==="wd")ds=ds.slice(0,5);else if(S.dys==="we")ds=ds.slice(5);
+ const end=new Date(mon);end.setDate(mon.getDate()+6);
+ const lab=fd(mon)+" – "+(mon.getMonth()===end.getMonth()?end.getDate():fd(end))+", "+end.getFullYear();
+ const noT=P.filter(p=>okLvl(p)&&okDist(p)&&okDay(p)&&!WK[p.id]&&!(p.ev||[]).length).length;
+ const cols=ds.map(d=>{const it=calItems(d),td=sameD(d,TODAY);
+  return`<section class="dcol${td?" today":""}" aria-label="${DW[d.getDay()]} ${fd(d)}"><h3><span>${DW[d.getDay()]} ${d.getDate()}</span>${td?"<small>Today</small>":""}</h3>${it.length?it.map(x=>{const di=dist(x.p);
+   return`<button class="ci ci-${x.k}${x.bk?" ci-bk":""}" type="button" data-o="${x.p.id}" data-i="${x.i??""}" data-e="${x.e??""}" data-d="${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}"><span class="tm">${x.t?tRange(x.t,x.d):x.k==="dl"?"Deadline":x.k==="start"?"Session starts":"All day"}</span><b>${esc(SH[x.p.id]||x.p.o.split(/[,(]/)[0].trim())}</b><span class="lb">${esc(x.l)}</span>${x.bk?`<span class="bkd">Booked ✓</span>`:""}${di!=null?`<small>${fmtMi(di)} mi${S.saved.has(x.p.id)?" · Saved":""}</small>`:""}</button>`}).join(""):`<p class="none">No classes</p>`}</section>`}).join("");
+ return`<div class="wkbar"><h2>${lab}</h2><button class="chip" type="button" data-w="-1" aria-label="Previous week">‹ Prev</button><button class="chip" type="button" data-w="0">This week</button><button class="chip" type="button" data-w="1" aria-label="Next week">Next ›</button><label class="cvl"><span>Show</span><select id="cv"><option value="all"${S.cv==="all"?" selected":""}>All classes</option><option value="sb"${S.cv==="sb"?" selected":""}>Saved and booked</option><option value="b"${S.cv==="b"?" selected":""}>Only booked</option></select></label></div>
+<p class="note">${S.cv==="b"?"Only classes you marked as booked, whatever the filters above. ":S.cv==="sb"?"Classes from programs you saved, plus anything you booked. ":""}${S.cv==="b"?"":`Classes for your level within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}, shown only inside each club's published session dates. `} Holidays aren't marked, so check closures with the club. Tap any class for details, travel and the sign-up link.${noT?` ${noT} more program${noT===1?"":"s"} don't publish class times, so they're only in <a href="#programs">Programs</a>.`:""}</p>
+<div class="week" style="--n:${ds.length}">${cols}</div>${S.cv!=="all"&&!ds.some(d=>calItems(d).length)?`<div class="empty">${S.cv==="b"?"Nothing booked this week. Tap a class and choose Booked.":"Nothing saved or booked this week."}</div>`:""}`}
+function openSheet(btn){const p=P.find(x=>x.id===btn.dataset.o);if(!p)return;lastFocus=btn;
+ const[y,m,dd]=btn.dataset.d.split("-").map(Number),day=new Date(y,m-1,dd);let head="";
+ if(btn.dataset.i!==""){const it=WK[p.id].x[+btn.dataset.i];head=`${DW[day.getDay()]} ${fd(day)}, ${tRange(it[2],it[3])}${it[3]?"":" start"} · ${esc(it[4])}`}
+ else if(btn.dataset.e!==""){const e=p.ev[+btn.dataset.e];head=`${fd(ld(e[0]))}${e[1]?" – "+fd(ld(e[1])):""} · ${esc(e[2]||p.n)}`}
+ if(btn.dataset.i!==""){const it=WK[p.id].x[+btn.dataset.i];cur={p,b:bkKey(p,String(day.getDay()),it[2],it[4]),day,ev:0}}else{const e=p.ev[+btn.dataset.e];cur={p,b:p.id+"|ev|"+e[0],day,ev:1}}
+ sheetBody.innerHTML=`<p class="sh-when">${head}</p><div id="bkBox">${bkBox()}</div>${card(p,true)}`;sheet.hidden=false;document.body.style.overflow="hidden";sheet.querySelector(".x").focus()}
+function bkBox(){if(!cur)return"";const st=cur.ev?(S.booked.has(cur.b)?"ev":""):bkState(cur.b,cur.day);
+ if(st)return`<div class="bkbox on"><b>Booked ✓</b> ${st==="week"?"every week this session":st==="once"?"for "+fd(cur.day)+" only":""}<button class="chip" type="button" data-bk="off">Unbook</button></div>`;
+ return`<div class="bkbox"><b>Booked this?</b>${cur.ev?`<button class="chip" type="button" data-bk="ev">Mark as booked</button>`:`<button class="chip" type="button" data-bk="once">This date only</button><button class="chip" type="button" data-bk="week">Every week</button>`}</div>`}
+function setBk(m){const b=cur.b;if(cur.ev){m==="off"?S.booked.delete(b):S.booked.add(b)}
+ else{const one=b+"|"+ymd(cur.day);if(m==="off"){S.booked.delete(b+"|*");S.booked.delete(one)}else if(m==="week"){S.booked.add(b+"|*");S.booked.delete(one)}else S.booked.add(one)}
+ persist();document.getElementById("bkBox").innerHTML=bkBox();render()}
+function bookedList(){const L=[...S.booked].map(k=>{const q=k.split("|"),p=P.find(x=>x.id===q[0]);if(!p)return null;
+  if(q[1]==="ev"){const e=(p.ev||[]).find(e=>e[0]===q[2]);return{k,s:q[2],t:`${e?fd(ld(e[0]))+(e[1]?" – "+fd(ld(e[1])):""):q[2]} · ${esc(SH[p.id]||p.o)} · ${esc(e&&e[2]||p.n)}`}}
+  const when=q[4]==="*"?"Every "+DW[+q[1]]:DW[+q[1]]+" "+fd(ld(q[4]));
+  return{k,s:q[4]==="*"?"0"+q[1]:q[4],t:`${when}, ${tRange(q[2],(WK[p.id]?.x.find(x=>x[2]===q[2]&&x[4]===q[3])||[])[3])} · ${esc(SH[p.id]||p.o)} · ${esc(q[3])}`}}).filter(Boolean).sort((a,b)=>a.s<b.s?-1:1);
+ if(!L.length)return"";
+ return`<h2 class="bkh">Booked classes</h2><ul class="bkl">${L.map(x=>`<li><span>${x.t}</span><button class="lnk" type="button" data-ub="${esc(x.k)}">Unbook</button></li>`).join("")}</ul><h2 class="bkh">Saved programs</h2>`}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow="";if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+function levels(){const on={beg:[0],ab:[1,2],int:[2,3],adv:[4]}[S.lvl]||[];
+ const rs=[["2.0","new player"],["2.5","rallies slowly"],["3.0","consistent at medium pace"],["3.5","directs the ball"],["4.0","dependable, plans points"]];
+ return`<div class="lv"><h2>Where you are on the ladder</h2><div class="ladder">${rs.map((r,i)=>`<div class="rung ${on.includes(i)?"on":""}">${r[0]}<small>${r[1]}</small></div>`).join("")}</div>
+<p class="note">NTRP is the USTA rating scale. Clubs name their levels differently, so this board matches each club's own labels to these four levels.</p>
+<h2>Beginner (1.0–2.0)</h2><ul><li>Cheapest starts: Maywood's Intro to Tennis ($30), Tennis Prime outdoor ($40), USTA Tennis 101 in summer.</li><li>Northwestern, Knoll and Strand all run true beginner groups.</li></ul>
+<h2>Advanced beginner (2.5–3.0)</h2><ul><li>Classes labelled Advanced Beginner: Northwestern (Mon 5pm), Knoll (Thu 6pm, Sat 1:30pm), Tennis Prime (weekends), Infinite Future, Strand, Tennis on the Lake 2.1–2.7.</li><li>Maywood's 2.5–3.0 clinics run weekday mornings; its 2.0–4.0 clinics run Mon and Wed evenings.</li><li>Pick live-ball drills over pure stroke lessons, and try one drop-in before a full session.</li><li>For a camp, choose one that groups by level, such as Van der Meer's 2.0–4.5 weekend.</li></ul>
+<h2>Intermediate (3.0–3.5)</h2><ul><li>Drill-and-play clinics at 3.0–3.5, round robins (Maywood 3.0+) and leagues (Skokie social league).</li><li>Match play sessions at Infinite Future and Maywood build point play.</li></ul>
+<h2>Advanced (4.0+)</h2><ul><li>Northwestern Advanced, Knoll Advanced, Maywood singles match play and Van der Meer's 4.0+ weekends.</li></ul></div>`}
+const sheet=document.getElementById("sheet"),sheetBody=document.getElementById("sheetBody"),view=document.getElementById("view"),sel=document.getElementById("baseSel"),msg=document.getElementById("baseMsg"),townF=document.getElementById("townF");
+const dySel=document.getElementById("dys"),lvlSel=document.getElementById("lvl"),mdSel=document.getElementById("md"),soSel=document.getElementById("so");
+function baseUI(){const opts=BASES.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`);
+ if(S.base.k==="geo"||S.base.k==="town")opts.unshift(`<option value="${S.base.k}">${esc(S.base.name||"My location")}</option>`);
+ opts.push(`<option value="geo-ask">Use my current location</option>`,`<option value="other">Search a city or town…</option>`);sel.innerHTML=opts.join("");sel.value=S.base.k}
+function render(){const h=(location.hash||"#programs").slice(1),v=["programs","calendar","levels","saved"].includes(h)?h:"programs";
+ view.classList.toggle("wide",v==="calendar");
+ document.querySelectorAll("#tabs a").forEach(a=>{if(a.hash==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ lvlSel.value=S.lvl;mdSel.value=S.maxd;dySel.value=S.dys;soSel.value=S.sort;
+ view.innerHTML=v==="programs"?programs(false):v==="calendar"?calendar():v==="levels"?levels():programs(true)}
+function setBase(b){S.base=b;document.getElementById("town").value="";persist();baseUI();render()}
+sel.addEventListener("change",()=>{const k=sel.value;msg.textContent="";
+ if(k==="other"){document.getElementById("town").focus();sel.value=S.base.k;return}
+ if(k==="geo-ask"){const fail=()=>{msg.textContent="Your browser didn't share a location here. Choose a town instead.";sel.value=S.base.k};
+  if(!navigator.geolocation)return fail();msg.textContent="Asking your browser for your location…";
+  try{navigator.geolocation.getCurrentPosition(p=>{msg.textContent="";setBase({k:"geo",name:"My location",lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4)})},fail,{timeout:10000})}catch(e){fail()}return}
+ const b=BASES.find(x=>x[0]===k);if(b)setBase({k,name:b[1],lat:b[2],lon:b[3]})});
+const STN={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+const SUG=new Map();let sugT=0;
+document.getElementById("town").addEventListener("input",e=>{const q=e.target.value.trim(),hitS=SUG.get(q);if(hitS){msg.textContent="";return setBase(hitS)}
+ clearTimeout(sugT);if(q.length<3)return;sugT=setTimeout(async()=>{try{const nm=q.split(",")[0].trim();const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&countryCode=US&name="+encodeURIComponent(nm));const j=await r.json();
+  const L=(j.results||[]).map(g=>{const ab=Object.keys(STN).find(k=>STN[k]===g.admin1);return{k:"town",name:(g.name+(ab?", "+ab:"")).slice(0,60),lat:+g.latitude.toFixed(4),lon:+g.longitude.toFixed(4)}});
+  L.forEach(b=>SUG.set(b.name,b));document.getElementById("townList").innerHTML=L.map(b=>`<option value="${esc(b.name)}"></option>`).join("")}catch(err){}},300)});
+townF.addEventListener("submit",async e=>{e.preventDefault();const t=document.getElementById("town").value.trim();if(!t)return;if(SUG.get(t)){msg.textContent="";return setBase(SUG.get(t))}
+ const hit=BASES.find(b=>b[1].toLowerCase().startsWith(t.toLowerCase()));if(hit){msg.textContent="";return setBase({k:hit[0],name:hit[1],lat:hit[2],lon:hit[3]})}
+ const[nm,st0]=t.split(",").map(x=>x.trim()),st=(st0||"").toUpperCase(),stName=(STN[st]||st0||"").toLowerCase();
+ msg.textContent="Looking up "+t+"…";
+ try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=20&language=en&format=json&countryCode=US&name="+encodeURIComponent(nm));
+  const j=await r.json(),L=(j.results||[]).filter(x=>!stName||(x.admin1||"").toLowerCase()===stName);
+  const g=L[0];if(g){msg.textContent="";const ab=Object.keys(STN).find(k=>STN[k]===g.admin1);setBase({k:"town",name:(g.name+(ab?", "+ab:"")).slice(0,60),lat:+g.latitude.toFixed(4),lon:+g.longitude.toFixed(4)})}
+  else msg.textContent="Couldn't find that town. Try \"Town, ST\", for example Montclair, NJ."}catch(err){msg.textContent="Town lookup failed. Check your connection, or pick the nearest town from the list."}});
+lvlSel.addEventListener("change",()=>{S.lvl=lvlSel.value;persist();render()});
+mdSel.addEventListener("change",()=>{S.maxd=mdSel.value;persist();render()});
+soSel.addEventListener("change",()=>{S.sort=soSel.value;persist();render()});
+dySel.addEventListener("change",()=>{S.dys=dySel.value;persist();render()});
+view.addEventListener("change",e=>{if(e.target.id==="cv"){S.cv=e.target.value;persist();render()}});
+view.addEventListener("click",e=>{if(e.target.closest("[data-more]")){S.maxd="0";persist();render();return}
+ const w=e.target.closest("[data-w]");if(w){wkOff=w.dataset.w==="0"?0:wkOff+ +w.dataset.w;render();return}
+ const ub=e.target.closest("[data-ub]");if(ub){S.booked.delete(ub.dataset.ub);persist();render();return}
+ const ci=e.target.closest(".ci");if(ci){openSheet(ci);return}
+ const s=e.target.closest("[data-s]");if(s){const id=s.dataset.s;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();render()}});
+sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest(".x"))return closeSheet();
+ const bk=e.target.closest("[data-bk]");if(bk)return setBk(bk.dataset.bk);
+ const s=e.target.closest("[data-s]");if(s){const id=s.dataset.s;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();const on=S.saved.has(id);s.setAttribute("aria-pressed",on);s.textContent=on?"Saved ✓":"☆ Save";render()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet()});
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+baseUI();render();
+function applyRemote(d){if(!d)return;
+ if(Array.isArray(d.saved))S.saved=new Set([...S.saved,...d.saved.filter(x=>typeof x==="string")]);
+ if(Array.isArray(d.booked))S.booked=new Set([...S.booked,...d.booked.filter(x=>typeof x==="string")].slice(0,500));
+ if(d.lvl&&LV[d.lvl])S.lvl=d.lvl;if(["dist","soon","price","fit"].includes(d.sort))S.sort=d.sort;
+ if(["5","10","25","60","100","250","0"].includes(String(d.maxd)))S.maxd=String(d.maxd);if(["any","wd","we"].includes(d.dys))S.dys=d.dys;if(["all","sb","b"].includes(d.cv))S.cv=d.cv;
+ if(d.base&&typeof d.base.lat==="number")S.base={k:String(d.base.k),name:String(d.base.name||""),lat:d.base.lat,lon:d.base.lon}}
+const CFG=window.COURTSIDE_CONFIG||{},acctBtn=document.getElementById("acctBtn"),acctSheet=document.getElementById("acctSheet"),acctBody=document.getElementById("acctBody");
+let sb=null,me=null,amode="in",amsg="";
+try{if(CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase)sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey)}catch(e){sb=null}
+const nameOf=u=>(u.user_metadata&&u.user_metadata.name)||u.email.split("@")[0];
+function acctUI(){acctBtn.hidden=!sb;acctBtn.textContent=me?"👤 "+nameOf(me):"Sign in";
+ if(me){acctBody.innerHTML=`<p>Signed in as <b>${esc(me.email)}</b>. Your level, home base, saved programs and bookings are kept in your account, so they follow you to any phone or computer.</p><div class="arow"><button class="abig" type="button" data-out>Sign out</button></div><details><summary>Delete my saved data</summary><p>This removes your saved programs, bookings and settings from your account. It can't be undone.</p><button class="lnk danger" type="button" data-wipe>Delete my saved data</button></details><p class="amsg" aria-live="polite">${esc(amsg)}</p>`;return}
+ const up=amode==="up";
+ acctBody.innerHTML=`<div class="atabs" role="tablist"><button type="button" role="tab" aria-selected="${!up}" data-m="in">Sign in</button><button type="button" role="tab" aria-selected="${up}" data-m="up">Create account</button></div>
+<form id="aform" novalidate>${up?`<label>Name <input name="name" autocomplete="nickname" maxlength="40" placeholder="What friends call you"></label>`:""}<label>Email <input name="email" type="email" autocomplete="email" required></label><label>Password <input name="pw" type="password" autocomplete="${up?"new-password":"current-password"}" minlength="8" required></label>${up?`<p class="ahint">At least 8 characters.</p>`:""}<button class="abig" type="submit">${up?"Create account":"Sign in"}</button></form>
+<p class="amsg" aria-live="polite">${esc(amsg)}</p><p class="ahint">Without an account, your saves and bookings stay in this browser only.</p>`}
+function openAcct(){amsg="";acctUI();acctSheet.hidden=false;document.body.style.overflow="hidden";acctSheet.querySelector("input,button[data-out]")?.focus()}
+function closeAcct(){acctSheet.hidden=true;document.body.style.overflow="";acctBtn.focus()}
+acctBtn.addEventListener("click",openAcct);
+acctSheet.addEventListener("click",async e=>{if(e.target===acctSheet||e.target.closest("[data-close]"))return closeAcct();
+ const m=e.target.closest("[data-m]");if(m){amode=m.dataset.m;amsg="";acctUI();return}
+ if(e.target.closest("[data-out]")){await sb.auth.signOut();return}
+ if(e.target.closest("[data-wipe]")){try{await sb.from("prefs").delete().eq("user_id",me.id);S.saved=new Set();S.booked=new Set();ls.set("cb.saved",[]);ls.set("cb.booked",[]);amsg="Deleted.";render();acctUI()}catch(err){amsg="Couldn't delete. Try again."}}});
+acctSheet.addEventListener("submit",async e=>{e.preventDefault();const F=new FormData(e.target),email=String(F.get("email")||"").trim(),pw=String(F.get("pw")||"");
+ if(!/^\S+@\S+\.\S+$/.test(email)){amsg="Enter a valid email.";return acctUI()}if(pw.length<8){amsg="Password needs at least 8 characters.";return acctUI()}
+ const btn=e.target.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="One moment…";
+ let r;if(amode==="up")r=await sb.auth.signUp({email,password:pw,options:{data:{name:String(F.get("name")||"").trim().slice(0,40)}}});else r=await sb.auth.signInWithPassword({email,password:pw});
+ if(r.error){amsg=/invalid login/i.test(r.error.message)?"Email or password is wrong.":/already registered/i.test(r.error.message)?"That email already has an account. Sign in instead.":r.error.message;acctUI();return}
+ if(amode==="up"&&!r.data.session){amsg="Account created. Check your email to confirm it, then sign in.";amode="in";acctUI();return}});
+async function onUser(u,out){me=u;acctUI();
+ if(!u){dbRef=null;if(out){S.saved=new Set();S.booked=new Set();ls.set("cb.saved",[]);ls.set("cb.booked",[]);render()}return}
+ try{const{data,error}=await sb.from("prefs").select("*").eq("user_id",u.id).maybeSingle();if(error)throw error;
+  applyRemote(data);baseUI();render();
+  dbRef={set:d=>sb.from("prefs").upsert({user_id:u.id,...d,updated_at:new Date().toISOString()}).then(r=>{if(r.error)throw r.error})};persist();
+  if(!acctSheet.hidden)closeAcct()}catch(err){amsg="Signed in, but your saved data couldn't load. Try again later.";acctUI()}}
+if(sb){acctUI();let last;sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?ses.user:null;if(ev!=="SIGNED_OUT"&&(u?u.id:null)===(last?last.id:null))return;last=u;setTimeout(()=>onUser(u,ev==="SIGNED_OUT"),0)})}
+document.getElementById("shareBtn").addEventListener("click",async()=>{const url=location.origin+location.pathname,d={title:"Courtside Board",text:"Adult tennis clinics and camps by level, with a weekly calendar",url};
+ try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(url);msg.textContent="Link copied. Paste it to your friends."}}catch(e){}});
+let instEv=null;
+const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua),isMac=/Mac/.test(navigator.platform||ua);
+const standalone=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+const ban=document.getElementById("instBan"),banP=document.getElementById("banP"),banH=document.getElementById("banH"),banGo=document.getElementById("banGo"),banX=document.getElementById("banX");
+function banText(){
+ if(instEv){banH.textContent="Install Courtside Board";banP.textContent="Opens like an app from your home screen, with your saved classes one tap away.";banGo.hidden=false;banX.textContent="Not now";return}
+ banGo.hidden=true;
+ if(isIOS){banH.textContent="Add it to your home screen";banP.innerHTML=`Tap <b>Share</b> <svg class="shi" viewBox="0 0 20 20" aria-label="Share icon"><path d="M10 2v11M6 6l4-4 4 4M4 10v7h12v-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> ${/CriOS|FxiOS|EdgiOS/.test(ua)?"next to the address bar":"in Safari (it may be inside the <b>⋯</b> menu)"}, then <b>Add to Home Screen</b>.`;banX.textContent="Got it";return}
+ if(isAnd){banH.textContent="Add it to your home screen";banP.innerHTML="Open your browser menu <b>⋮</b>, then tap <b>Add to Home screen</b> or <b>Install app</b>.";banX.textContent="Got it";return}
+ banH.textContent="Bookmark Courtside Board";banP.innerHTML=`Press <kbd>${isMac?"⌘":"Ctrl"}</kbd> + <kbd>D</kbd> so you can find this week's classes fast.`;banX.textContent="Got it"}
+function showBan(){if(standalone())return;const until=+ls.get("cb.banUntil",0);if(until&&Date.now()<until)return;banText();ban.hidden=false}
+function hideBan(days){ban.hidden=true;ls.set("cb.banUntil",days?Date.now()+days*864e5:8.64e15)}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;if(!ban.hidden)banText()});
+addEventListener("appinstalled",()=>hideBan(0));
+banGo.addEventListener("click",async()=>{if(!instEv)return;instEv.prompt();try{const c=await instEv.userChoice;hideBan(c&&c.outcome==="accepted"?0:14)}catch(e){hideBan(14)}instEv=null});
+banX.addEventListener("click",()=>hideBan(banX.textContent==="Not now"?14:60));
+setTimeout(showBan,1200);
+document.getElementById("installBtn").addEventListener("click",async()=>{if(instEv){instEv.prompt();instEv=null}else{ls.set("cb.banUntil",0);banText();ban.hidden=false}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!acctSheet.hidden)closeAcct()});
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("../sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
