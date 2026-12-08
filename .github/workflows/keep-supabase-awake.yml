@@ -1,0 +1,17 @@
+# Free Supabase projects pause after about a week without activity.
+# This pings the project once a day so friends' accounts stay available.
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -fsS "https://bymaworjhoweznntzfng.supabase.co/auth/v1/settings" -H "apikey: sb_publishable_tLTXoVLJfXsiBG6RjUjNKQ_xm0wXc1s" -o /dev/null
+          curl -sS "https://bymaworjhoweznntzfng.supabase.co/rest/v1/prefs?select=user_id&limit=1" -H "apikey: sb_publishable_tLTXoVLJfXsiBG6RjUjNKQ_xm0wXc1s" -o /dev/null -w "%{http_code}\n"
