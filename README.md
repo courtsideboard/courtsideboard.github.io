@@ -1,5 +1,7 @@
 # Courtside Board
 
+Live app: https://quweining518.github.io/courtside-board/
+
 Adult tennis clinics and camps near Northwestern (Evanston), in North Jersey and across the US, by level. Weekly calendar, bookings, saved programs, and accounts so each friend keeps their own lists.
 
 It is a plain website (no build step) that installs on phones from the browser. Accounts and saved data use a free Supabase project.
