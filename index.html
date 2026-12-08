@@ -594,24 +594,33 @@ function alBox(){if(!cur||cur.ev)return"";const p=cur.p;if(!p.bw)return`<div cla
  const st=alState(),opens=new Date(cur.day);opens.setDate(opens.getDate()-p.bw.d);
  const [oh,om]=cur.it[2].split(":").map(Number);opens.setHours(oh,om,0,0);const past=opens<new Date();
  const when=past?`Booking for this date opened ${DW[opens.getDay()]} ${fd(opens)}, so you can book it now. Alerts cover the coming weeks (${p.bw.d} days ahead of each class).`:`Booking for this class opens ${DW[opens.getDay()]} ${fd(opens)} at ${tRange(cur.it[2],0)} (${p.bw.d} days ahead).`;
- if(st)return`<div class="bkbox on"><b>🔔 Alert on</b> ${st==="week"?"for every week":"for "+fd(cur.day)}<span class="ahint" style="flex-basis:100%">${when} We'll alert you 15 min before.</span><button class="chip" type="button" data-al="off">Turn off</button></div>`;
+ if(st)return`<div class="bkbox on"><b>🔔 Alert on</b> ${st==="week"?"for every week":"for "+fd(cur.day)}<span class="ahint" style="flex-basis:100%">${when} We'll alert you 15 min before.</span><button class="chip" type="button" data-al="off">Turn off</button></div>${pushHint()}`;
  return`<div class="bkbox"><b>🔔 Alert me when booking opens</b><span class="ahint" style="flex-basis:100%">${when}</span>${past?"":`<button class="chip" type="button" data-al="once">This date</button>`}<button class="chip" type="button" data-al="week">Every week</button></div>`}
 function occs(mode){const p=cur.p,w=WK[p.id],out=[],start=new Date(cur.day),lim=w&&w.t?ld(w.t):new Date(TODAY.getTime()+84*864e5);
  for(let d=new Date(start);d<=lim&&out.length<(mode==="week"?20:1);d.setDate(d.getDate()+7))out.push(new Date(d));return out}
 async function setAl(m){if(!sb||!me){openAcct();amsg="Sign in to get alerts on your phone or by email.";acctUI();return}
  const p=cur.p,b=cur.b,box=document.getElementById("alBox");
+ if(m==="push"){const ok=await ensurePush();box.innerHTML=alBox()+(ok?`<p class="ahint">✓ Notifications are on for this device.</p>`:"");return}
  if(m==="off"){S.alerts.delete(b+"|*");S.alerts.delete(b+"|"+ymd(cur.day));persist();await sb.from("reminders").delete().eq("user_id",me.id).like("key","al|"+b+"|%").is("sent_at",null);box.innerHTML=alBox();return}
- box.innerHTML=`<div class="bkbox"><span class="ahint">Turning on alerts…</span></div>`;const pushOk=await ensurePush();
+ box.innerHTML=`<div class="bkbox"><span class="ahint">Turning on alerts…</span></div>`;const pushOk=await ensurePush();pushWhy=pushOk?"":pushWhy;
  const tz=TZ[p.r]||"America/New_York",[hh,mi]=cur.it[2].split(":").map(Number),rows=[];
  for(const d of occs(m)){const cls=zUTC(d.getFullYear(),d.getMonth()+1,d.getDate(),hh,mi,tz),open=new Date(cls.getTime()-p.bw.d*864e5),fire=new Date(open.getTime()-15*6e4);if(fire<new Date())continue;
   rows.push({user_id:me.id,key:alKey(b,ymd(d)),fire_at:fire.toISOString(),title:"Booking opens in 15 min: "+(SH[p.id]||p.o.split(",")[0]),body:`${cur.it[4]}, ${DW[d.getDay()]} ${fd(d)} ${tRange(cur.it[2],cur.it[3])}. Opens at ${tRange(cur.it[2],0)}.${p.cx?" "+cxShort(p.cx)+".":""}`,url:p.reg||p.src,email_ok:S.emailAlerts!==false})}
  if(rows.length){const{error}=await sb.from("reminders").upsert(rows,{onConflict:"user_id,key,fire_at",ignoreDuplicates:true});if(error){box.innerHTML=`<div class="bkbox"><span class="amsg">Couldn't save the alert. Try again later.</span></div>`;return}}
- m==="week"?S.alerts.add(b+"|*"):S.alerts.add(b+"|"+ymd(cur.day));persist();box.innerHTML=alBox()+`<p class="ahint">${rows.length?rows.length+" alert"+(rows.length===1?"":"s")+" scheduled. ":"That booking window has already opened. "}${pushOk?"You'll get a notification on this device"+(S.emailAlerts!==false?" and an email.":"."):S.emailAlerts!==false?"Notifications aren't on for this device, so we'll email you.":"Notifications aren't on for this device and email alerts are off, so turn one on in Account."}</p>`}
-async function ensurePush(){try{if(!("serviceWorker"in navigator)||!("PushManager"in window)||!CFG.vapidPublicKey)return false;
- const perm=Notification.permission==="granted"?"granted":await Notification.requestPermission();if(perm!=="granted")return false;
+ m==="week"?S.alerts.add(b+"|*"):S.alerts.add(b+"|"+ymd(cur.day));persist();box.innerHTML=alBox()+`<p class="ahint">${rows.length?rows.length+" alert"+(rows.length===1?"":"s")+" scheduled. ":"That booking window has already opened. "}${pushOk?"You'll get a notification on this device"+(S.emailAlerts!==false?" and an email if email alerts are set up.":"."):""}</p>`}
+let pushWhy="";
+function pushHint(){if(!pushWhy)return"";return`<div class="bkbox" style="border-color:var(--warn)"><span class="ahint" style="flex-basis:100%"><b style="color:var(--warn)">This device won't get notifications yet.</b> ${pushWhy}</span><button class="chip" type="button" data-al="push">Try again</button></div>`}
+const isIOSd=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isApp=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+async function ensurePush(){pushWhy="";try{
+ if(!("serviceWorker"in navigator)||!("PushManager"in window)||!("Notification"in window)){pushWhy=isIOSd()&&!isApp()?"On iPhone and iPad, notifications only work from the Home Screen app. Tap Share, then Add to Home Screen, open Courtside Board from your Home Screen, sign in and turn the alert on there.":"This browser doesn't support web notifications. Try Chrome, Edge, Firefox or Safari.";return false}
+ if(!CFG.vapidPublicKey){pushWhy="Your browser loaded an old copy of the app. Reload the page and try again.";return false}
+ if(Notification.permission==="denied"){pushWhy="Notifications are blocked for this site. Click the icon just left of the web address (a lock or sliders), set Notifications to Allow, reload, then tap Try again. On a Mac, also check System Settings > Notifications for your browser.";return false}
+ const perm=Notification.permission==="granted"?"granted":await Notification.requestPermission();
+ if(perm!=="granted"){pushWhy=perm==="denied"?"You chose Block. To change it, click the icon just left of the web address, set Notifications to Allow, then tap Try again.":"Your browser didn't show the request or it was dismissed. In Chrome or Edge, look for a crossed-out bell at the right end of the address bar and choose Allow, then tap Try again.";return false}
  const reg=await navigator.serviceWorker.ready,k=CFG.vapidPublicKey.replace(/-/g,"+").replace(/_/g,"/"),raw=atob(k+"=".repeat((4-k.length%4)%4)),key=Uint8Array.from(raw,c=>c.charCodeAt(0));
- let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
- const j=sub.toJSON();const{error}=await sb.from("push_subs").upsert({user_id:me.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200)},{onConflict:"endpoint"});return !error}catch(e){return false}}
+ let sub=await reg.pushManager.getSubscription();if(!sub){try{sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})}catch(x){pushWhy="Your browser refused to register this device ("+esc(x.message||x.name||"unknown error")+"). In Brave or a private window, push is often turned off.";return false}}
+ const j=sub.toJSON();const{error}=await sb.from("push_subs").upsert({user_id:me.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200)},{onConflict:"endpoint"});if(error)pushWhy="Notifications are allowed, but this device couldn't be saved to your account. Try again in a minute.";return !error}catch(e){pushWhy="Something went wrong turning on notifications ("+esc(e.message||"unknown error")+").";return false}}
 function closeSheet(){sheet.hidden=true;document.body.style.overflow="";if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
 function levels(){const on={beg:[0],ab:[1,2],int:[2,3],adv:[4]}[S.lvl]||[];
  const rs=[["2.0","new player"],["2.5","rallies slowly"],["3.0","consistent at medium pace"],["3.5","directs the ball"],["4.0","dependable, plans points"]];
