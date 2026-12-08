@@ -34,7 +34,7 @@ h1 svg{width:30px;height:30px;flex:none}
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 10px}
 .f span{display:block;font:600 13px Barlow,sans-serif;color:#cfdcf2;margin:0 0 4px}
 .f select{width:100%;border-color:transparent}
-#townF{display:flex;gap:6px;margin:0 0 10px}#townF[hidden]{display:none}#townF input{flex:1}
+#townF{display:flex;gap:6px;margin:0 0 10px}#townF input{flex:1}
 #townF button{font:600 15px Barlow,sans-serif;min-height:44px;border-radius:10px;border:0;background:var(--ball);color:#10203a;padding:8px 14px;cursor:pointer}
 .msg{font-size:14px;color:#e7eefb;margin:0 0 10px}.msg:empty{display:none}
 @media(max-width:700px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -78,6 +78,11 @@ dt{color:var(--mute)}dd{margin:0}
 .why{border-left:4px solid var(--ball);padding:6px 10px;margin:8px 0;background:light-dark(#fbfde8,#1d2a1a);font-size:15px;border-radius:0 8px 8px 0}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
 .src{font-size:13px;color:var(--mute)}
+.sum{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 6px;font-size:15px}.sum b{font-weight:700}
+.more summary{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;color:var(--link);font-weight:600;font-size:15px;list-style:none}
+.more summary::-webkit-details-marker{display:none}.more summary::after{content:"▾";margin-left:6px;transition:transform .2s}
+.more[open] summary::after{transform:rotate(180deg)}.more[open] summary{font-size:0}.more[open] summary::before{content:"Hide details";font-size:15px}
+.more .trip{margin-top:4px}
 .reg{font:600 15px Barlow,sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:22px;background:var(--court);color:#fff;text-decoration:none}
 .reg:focus-visible,.reg:hover{filter:brightness(1.12)}
 .save{font:600 15px Barlow,sans-serif;min-height:44px;padding:8px 18px;border-radius:22px;border:1.5px solid var(--court);background:transparent;color:var(--link);cursor:pointer}
@@ -155,11 +160,11 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 <div class="filters">
 <label class="f"><span>My level</span><select id="lvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label>
 <label class="f"><span>Near</span><select id="baseSel"></select></label>
-<label class="f"><span>Distance</span><select id="md"><option value="5">Within 5 mi</option><option value="10">Within 10 mi</option><option value="25">Within 25 mi</option><option value="60">Within 60 mi</option><option value="0">Any distance, incl. travel camps</option></select></label>
+<label class="f"><span>Distance</span><select id="md"><option value="5">Within 5 mi</option><option value="10">Within 10 mi</option><option value="25">Within 25 mi</option><option value="60">Within 60 mi</option><option value="100">Within 100 mi</option><option value="250">Within 250 mi</option><option value="0">Any distance, incl. travel camps</option></select></label>
 <label class="f"><span>Days</span><select id="dys"><option value="any">Any day</option><option value="wd">Weekdays</option><option value="we">Weekends</option></select></label>
 <label class="f"><span>Sort by</span><select id="so"><option value="dist">Nearest</option><option value="soon">Starting soonest</option><option value="price">Lowest price per lesson</option><option value="fit">Best fit for my level</option></select></label>
 </div>
-<form id="townF" hidden><input id="town" placeholder="Town, State (e.g. Montclair, NJ)" aria-label="Town and state" autocomplete="address-level2"><button type="submit">Set</button></form>
+<form id="townF" role="search"><input id="town" type="search" placeholder="Search any US city or town, e.g. Philadelphia, PA" aria-label="Search a city or town for your home base" autocomplete="off" list="townList"><datalist id="townList"></datalist><button type="submit">Search</button></form>
 <p class="msg" id="baseMsg" aria-live="polite"></p>
 <nav id="tabs"><a href="#programs">Programs</a><a href="#calendar">Calendar</a><a href="#saved">Saved</a><a href="#levels">Level guide</a></nav>
 </div>
@@ -234,7 +239,7 @@ const P=[
 {id:"nike-rv",dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/adult-river-valley-club",regT:"Join priority list",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, River Valley Club",where:"33 Morgan Dr, Lebanon, NH",c:[43.67762,-72.26092],type:"Weekend camp",lv:[1,3.5],len:"3 days, about 8 court hours",ppl:"Not posted",size:NL,price:"Not posted yet",pn:null,when:"Beginner and Intermediate only, indoor",why:"Built for players at your stage.",src:"https://www.ussportscamps.com/tennis/nike/adult-river-valley-club",st:"tba"},
 {id:"stratton",dy:"wd we",reg:"https://www.stratton.com/things-to-do/activities/cliff-drysdale-tennis-center/adult-tennis-camps",regT:"Book on Stratton.com",r:"us",n:"One Day Camp and Doubles Boot Camp",o:"Cliff Drysdale Tennis, Stratton Mountain",where:"Stratton Mountain, VT",c:[43.11342,-72.90814],type:"Day or weekend camp",lv:[1,4.5],allLv:1,len:"1 day: 3-hr clinic plus 90-min private",ppl:"$200–$220 per day",size:NL,price:"$200 midweek, $220 weekend",pn:200,when:"Summer. Doubles Boot Camps with 2 nights lodging Jun–Oct",why:"Affordable way to try a camp, private lesson included.",src:"https://www.stratton.com/things-to-do/activities/cliff-drysdale-tennis-center/adult-tennis-camps",st:"tba"}
 ];
-const BASES=[["nu","Northwestern campus, Evanston",42.05051,-87.67925],["wny","West New York, NJ",40.7857,-74.0094],["evd","Downtown Evanston",42.0464,-87.6814],["loop","Chicago Loop",41.8818,-87.6298],["edge","Edgewater, NJ",40.8270,-73.9757],["fl","Fort Lee, NJ",40.8509,-73.9701],["hob","Hoboken, NJ",40.7440,-74.0324],["jc","Jersey City, NJ",40.7178,-74.0431],["hack","Hackensack, NJ",40.8859,-74.0435],["par","Paramus, NJ",40.9445,-74.0754],["ridge","Ridgewood, NJ",40.9793,-74.1165],["mont","Montclair, NJ",40.8259,-74.2090],["morr","Morristown, NJ",40.7968,-74.4815]];
+const BASES=[["nu","Northwestern campus, Evanston",42.05051,-87.67925],["wny","West New York, NJ",40.7857,-74.0094],["phl","Philadelphia, Center City",39.9526,-75.1652],["sf","San Francisco, downtown",37.7880,-122.4075],["evd","Downtown Evanston",42.0464,-87.6814],["loop","Chicago Loop",41.8818,-87.6298],["edge","Edgewater, NJ",40.8270,-73.9757],["fl","Fort Lee, NJ",40.8509,-73.9701],["hob","Hoboken, NJ",40.7440,-74.0324],["jc","Jersey City, NJ",40.7178,-74.0431],["hack","Hackensack, NJ",40.8859,-74.0435],["par","Paramus, NJ",40.9445,-74.0754],["ridge","Ridgewood, NJ",40.9793,-74.1165],["mont","Montclair, NJ",40.8259,-74.2090],["morr","Morristown, NJ",40.7968,-74.4815]];
 const LV={beg:{v:1.75,t:"Beginner"},ab:{v:2.75,t:"Advanced beginner"},int:{v:3.25,t:"Intermediate"},adv:{v:4.25,t:"Advanced"},any:{v:null,t:"All levels"}};
 const ST={ok:"Checked on the club's own site",check:"Details not published; contact the club",past:"Last session ended",tba:"Next dates not posted"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -297,17 +302,22 @@ function nextTxt(p){const e=nextEv(p);if(!e)return"";const t=e.t.toLowerCase();
  return(p.ev.length>1&&!e.t?"Next date: ":"Starts ")+fd(e.s)+(e.en>e.s?"–"+fd(e.en):"")}
 function tripHtml(p){const t=trip(p);if(!t)return"";
  return`<div class="trip"><span class="mi">${fmtMi(t.mi)} mi</span><span class="go">Suggested: ${esc(t.go)}</span>${t.modes.map(m=>`<span class="nw">${m[0]} ${esc(m[1])}</span>`).join("")}<a href="${esc(dirUrl(p))}" target="_blank" rel="noopener">Directions</a><small>${t.exact==="nu"?"Google Maps routes from Northwestern campus, checked Dec 7, 2026 in the evening":t.exact==="wny"?"Google Maps routes from West New York, NJ, checked Dec 7, 2026 late evening. Transit times vary by time of day":"Estimated road distance from "+esc(S.base.name||"your location")+". Tap Directions for exact Google Maps times"}</small></div>`}
-function card(p){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p);
+function card(p,open){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),t=trip(p);
  const cl=(p.cls||[]).filter(c=>(S.lvl==="any"||c[0]===S.lvl||c[0]===S.lvl+"n"||c[0]==="any")&&(S.dys==="any"||!lineDays(c[1])||lineDays(c[1]).includes(S.dys)));
  const dd=days(p),dTag=!dd?(S.dys!=="any"?"Days not published":""):dd.includes("wd")&&dd.includes("we")?"Weekdays and weekends":dd.includes("we")?"Weekends":"Weekdays";
+ const pp=p.ppl;
  return`<article class="card"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>
-<div class="tags">${nx?`<span class="tag tag-date">${esc(nx)}</span>`:""}${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${dTag&&!(dTag==="Weekends"&&/weekend/i.test(p.type))?`<span class="tag">${dTag}</span>`:""}<span class="tag">${esc(p.type)}</span><span class="tag">NTRP ${lvTxt(p)}</span></div>
+<div class="tags">${nx?`<span class="tag tag-date">${esc(nx)}</span>`:""}${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${dTag&&!(dTag==="Weekends"&&/weekend/i.test(p.type))?`<span class="tag">${dTag}</span>`:""}</div>
+<p class="sum">${t?`<span><b>${fmtMi(t.mi)} mi</b> · ${esc(t.go)}</span>`:""}<span><b>${esc(pp)}</b></span>${p.size&&!/not published/i.test(p.size)?`<span>${esc(p.size)} players</span>`:""}</p>
+<details class="more"${open?" open":""}><summary>Show details</summary>
+<div class="tags"><span class="tag">${esc(p.type)}</span><span class="tag">NTRP ${lvTxt(p)}</span></div>
 ${tripHtml(p)}
 <div class="facts"><div class="fact"><span>Session length</span><b>${esc(p.len)}</b></div><div class="fact"><span>Price per lesson</span><b>${esc(p.ppl)}</b></div><div class="fact"><span>Players per class</span><b>${esc(p.size)}</b></div></div>
 ${cl.length?`<ul class="cls">${cl.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul>`:""}
 <dl><dt>Where</dt><dd>${esc(p.where)}</dd><dt>Price</dt><dd>${esc(p.price)}</dd><dt>Details</dt><dd>${esc(p.when)}</dd></dl>
 <div class="why">${esc(p.why)}</div>
-<div class="foot"><span class="src">${ST[p.st]} · ${CHECKED} · <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a></span>${p.reg?`<a class="reg" href="${esc(p.reg)}" target="_blank" rel="noopener">${esc(p.regT||"Register")} ↗</a>`:`<span class="src">No online sign-up. See Details to register.</span>`}<button class="save" type="button" data-s="${p.id}" aria-pressed="${sv}">${sv?"Saved ✓":"☆ Save"}</button></div></article>`}
+<p class="src">${ST[p.st]} · ${CHECKED} · <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a></p></details>
+<div class="foot">${p.reg?`<a class="reg" href="${esc(p.reg)}" target="_blank" rel="noopener">${esc(p.regT||"Register")} ↗</a>`:`<span class="src">No online sign-up. See details.</span>`}<button class="save" type="button" data-s="${p.id}" aria-pressed="${sv}">${sv?"Saved ✓":"☆ Save"}</button></div></article>`}
 const WE=/\b(sat|sun|weekends?)\b/i,WD=/\b(mon|tue|tues|wed|thu|thur|thurs|fri|weekdays?|monday|tuesday|wednesday|thursday|friday)\b/i,WEw=/\b(saturday|sunday)\b/i;
 function lineDays(t){const e=WE.test(t)||WEw.test(t),d=WD.test(t);return(d?"wd":"")+(e?" we":"")}
 function days(p){if(p.dy)return p.dy;const t=[(p.cls||[]).map(c=>c[1]).join(" "),p.len,p.when].join(" ");return lineDays(t).trim()}
@@ -364,7 +374,7 @@ function openSheet(btn){const p=P.find(x=>x.id===btn.dataset.o);if(!p)return;las
  if(btn.dataset.i!==""){const it=WK[p.id].x[+btn.dataset.i];head=`${DW[day.getDay()]} ${fd(day)}, ${tRange(it[2],it[3])}${it[3]?"":" start"} · ${esc(it[4])}`}
  else if(btn.dataset.e!==""){const e=p.ev[+btn.dataset.e];head=`${fd(ld(e[0]))}${e[1]?" – "+fd(ld(e[1])):""} · ${esc(e[2]||p.n)}`}
  if(btn.dataset.i!==""){const it=WK[p.id].x[+btn.dataset.i];cur={p,b:bkKey(p,String(day.getDay()),it[2],it[4]),day,ev:0}}else{const e=p.ev[+btn.dataset.e];cur={p,b:p.id+"|ev|"+e[0],day,ev:1}}
- sheetBody.innerHTML=`<p class="sh-when">${head}</p><div id="bkBox">${bkBox()}</div>${card(p)}`;sheet.hidden=false;document.body.style.overflow="hidden";sheet.querySelector(".x").focus()}
+ sheetBody.innerHTML=`<p class="sh-when">${head}</p><div id="bkBox">${bkBox()}</div>${card(p,true)}`;sheet.hidden=false;document.body.style.overflow="hidden";sheet.querySelector(".x").focus()}
 function bkBox(){if(!cur)return"";const st=cur.ev?(S.booked.has(cur.b)?"ev":""):bkState(cur.b,cur.day);
  if(st)return`<div class="bkbox on"><b>Booked ✓</b> ${st==="week"?"every week this session":st==="once"?"for "+fd(cur.day)+" only":""}<button class="chip" type="button" data-bk="off">Unbook</button></div>`;
  return`<div class="bkbox"><b>Booked this?</b>${cur.ev?`<button class="chip" type="button" data-bk="ev">Mark as booked</button>`:`<button class="chip" type="button" data-bk="once">This date only</button><button class="chip" type="button" data-bk="week">Every week</button>`}</div>`}
@@ -390,22 +400,26 @@ const sheet=document.getElementById("sheet"),sheetBody=document.getElementById("
 const dySel=document.getElementById("dys"),lvlSel=document.getElementById("lvl"),mdSel=document.getElementById("md"),soSel=document.getElementById("so");
 function baseUI(){const opts=BASES.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`);
  if(S.base.k==="geo"||S.base.k==="town")opts.unshift(`<option value="${S.base.k}">${esc(S.base.name||"My location")}</option>`);
- opts.push(`<option value="geo-ask">Use my current location</option>`,`<option value="other">Type a town…</option>`);sel.innerHTML=opts.join("");sel.value=S.base.k}
+ opts.push(`<option value="geo-ask">Use my current location</option>`,`<option value="other">Search a city or town…</option>`);sel.innerHTML=opts.join("");sel.value=S.base.k}
 function render(){const h=(location.hash||"#programs").slice(1),v=["programs","calendar","levels","saved"].includes(h)?h:"programs";
  view.classList.toggle("wide",v==="calendar");
  document.querySelectorAll("#tabs a").forEach(a=>{if(a.hash==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  lvlSel.value=S.lvl;mdSel.value=S.maxd;dySel.value=S.dys;soSel.value=S.sort;
  view.innerHTML=v==="programs"?programs(false):v==="calendar"?calendar():v==="levels"?levels():programs(true)}
-function setBase(b){S.base=b;townF.hidden=true;persist();baseUI();render()}
+function setBase(b){S.base=b;document.getElementById("town").value="";persist();baseUI();render()}
 sel.addEventListener("change",()=>{const k=sel.value;msg.textContent="";
- if(k==="other"){townF.hidden=false;document.getElementById("town").focus();return}
- townF.hidden=true;
+ if(k==="other"){document.getElementById("town").focus();sel.value=S.base.k;return}
  if(k==="geo-ask"){const fail=()=>{msg.textContent="Your browser didn't share a location here. Choose a town instead.";sel.value=S.base.k};
   if(!navigator.geolocation)return fail();msg.textContent="Asking your browser for your location…";
   try{navigator.geolocation.getCurrentPosition(p=>{msg.textContent="";setBase({k:"geo",name:"My location",lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4)})},fail,{timeout:10000})}catch(e){fail()}return}
  const b=BASES.find(x=>x[0]===k);if(b)setBase({k,name:b[1],lat:b[2],lon:b[3]})});
 const STN={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
-townF.addEventListener("submit",async e=>{e.preventDefault();const t=document.getElementById("town").value.trim();if(!t)return;
+const SUG=new Map();let sugT=0;
+document.getElementById("town").addEventListener("input",e=>{const q=e.target.value.trim(),hitS=SUG.get(q);if(hitS){msg.textContent="";return setBase(hitS)}
+ clearTimeout(sugT);if(q.length<3)return;sugT=setTimeout(async()=>{try{const nm=q.split(",")[0].trim();const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&countryCode=US&name="+encodeURIComponent(nm));const j=await r.json();
+  const L=(j.results||[]).map(g=>{const ab=Object.keys(STN).find(k=>STN[k]===g.admin1);return{k:"town",name:(g.name+(ab?", "+ab:"")).slice(0,60),lat:+g.latitude.toFixed(4),lon:+g.longitude.toFixed(4)}});
+  L.forEach(b=>SUG.set(b.name,b));document.getElementById("townList").innerHTML=L.map(b=>`<option value="${esc(b.name)}"></option>`).join("")}catch(err){}},300)});
+townF.addEventListener("submit",async e=>{e.preventDefault();const t=document.getElementById("town").value.trim();if(!t)return;if(SUG.get(t)){msg.textContent="";return setBase(SUG.get(t))}
  const hit=BASES.find(b=>b[1].toLowerCase().startsWith(t.toLowerCase()));if(hit){msg.textContent="";return setBase({k:hit[0],name:hit[1],lat:hit[2],lon:hit[3]})}
  const[nm,st0]=t.split(",").map(x=>x.trim()),st=(st0||"").toUpperCase(),stName=(STN[st]||st0||"").toLowerCase();
  msg.textContent="Looking up "+t+"…";
@@ -433,7 +447,7 @@ function applyRemote(d){if(!d)return;
  if(Array.isArray(d.saved))S.saved=new Set([...S.saved,...d.saved.filter(x=>typeof x==="string")]);
  if(Array.isArray(d.booked))S.booked=new Set([...S.booked,...d.booked.filter(x=>typeof x==="string")].slice(0,500));
  if(d.lvl&&LV[d.lvl])S.lvl=d.lvl;if(["dist","soon","price","fit"].includes(d.sort))S.sort=d.sort;
- if(["5","10","25","60","0"].includes(String(d.maxd)))S.maxd=String(d.maxd);if(["any","wd","we"].includes(d.dys))S.dys=d.dys;if(["all","sb","b"].includes(d.cv))S.cv=d.cv;
+ if(["5","10","25","60","100","250","0"].includes(String(d.maxd)))S.maxd=String(d.maxd);if(["any","wd","we"].includes(d.dys))S.dys=d.dys;if(["all","sb","b"].includes(d.cv))S.cv=d.cv;
  if(d.base&&typeof d.base.lat==="number")S.base={k:String(d.base.k),name:String(d.base.name||""),lat:d.base.lat,lon:d.base.lon}}
 const CFG=window.COURTSIDE_CONFIG||{},acctBtn=document.getElementById("acctBtn"),acctSheet=document.getElementById("acctSheet"),acctBody=document.getElementById("acctBody");
 let sb=null,me=null,amode="in",amsg="";
@@ -469,7 +483,7 @@ document.getElementById("shareBtn").addEventListener("click",async()=>{const url
  try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(url);msg.textContent="Link copied. Paste it to your friends."}}catch(e){}});
 let instEv=null;
 const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua),isMac=/Mac/.test(navigator.platform||ua);
-const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const standalone=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 const ban=document.getElementById("instBan"),banP=document.getElementById("banP"),banH=document.getElementById("banH"),banGo=document.getElementById("banGo"),banX=document.getElementById("banX");
 function banText(){
  if(instEv){banH.textContent="Install Courtside Board";banP.textContent="Opens like an app from your home screen, with your saved classes one tap away.";banGo.hidden=false;banX.textContent="Not now";return}
