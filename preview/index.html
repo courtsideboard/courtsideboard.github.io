@@ -98,6 +98,9 @@ dt{color:var(--mute)}dd{margin:0}
 .rung{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 4px;text-align:center;font:600 17px "Barlow Condensed",sans-serif}
 .rung.on{background:var(--ball);color:#10203a;border-color:var(--ball)}
 .rung small{display:block;font:500 12px Barlow,sans-serif}
+@media(max-width:560px){.ladder{grid-template-columns:minmax(0,1fr)}.rung{display:flex;gap:10px;align-items:baseline;text-align:left;padding:8px 12px}.rung small{display:inline;font-size:14px}}
+body.v-help .calonly{display:none}.hv p.note{font-size:15px}
+.tag-ty{background:var(--court);color:#fff}
 .wrap.wide{max-width:1280px}
 .wkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
 .wkbar h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 auto 0 0;flex:1 1 100%}
@@ -216,7 +219,7 @@ a.sec-b{text-decoration:none;display:inline-flex;align-items:center}
 </div>
 <form id="townF" role="search"><input id="town" type="search" placeholder="Search any US city or town, e.g. Philadelphia, PA" aria-label="Search a city or town for your home base" autocomplete="off" list="townList"><datalist id="townList"></datalist><button type="submit">Search</button></form>
 <p class="msg" id="baseMsg" aria-live="polite"></p>
-<nav id="tabs"><a href="#programs">Programs</a><a href="#calendar">Calendar</a><a href="#saved">Saved</a><a href="#levels">Level guide</a></nav>
+<nav id="tabs"><a href="#programs">Programs</a><a href="#calendar">Calendar</a><a href="#saved">Saved</a><a href="#levels">Level guide</a><a href="#help">How it works</a></nav>
 </div>
 </header>
 <main><div class="wrap" id="view"></div></main>
@@ -410,7 +413,7 @@ function card(p,open,inSheet){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),
  const dd=days(p),dTag=!dd?(dwFrom(S.dys).length?"Days not published":""):dd.includes("wd")&&dd.includes("we")?"Weekdays and weekends":dd.includes("we")?"Weekends":"Weekdays";
  const pp=p.ppl;
  return`<article class="card"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>
-<div class="tags">${nx?`<span class="tag tag-date">${esc(nx)}</span>`:""}${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${dTag&&!(dTag==="Weekends"&&/weekend/i.test(p.type))?`<span class="tag">${dTag}</span>`:""}</div>
+<div class="tags"><span class="tag tag-ty">${esc(tyBadge(p))}</span>${nx?`<span class="tag tag-date">${esc(nx)}</span>`:""}${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${dTag&&!(dTag==="Weekends"&&/weekend/i.test(p.type))?`<span class="tag">${dTag}</span>`:""}</div>
 <p class="sum">${p.mob?`<span><b>Comes to you</b> · ${esc(p.where)}</span>`:t?`<span><b>${fmtMi(t.mi)} mi</b> · ${esc(t.go)}</span>`:""}${pp&&!/not published|see registration|^varies/i.test(pp)?`<span><b>${esc(pp)}</b></span>`:""}${p.size&&!/not published/i.test(p.size)?`<span>${esc(/^[\d–-]+$/.test(p.size)?p.size+" players":p.size)}</span>`:""}</p>
 <p class="hl">${esc(p.why)}</p>${p.bw||p.cx?`<p class="rules">${p.bw?`<span>📅 Books ${p.bw.d} days ahead</span>`:""}${p.cx?`<span>↩︎ ${esc(cxShort(p.cx))}</span>`:""}</p>`:""}${nextEv(p)?`<button class="lnk ics" type="button" data-ics="${p.id}">🔔 Add dates to my calendar</button>`:""}
 ${inSheet?"":secs(p,cl)}<details class="more"><summary>Show details</summary>
@@ -442,7 +445,9 @@ function txtTimes(t){const s=new Set();
  for(const m of t2.matchAll(/\b(\d{1,2})(?::\d{2})?\s*(am|pm)\b/gi)){let h=+m[1];if(m[2].toLowerCase()==="pm"&&h<12)h+=12;if(m[2].toLowerCase()==="am"&&h===12)h=0;s.add(tbOfH(h))}
  if(/\bmornings?\b/i.test(t))s.add("am");if(/\bafternoons?\b/i.test(t))s.add("pm");if(/\bevenings?\b|\bnights?\b/i.test(t))s.add("ev");return s}
 function timeSet(p){return mz("t"+p.id,()=>{const w=WK[p.id];if(w)return new Set(w.x.map(it=>tbOfH(+it[2].slice(0,2))));const s=txtTimes([(p.cls||[]).map(c=>c[1]).join(" "),p.len].join(" "));return s.size?s:null})}
-const TYL=[["class","Weekly classes and sessions"],["dropin","Drop-in or pay per class"],["camp","Camps and weekend intensives"],["coach","Private coaches"],["social","Leagues and social play"]];
+const TYL=[["class","Season programs"],["dropin","Drop-in classes"],["camp","Camps and intensives"],["coach","Private lessons and coaches"],["social","Leagues and social play"]];
+const TYB={class:"Season program",dropin:"Drop-in class",camp:"Camp",coach:"Private lessons",social:"League / social"};
+const tyBadge=p=>["coach","camp","class","dropin","social"].filter(k=>tySet(p).has(k)).slice(0,2).map(k=>TYB[k]).join(" + ");
 function tySet(p){return mz("y"+p.id,()=>{const t=p.type||"",s=new Set();
  if(p.mob||/private coach/i.test(t))s.add("coach");if(/camp|getaway|resort/i.test(t))s.add("camp");if(/drop-?in|pay per|10-pack/i.test(t))s.add("dropin");if(/league|social|event/i.test(t))s.add("social");
  if(!s.has("camp")&&!s.has("coach")&&/\d+.?week|weekly|session|course|programs|clinics?$/i.test(t))s.add("class");if(!s.size)s.add("class");return s})}
@@ -566,8 +571,8 @@ function openSheet(btn){const p=P.find(x=>x.id===btn.dataset.o);if(!p)return;las
  if(btn.dataset.i!==""){const it=WK[p.id].x[+btn.dataset.i];cur={p,b:bkKey(p,String(day.getDay()),it[2],it[4]),day,ev:0,it}}else{const e=p.ev[+btn.dataset.e];cur={p,b:p.id+"|ev|"+e[0],day,ev:1}}
  sheetBody.innerHTML=`<p class="sh-when">${head}</p><div id="bkBox">${bkBox()}</div><div id="alBox">${alBox()}</div>${card(p,true,true)}`;sheet.hidden=false;document.body.style.overflow="hidden";sheet.querySelector(".x").focus()}
 function bkBox(){if(!cur)return"";const st=cur.ev?(S.booked.has(cur.b)?"ev":""):bkState(cur.b,cur.day);
- if(st)return`<div class="bkbox on"><b>Booked ✓</b> ${st==="week"?"every week this session":st==="once"?"for "+fd(cur.day)+" only":""}<button class="chip" type="button" data-bk="off">Unbook</button></div>`;
- return`<div class="bkbox"><b>Booked this?</b>${cur.ev?`<button class="chip" type="button" data-bk="ev">Mark as booked</button>`:`<button class="chip" type="button" data-bk="once">This date only</button><button class="chip" type="button" data-bk="week">Every week</button>`}</div>`}
+ if(st)return`<div class="bkbox on"><b>In your Booked view ✓</b> ${st==="week"?"every week this session":st==="once"?"for "+fd(cur.day)+" only":""}<span class="ahint" style="flex-basis:100%">Only a note in this app. Your actual booking is with the club.</span><button class="chip" type="button" data-bk="off">Remove</button></div>`;
+ return`<div class="bkbox"><b>Already booked with the club?</b><span class="ahint" style="flex-basis:100%">Mark it here so it shows in Calendar › Only booked. This doesn't book anything with the club.</span>${cur.ev?`<button class="chip" type="button" data-bk="ev">Mark as booked</button>`:`<button class="chip" type="button" data-bk="once">This date only</button><button class="chip" type="button" data-bk="week">Every week</button>`}</div>`}
 function setBk(m){const b=cur.b;if(cur.ev){m==="off"?S.booked.delete(b):S.booked.add(b)}
  else{const one=b+"|"+ymd(cur.day);if(m==="off"){S.booked.delete(b+"|*");S.booked.delete(one)}else if(m==="week"){S.booked.add(b+"|*");S.booked.delete(one)}else S.booked.add(one)}
  persist();document.getElementById("bkBox").innerHTML=bkBox();render()}
@@ -624,6 +629,17 @@ async function ensurePush(){pushWhy="";try{
  let sub=await reg.pushManager.getSubscription();if(!sub){try{sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})}catch(x){pushWhy="Your browser refused to register this device ("+esc(x.message||x.name||"unknown error")+"). In Brave or a private window, push is often turned off.";return false}}
  const j=sub.toJSON();const{error}=await sb.from("push_subs").upsert({user_id:me.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200)},{onConflict:"endpoint"});if(error)pushWhy="Notifications are allowed, but this device couldn't be saved to your account. Try again in a minute.";return !error}catch(e){pushWhy="Something went wrong turning on notifications ("+esc(e.message||"unknown error")+").";return false}}
 function closeSheet(){sheet.hidden=true;document.body.style.overflow="";if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+function helpView(){return`<div class="lv hv"><h2>How Courtside Board works</h2>
+<p class="note">A quick tour. Every listing is checked on the club's own website, and the data is refreshed every evening. Always confirm times and prices with the club before you pay.</p>
+<h2>Programs</h2><ul><li><b>Filters</b> (left side, or the Filters button on a phone): level, days of the week, time of day, type, season, price and a keyword search. The number next to each option is how many programs match.</li>
+<li>Each card shows its <b>type</b> (season program, drop-in class, camp or private lessons), distance and travel time from your home base, price per lesson and a one-line highlight. Tap <b>Show details</b> for everything else.</li>
+<li><b>Class times ▾</b> lists each class at your level. <b>Book ↗</b> opens the club's booking page, for that exact class when the club allows it. <b>☆ Save</b> keeps the program in your Saved tab.</li></ul>
+<h2>Saved</h2><ul><li>Your saved programs and the classes you marked as booked. Sign in (top right) to keep them on every phone and computer.</li></ul>
+<h2>Calendar</h2><ul><li>A week of class times for your level and distance. Tap a class to see details.</li>
+<li><b>Mark as booked</b> is a tracker only. It adds the class to your Booked view but doesn't book with the club. Use Show: All, Saved and booked, or Only booked.</li>
+<li><b>Alert me when booking opens</b> appears for clubs with a booking window (for example Tennis Prime opens 7 days ahead). Sign in and allow notifications. On iPhone, add the app to your Home Screen first.</li></ul>
+<h2>Level guide</h2><ul><li>How clubs' level names line up with NTRP, and where to start.</li></ul>
+<h2>Feedback</h2><ul><li>Spotted a wrong price or a missing club? Tap <b>Feedback</b> at the top right.</li></ul></div>`}
 function levels(){const on={beg:[0],ab:[1,2],int:[2,3],adv:[4]}[S.lvl]||[];
  const rs=[["2.0","new player"],["2.5","rallies slowly"],["3.0","consistent at medium pace"],["3.5","directs the ball"],["4.0","dependable, plans points"]];
  return`<div class="lv"><h2>Where you are on the ladder</h2><div class="ladder">${rs.map((r,i)=>`<div class="rung ${on.includes(i)?"on":""}">${r[0]}<small>${r[1]}</small></div>`).join("")}</div>
@@ -637,11 +653,11 @@ const dySel=document.getElementById("dys"),lvlSel=document.getElementById("lvl")
 function baseUI(){const opts=BASES.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`);
  if(S.base.k==="geo"||S.base.k==="town")opts.unshift(`<option value="${S.base.k}">${esc(S.base.name||"My location")}</option>`);
  opts.push(`<option value="geo-ask">Use my current location</option>`,`<option value="other">Search a city or town…</option>`);sel.innerHTML=opts.join("");sel.value=S.base.k}
-function render(){const h=(location.hash||"#programs").slice(1),v=["programs","calendar","levels","saved"].includes(h)?h:"programs";
+function render(){const h=(location.hash||"#programs").slice(1),v=["programs","calendar","levels","saved","help"].includes(h)?h:"programs";
  view.classList.toggle("wide",v==="calendar"||v==="programs");document.body.className="v-"+v;
  document.querySelectorAll("#tabs a").forEach(a=>{if(a.hash==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  memo.clear();lvlSel.value=S.lvl;mdSel.value=S.maxd;dySel.value=["any","wd","we"].includes(S.dys)?S.dys:"custom";
- view.innerHTML=v==="programs"?programs(false):v==="calendar"?calendar():v==="levels"?levels():programs(true);if(v==="programs")refresh()}
+ view.innerHTML=v==="programs"?programs(false):v==="calendar"?calendar():v==="levels"?levels():v==="help"?helpView():programs(true);if(v==="programs")refresh()}
 function setBase(b){S.base=b;document.getElementById("town").value="";persist();baseUI();render()}
 sel.addEventListener("change",()=>{const k=sel.value;msg.textContent="";
  if(k==="other"){document.getElementById("town").focus();sel.value=S.base.k;return}
@@ -674,7 +690,7 @@ view.addEventListener("change",e=>{const t=e.target;if(t.id==="cv"){S.cv=t.value
  else if(f==="dw"){const a=dwFrom(S.dys).filter(x=>x!==+t.value);if(t.checked)a.push(+t.value);S.dys=dwTo(a)}
  else{const a=S[f].filter(x=>x!==t.value);if(t.checked)a.push(t.value);S[f]=a}
  persist();refresh()});
-const v0=()=>{const h=(location.hash||"#programs").slice(1);return["programs","calendar","levels","saved"].includes(h)?h:"programs"};
+const v0=()=>{const h=(location.hash||"#programs").slice(1);return["programs","calendar","levels","saved","help"].includes(h)?h:"programs"};
 let kwT=0;view.addEventListener("input",e=>{if(e.target.id!=="kw")return;clearTimeout(kwT);kwT=setTimeout(()=>{S.kw=e.target.value.trim().slice(0,60);refresh()},200)});
 view.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("fg"))d.open?fOpen.add(d.dataset.g):fOpen.delete(d.dataset.g);if(d.classList&&d.classList.contains("fpw"))fpOpen=d.open},true);
 view.addEventListener("click",e=>{if(e.target.closest("[data-more]")){S.maxd="0";persist();render();return}
