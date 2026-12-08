@@ -157,6 +157,45 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 .nw{white-space:nowrap}
 @media(max-width:600px){.day{grid-template-columns:58px minmax(0,1fr)}.dt{font-size:24px}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.card,.day{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+
+.filters{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+body.v-programs .calonly{display:none}
+.srch{display:grid;gap:16px}
+.fpw{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.fpw>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 14px;min-height:48px;font:600 19px "Barlow Condensed",sans-serif}
+.fpw>summary::-webkit-details-marker{display:none}
+.fpw>summary::after{content:"Show ▾";margin-left:auto;font:600 14px Barlow,sans-serif;color:var(--link)}
+.fpw[open]>summary::after{content:"Hide ▴"}
+.fpb{padding:4px 14px 14px}
+.fh{font:600 20px "Barlow Condensed",sans-serif;margin:10px 0 6px}
+.fg{border-top:1px solid var(--line);padding:4px 0}
+.fg>summary{cursor:pointer;font:600 16px Barlow,sans-serif;padding:8px 0;min-height:40px;display:flex;align-items:center;gap:6px}
+.fg>summary .fn{color:var(--mute);font-weight:500}
+.fo{display:flex;align-items:center;gap:10px;padding:5px 0;min-height:38px;font-size:15px;cursor:pointer}
+.fo input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--court);flex:none}
+.fo .cnt{margin-left:auto;color:var(--mute);font-size:13px}
+.fo.zero{opacity:.55}
+.fq{display:flex;gap:8px;margin:2px 0 6px}.fq button{font:600 13px Barlow,sans-serif;background:none;border:0;color:var(--link);padding:4px 0;cursor:pointer;min-height:32px}
+#kw{width:100%}
+.fbtn{display:flex;gap:8px;margin-top:10px}.fbtn button{flex:1}
+.rbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
+.rbar h2{font:600 22px "Barlow Condensed",sans-serif;margin:0;flex:1 1 auto}
+.rbar label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.achips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.achips:empty{display:none}
+.achip{font:600 13px Barlow,sans-serif;border:1px solid var(--court);color:var(--link);background:none;border-radius:16px;padding:4px 10px;min-height:32px;cursor:pointer}
+.secs{margin:8px 0 2px;border:1px solid var(--line);border-radius:10px}
+.secs>summary{cursor:pointer;padding:8px 12px;font:600 15px Barlow,sans-serif;min-height:40px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.secs>summary small{color:var(--mute);font-weight:500}
+.sect{width:100%;border-collapse:collapse;font-size:14px}
+.sect th{text-align:left;font:600 12px Barlow,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;padding:6px 10px;border-top:1px solid var(--line)}
+.sect td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:middle}
+.sect td.nw{white-space:nowrap}
+.sect .wl{color:var(--warn);font-size:13px}
+.sec-b{font:600 13px Barlow,sans-serif;border:1.5px solid var(--line);background:none;color:var(--link);border-radius:16px;padding:4px 10px;min-height:34px;cursor:pointer;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:900px){.srch{grid-template-columns:290px minmax(0,1fr);gap:22px;align-items:start}.fp{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}.fpw>summary{display:none}.fpb{padding-top:6px}}
+.fpw>summary .fn{font:500 15px Barlow,sans-serif;color:var(--mute)}
+.secs ul.cls{margin:0;padding:6px 12px 10px 30px}
 </style>
 </head>
 <body>
@@ -168,11 +207,11 @@ kbd{font:600 13px Barlow,sans-serif;border:1px solid var(--line);border-bottom-w
 <h1><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#dcef3a"/><path d="M4 7c6 3 6 13 0 16M26 7c-6 3-6 13 0 16" stroke="#fff" stroke-width="2" fill="none"/></svg>Courtside Board</h1>
 <p class="sub">Adult clinics, coaches and camps in Evanston near Northwestern, North Jersey, Philadelphia and San Francisco, plus the best-value camps across the US.</p>
 <div class="filters">
-<label class="f"><span>My level</span><select id="lvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label>
+<label class="f calonly"><span>My level</span><select id="lvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label>
 <label class="f"><span>Near</span><select id="baseSel"></select></label>
 <label class="f"><span>Distance</span><select id="md"><option value="5">Within 5 mi</option><option value="10">Within 10 mi</option><option value="25">Within 25 mi</option><option value="60">Within 60 mi</option><option value="100">Within 100 mi</option><option value="250">Within 250 mi</option><option value="0">Any distance, incl. travel camps</option></select></label>
-<label class="f"><span>Days</span><select id="dys"><option value="any">Any day</option><option value="wd">Weekdays</option><option value="we">Weekends</option></select></label>
-<label class="f"><span>Sort by</span><select id="so"><option value="dist">Nearest</option><option value="soon">Starting soonest</option><option value="price">Lowest price per lesson</option><option value="fit">Best fit for my level</option></select></label>
+<label class="f calonly"><span>Days</span><select id="dys"><option value="any">Any day</option><option value="wd">Weekdays</option><option value="we">Weekends</option><option value="custom" hidden>Selected days</option></select></label>
+
 </div>
 <form id="townF" role="search"><input id="town" type="search" placeholder="Search any US city or town, e.g. Philadelphia, PA" aria-label="Search a city or town for your home base" autocomplete="off" list="townList"><datalist id="townList"></datalist><button type="submit">Search</button></form>
 <p class="msg" id="baseMsg" aria-live="polite"></p>
@@ -199,9 +238,9 @@ const P=[
 {id:"nu-rec",reg:"https://nutennis.com/register/",regT:"Register on nutennis.com",r:"ev",n:"Adult classes by level",o:"Northwestern Tennis (NU Recreation)",where:"Combe Tennis Center, 2311 Campus Dr, Evanston (indoor)",c:[42.06023,-87.67429],gm:[1.0,"6 min",null,"20 min","6 min"],type:"10-week session",lv:[1,5],allLv:1,len:"Winter: Jan 3–Mar 12, 2027 (about 10 weeks); 60–90 min classes",ppl:"About $24–$40 per class",size:NL,price:"$216–$400 per session. Private lessons $85/hr for 1–2 people",pn:243,
  cls:[["beg","Beginner: Tue 9:45–11:15am $360, Thu 12:45–2pm $340, Fri 12:30–1:30pm $270"],["ab","Advanced Beginner: Mon 5–6:30pm $320, Thu 11:30am–12:45pm $340"],["ab","Adv. Beginner/Intermediate: Mon 11:15am–12:30pm $272, Tue 11:15am–12:45pm $360, Wed 9:45–10:45am $243"],["int","Adv. Beginner/Intermediate: Mon 11:15am $272, Tue 11:15am $360, Wed 9:45am $243"],["int","Intermediate: Mon 9:45am and 6:30pm $394, Tue 12:45pm $394, Wed 12:15pm $306, Fri 9:45am $400 and 11:15am $340, Sun 3pm and 4:15pm $272"],["adv","Adv. Intermediate/Advanced: Mon 9:45am $320, Tue 7pm $360, Wed 6:30pm $360. Advanced: Tue 7pm $360, Wed 10:45am $360, Thu 6:30pm $400"],["any","Cardio tennis: Mon 12:30pm and 1:30pm $216, Thu 10:30am $270, Fri 12:30pm $270"]],
  when:"Open to the public, no membership needed. Their Advanced Beginner means 3.0 and below; Intermediate means 3.0 and above",why:"Your closest match: a real Advanced Beginner class on campus, Monday evenings, about $32 a class.",src:"https://nutennis.com/tennis-programs/adult/",st:"ok",ev:[["2027-01-03","2027-03-12","Northwestern Tennis winter adult session"]]},
-{id:"wilmette",reg:"https://web2.myvscloud.com/wbwsc/ilwilmettewt.wsc/search.html?module=AR",regT:"Wilmette registration site",r:"ev",n:"Adult Skill Builder and Intermediate I–III",o:"Wilmette Park District, Wilmette Tennis Club",where:"2300 Old Glenview Rd, Wilmette (8 indoor courts)",c:[42.06977,-87.73385],gm:[3.8,"12 min","33 min","1h 19m","25 min"],type:"Winter session",lv:[1,4],allLv:1,len:"Winter 2027 session",ppl:"See registration",size:NL,price:"Listed per section on the registration site",pn:null,
- cls:[["beg","Adult Skill Builder: for players starting or restarting (3 sections)"],["ab","Adult Intermediate I: stroke development, volleys and doubles (5 sections)"],["int","Adult Intermediate II and III: consistency, positioning, then play-based strategy"]],
- when:"Winter registration opened Dec 8 for residents and opens Dec 15 for non-residents. Days and fees are on each section in the registration system",why:"Indoor courts close to campus with a clear ladder. Intermediate I is the likely fit for a 2.5.",src:"https://wilmettepark.org/seasonal-program-pages/tennis-programs/",st:"ok",ev:[["2026-12-15",null,"Wilmette winter registration opens for non-residents"]]},
+{id:"wilmette",reg:"https://ilwilmetteweb.myvscloud.com/webtrac/web/search.html?module=AR&type=TENNIS&display=Detail",regT:"Wilmette registration (choose a section)",r:"ev",n:"Adult Skill Builder and Intermediate I–III",o:"Wilmette Park District, Wilmette Tennis Club",where:"2300 Old Glenview Rd, Wilmette (8 indoor courts)",c:[42.06977,-87.73385],gm:[3.8,"12 min","33 min","1h 19m","25 min"],type:"11-week session",lv:[1,4],allLv:1,len:"11 weeks, Jan 3–Mar 19, 2027 (Monday sections 9 weeks); 1-hour classes",ppl:"$47 non-resident, $34 resident",size:NL,price:"$517 non-resident / $374 resident for 11 weeks; Monday sections $423 / $306",pn:47,
+ cls:[["beg","Adult Skill Builder (starting or restarting): Mon 1pm, Wed 12pm, Fri 11am"],["ab","Adult Intermediate I (strokes, volleys, doubles): Tue 1pm, Wed 11am, Thu 10am, Fri 11am, Sun 10am. Only Thu 10am had spots on Dec 8; the rest are waitlist"],["int","Adult Intermediate II: Wed 1pm and Sun 11am open; Thu 9am and Fri 11am waitlist"],["int","Adult Intermediate III: Mon 1pm, Thu 1pm, Fri 12pm open; Fri 11am and Sun 12pm waitlist"]],
+ when:"Registration opened Dec 8 for residents and opens Dec 15 for non-residents. Ages 18+. Spots and waitlists as shown on the registration site on Dec 8",why:"Indoor courts close to campus with a clear ladder. Intermediate I is the likely fit for a 2.5; Thursday 10am still had room.",src:"https://ilwilmetteweb.myvscloud.com/webtrac/web/search.html?module=AR&type=TENNIS&display=Detail",st:"ok",ev:[["2026-12-15",null,"Wilmette winter registration opens for non-residents"],["2027-01-03","2027-03-19","Wilmette winter adult session"]]},
 {id:"evanston-city",r:"ev",n:"Adult Beginner and Intermediate/Advanced",o:"City of Evanston Parks & Recreation",where:"Lovelace Park, 2200 Gross Point Rd, Evanston (outdoor)",c:[42.06801,-87.72619],gm:[3.6,"11 min","48 min","1h 10m","23 min"],type:"Summer session",lv:[1,4.5],allLv:1,len:"Summer, outdoor",ppl:NL,size:NL,price:"In the city's online catalog",pn:null,when:"Summer registration opens in April",why:"Cheap outdoor summer option, lower price for Evanston residents.",src:"https://content.govdelivery.com/accounts/ILEVANSTON/bulletins/411e764",st:"tba"},
 {id:"skokie",dy:"wd we",reg:"https://web2.myvscloud.com/wbwsc/ilskokiewt.wsc/splash.html",regT:"Skokie Parks registration",r:"ev",n:"Social mixed-doubles league",o:"Skokie Park District",where:"Skokie Tennis Center, 8330 Niles Center Rd, Skokie",c:[42.03245,-87.75327],gm:[5.1,"15 min","39 min","1h 45m","30 min"],type:"League",lv:[3,3.5],len:"May–September",ppl:"$40–$50 for the season",size:"Doubles",price:"$40 residents, $50 non-residents",pn:40,when:"Tue and Thu evenings plus some Saturdays. Private lessons Apr–Oct",why:"Very cheap match play once you are a solid 3.0.",src:"https://skokieparks.org/tennis",st:"ok"},
 {id:"glenview",reg:"https://app.courtreserve.com/Online/Portal/CreateAccountAndRequestAccessToOrg/5902",regT:"CourtReserve account (Glenview)",r:"ev",n:"Start/Restart and numbered adult levels",o:"Glenview Park District, Glenview Tennis Club",where:"1800 Wagner Rd, Glenview",c:[42.08667,-87.78184],gm:[6.9,"18 min","1h 46m","2h 32m","46 min"],type:"12-week session",lv:[1,4.5],len:"Winter: Nov 30, 2026–Mar 6, 2027, 12 weeks (break Dec 21–Jan 3); 60 or 90 min",ppl:"60 min about $33–$43; 90 min about $50–$64",size:NL,price:"60 min $396 member, $475 resident, $515 non-resident; 90 min $594 / $713 / $772",pn:396,
@@ -297,8 +336,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const ld=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const PP={"penn":70,"legacy":50,"court16-phl":45,"spta":30,"jphilip":65,"goldman":44,"ymca-sf":null,"julio":110,"pttdh":65,"pyc-chi":69,"nu-rec":32,"glenview":32,"totl":32,"lsf":38,"usta-chi":15,"skokie":3,"maywood":65,"infinite":67,"tprime":61,"knoll":35,"strand":41,"crestmont":52,"tiger":43,"firstserve":40,"hoboken":95,"vdm":108,"vdm-adv":115,"newk":155,"nike-acton":305,"nike-lq":342,"stratton":200};
+const PP={"wilmette":47,"penn":70,"legacy":50,"court16-phl":45,"spta":30,"jphilip":65,"goldman":44,"ymca-sf":null,"julio":110,"pttdh":65,"pyc-chi":69,"nu-rec":32,"glenview":32,"totl":32,"lsf":38,"usta-chi":15,"skokie":3,"maywood":65,"infinite":67,"tprime":61,"knoll":35,"strand":41,"crestmont":52,"tiger":43,"firstserve":40,"hoboken":95,"vdm":108,"vdm-adv":115,"newk":155,"nike-acton":305,"nike-lq":342,"stratton":200};
 const WK={
+"wilmette":{f:"2027-01-03",t:"2027-03-19",x:[["beg","1","13:00",60,"Adult Skill Builder"],["beg","3","12:00",60,"Adult Skill Builder"],["beg","5","11:00",60,"Adult Skill Builder"],["ab","2","13:00",60,"Adult Intermediate I (waitlist)"],["ab","3","11:00",60,"Adult Intermediate I (waitlist)"],["ab","4","10:00",60,"Adult Intermediate I"],["ab","5","11:00",60,"Adult Intermediate I (waitlist)"],["ab","0","10:00",60,"Adult Intermediate I (waitlist)"],["int","3","13:00",60,"Adult Intermediate II"],["int","0","11:00",60,"Adult Intermediate II"],["int","4","09:00",60,"Adult Intermediate II (waitlist)"],["int","5","11:00",60,"Adult Intermediate II (waitlist)"],["int","1","13:00",60,"Adult Intermediate III"],["int","4","13:00",60,"Adult Intermediate III"],["int","5","12:00",60,"Adult Intermediate III"],["int","5","11:00",60,"Adult Intermediate III (waitlist)"],["int","0","12:00",60,"Adult Intermediate III (waitlist)"]]},
 "penn":{x:[["ab","3","18:00",120,"Adult 2.5 clinic"],["ab","5","18:00",120,"2.5–3.0 Live Ball"],["ab","6","12:00",120,"2.5–3.0 Live Ball"],["int","4","18:00",120,"3.5 Clinic"]]},
 "goldman":{f:"2027-01-04",t:"2027-02-28",x:[["beg","1","11:30",80,"Beginning"],["beg","1","17:30",80,"Beginning"],["beg","1","20:30",80,"Beginning"],["beg","2","14:30",80,"Beginning"],["beg","3","10:30",80,"Beginning"],["beg","4","10:00",80,"Beginning"],["beg","5","10:00",80,"Beginning"],["beg","6","17:40",80,"Beginning"],["beg","6","19:10",80,"Beginning"],["beg","0","17:40",80,"Beginning"],
  ["beg","1","10:00",80,"Advanced Beginning"],["beg","1","19:00",80,"Advanced Beginning"],["beg","2","10:00",80,"Advanced Beginning"],["beg","2","20:30",80,"Advanced Beginning"],["beg","3","12:00",80,"Advanced Beginning"],["beg","3","17:30",80,"Advanced Beginning"],["beg","4","10:00",80,"Advanced Beginning"],["beg","4","20:30",80,"Advanced Beginning"],["beg","5","13:00",80,"Advanced Beginning"],["beg","6","16:10",80,"Advanced Beginning"],["beg","6","19:10",80,"Advanced Beginning"],["beg","0","16:10",80,"Advanced Beginning"],
@@ -332,10 +372,11 @@ const WK={
 "crestmont":{f:"2027-01-03",t:"2027-04-11",x:[["beg","4","18:00",90,"Beginner"],["beg","5","12:00",90,"Beginner"],["int","4","20:30",90,"Intermediate men"],["int adv","1","12:30",90,"Int./Advanced ladies"]]}
 };
 const SH={"penn":"Penn Tennis Center","goldman":"Goldman Tennis Center","nu-rec":"Northwestern Tennis","glenview":"Glenview Tennis Club","maywood":"Maywood Racquets","infinite":"Infinite Future","tprime":"Tennis Prime","knoll":"The Knoll","crestmont":"Crestmont","vdm":"Van der Meer","vdm-adv":"Van der Meer","newk":"Newcombe Ranch","firstserve":"First Serve","strand":"Strand"};
-const S={lvl:ls.get("cb.lvl","ab"),sort:ls.get("cb.sort","dist"),maxd:ls.get("cb.maxd2","25"),dys:ls.get("cb.dys","any"),cv:ls.get("cb.cv","all"),booked:new Set(ls.get("cb.booked",[])),alerts:new Set(ls.get("cb.alerts",[])),emailAlerts:ls.get("cb.emAl",true),saved:new Set(ls.get("cb.saved",[])),base:ls.get("cb.base",{k:"nu",name:BASES[0][1],lat:BASES[0][2],lon:BASES[0][3]})};
-if(!LV[S.lvl])S.lvl="ab";if(!["any","wd","we"].includes(S.dys))S.dys="any";if(!["all","sb","b"].includes(S.cv))S.cv="all";
+const okDys=v=>["any","wd","we"].includes(v)||/^[0-6](,[0-6]){0,6}$/.test(v||"");
+const S={kw:"",tb:ls.get("cb.tb",[]),ty:ls.get("cb.ty",[]),sn:ls.get("cb.sn",[]),pmax:ls.get("cb.pmax","0"),unk:ls.get("cb.unk",false),lvl:ls.get("cb.lvl","ab"),sort:ls.get("cb.sort","dist"),maxd:ls.get("cb.maxd2","25"),dys:ls.get("cb.dys","any"),cv:ls.get("cb.cv","all"),booked:new Set(ls.get("cb.booked",[])),alerts:new Set(ls.get("cb.alerts",[])),emailAlerts:ls.get("cb.emAl",true),saved:new Set(ls.get("cb.saved",[])),base:ls.get("cb.base",{k:"nu",name:BASES[0][1],lat:BASES[0][2],lon:BASES[0][3]})};
+if(!LV[S.lvl])S.lvl="ab";if(!okDys(S.dys))S.dys="any";if(!["all","sb","b"].includes(S.cv))S.cv="all";
 let dbRef=null,writing=Promise.resolve();
-function persist(){ls.set("cb.lvl",S.lvl);ls.set("cb.sort",S.sort);ls.set("cb.maxd2",S.maxd);ls.set("cb.dys",S.dys);ls.set("cb.cv",S.cv);ls.set("cb.booked",[...S.booked]);ls.set("cb.alerts",[...S.alerts]);ls.set("cb.saved",[...S.saved]);ls.set("cb.base",S.base);
+function persist(){ls.set("cb.tb",S.tb);ls.set("cb.ty",S.ty);ls.set("cb.sn",S.sn);ls.set("cb.pmax",S.pmax);ls.set("cb.unk",S.unk);ls.set("cb.lvl",S.lvl);ls.set("cb.sort",S.sort);ls.set("cb.maxd2",S.maxd);ls.set("cb.dys",S.dys);ls.set("cb.cv",S.cv);ls.set("cb.booked",[...S.booked]);ls.set("cb.alerts",[...S.alerts]);ls.set("cb.saved",[...S.saved]);ls.set("cb.base",S.base);
  if(dbRef){const d={lvl:S.lvl,sort:S.sort,maxd:S.maxd,dys:S.dys,cv:S.cv,booked:[...S.booked],alerts:[...S.alerts],saved:[...S.saved],base:S.base};writing=writing.then(()=>dbRef.set(d)).catch(()=>{})}}
 function hav(a,b,c,d){const r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*3958.8*Math.asin(Math.sqrt(h))}
 const mins=t=>{if(!t)return Infinity;const h=/(\d+)\s*h/.exec(t),m=/(\d+)\s*min/.exec(t),m2=/h\s*(\d+)m/.exec(t);return(h?+h[1]*60:0)+(m?+m[1]:m2?+m2[1]:0)};
@@ -364,25 +405,117 @@ function nextTxt(p){const e=nextEv(p);if(!e)return"";const t=e.t.toLowerCase();
 function tripHtml(p){const t=trip(p);if(!t)return"";
  return`<div class="trip"><span class="mi">${fmtMi(t.mi)} mi</span><span class="go">Suggested: ${esc(t.go)}</span>${t.modes.map(m=>`<span class="nw">${m[0]} ${esc(m[1])}</span>`).join("")}<a href="${esc(dirUrl(p))}" target="_blank" rel="noopener">Directions</a><small>${t.exact==="nu"?"Google Maps routes from Northwestern campus, checked Dec 7, 2026 in the evening":t.exact==="wny"?"Google Maps routes from West New York, NJ, checked Dec 7, 2026 late evening. Transit times vary by time of day":"Estimated road distance from "+esc(S.base.name||"your location")+". Tap Directions for exact Google Maps times"}</small></div>`}
 function card(p,open){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),t=trip(p);
- const cl=(p.cls||[]).filter(c=>(S.lvl==="any"||c[0]===S.lvl||c[0]===S.lvl+"n"||c[0]==="any")&&(S.dys==="any"||!lineDays(c[1])||lineDays(c[1]).includes(S.dys)));
- const dd=days(p),dTag=!dd?(S.dys!=="any"?"Days not published":""):dd.includes("wd")&&dd.includes("we")?"Weekdays and weekends":dd.includes("we")?"Weekends":"Weekdays";
+ const dwf=dwFrom(S.dys),cl=(p.cls||[]).filter(c=>(S.lvl==="any"||c[0]===S.lvl||c[0]===S.lvl+"n"||c[0]==="any")&&(!dwf.length||!txtDays(c[1]).size||dwf.some(d=>txtDays(c[1]).has(d))));
+ const dd=days(p),dTag=!dd?(dwFrom(S.dys).length?"Days not published":""):dd.includes("wd")&&dd.includes("we")?"Weekdays and weekends":dd.includes("we")?"Weekends":"Weekdays";
  const pp=p.ppl;
  return`<article class="card"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>
 <div class="tags">${nx?`<span class="tag tag-date">${esc(nx)}</span>`:""}${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${dTag&&!(dTag==="Weekends"&&/weekend/i.test(p.type))?`<span class="tag">${dTag}</span>`:""}</div>
 <p class="sum">${p.mob?`<span><b>Comes to you</b> · ${esc(p.where)}</span>`:t?`<span><b>${fmtMi(t.mi)} mi</b> · ${esc(t.go)}</span>`:""}${pp&&!/not published|see registration|^varies/i.test(pp)?`<span><b>${esc(pp)}</b></span>`:""}${p.size&&!/not published/i.test(p.size)?`<span>${esc(/^[\d–-]+$/.test(p.size)?p.size+" players":p.size)}</span>`:""}</p>
 <p class="hl">${esc(p.why)}</p>${p.bw||p.cx?`<p class="rules">${p.bw?`<span>📅 Books ${p.bw.d} days ahead</span>`:""}${p.cx?`<span>↩︎ ${esc(cxShort(p.cx))}</span>`:""}</p>`:""}${nextEv(p)?`<button class="lnk ics" type="button" data-ics="${p.id}">🔔 Add dates to my calendar</button>`:""}
-<details class="more"><summary>Show details</summary>
+${secs(p,cl)}<details class="more"><summary>Show details</summary>
 <div class="tags"><span class="tag">${esc(p.type)}</span><span class="tag">NTRP ${lvTxt(p)}</span></div>
 ${p.mob?"":tripHtml(p)}
 <div class="facts"><div class="fact"><span>Session length</span><b>${esc(p.len)}</b></div><div class="fact"><span>Price per lesson</span><b>${esc(p.ppl)}</b></div><div class="fact"><span>Players per class</span><b>${esc(p.size)}</b></div></div>
-${cl.length?`<ul class="cls">${cl.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul>`:""}
 <dl>${p.bw?`<dt>Booking</dt><dd>${esc(p.bw.t)}</dd>`:""}${p.cx?`<dt>Cancel</dt><dd>${esc(p.cx)}</dd>`:""}<dt>Where</dt><dd>${esc(p.where)}</dd><dt>Price</dt><dd>${esc(p.price)}</dd><dt>Details</dt><dd>${esc(p.when)}</dd></dl>
 <p class="src">${ST[p.st]} · ${CHECKED} · <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a></p></details>
 <div class="foot">${p.reg?`<a class="reg" href="${esc(p.reg)}" target="_blank" rel="noopener">${esc(p.regT||"Register")} ↗</a>`:`<span class="src">No online sign-up. See details.</span>`}<button class="save" type="button" data-s="${p.id}" aria-pressed="${sv}">${sv?"Saved ✓":"☆ Save"}</button></div></article>`}
 const WE=/\b(sat|sun|weekends?)\b/i,WD=/\b(mon|tue|tues|wed|thu|thur|thurs|fri|weekdays?|monday|tuesday|wednesday|thursday|friday)\b/i,WEw=/\b(saturday|sunday)\b/i;
 function lineDays(t){const e=WE.test(t)||WEw.test(t),d=WD.test(t);return(d?"wd":"")+(e?" we":"")}
 function days(p){if(p.dy)return p.dy;const t=[(p.cls||[]).map(c=>c[1]).join(" "),p.len,p.when].join(" ");return lineDays(t).trim()}
-const okDay=p=>{if(S.dys==="any")return true;const d=days(p);return!d||d.includes(S.dys)};
+const dwFrom=v=>v==="wd"?[1,2,3,4,5]:v==="we"?[0,6]:/^[0-6](,[0-6])*$/.test(v||"")?v.split(",").map(Number):[];
+const dwTo=a=>{const k=[...new Set(a)].sort().join(",");return!k?"any":k==="1,2,3,4,5"?"wd":k==="0,6"?"we":k};
+const DWL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const DRX=[/\b(sun|sundays?)\b/i,/\b(mon|mondays?)\b/i,/\b(tue|tues|tuesdays?)\b/i,/\b(wed|wednesdays?)\b/i,/\b(thu|thur|thurs|thursdays?)\b/i,/\b(fri|fridays?)\b/i,/\b(sat|saturdays?)\b/i];
+function txtDays(t){const s=new Set();DRX.forEach((r,i)=>{if(r.test(t))s.add(i)});if(/\bweekdays?\b/i.test(t))[1,2,3,4,5].forEach(d=>s.add(d));if(/\bweekends?\b/i.test(t))[0,6].forEach(d=>s.add(d));return s}
+const memo=new Map(),mz=(k,f)=>{if(!memo.has(k))memo.set(k,f());return memo.get(k)};
+function daySet(p){return mz("d"+p.id,()=>{const w=WK[p.id];if(w)return new Set(w.x.flatMap(it=>[...it[1]].map(Number)));
+ let s=txtDays([(p.cls||[]).map(c=>c[1]).join(" "),p.len,p.when].join(" "));
+ if(p.dy){const g=[...(p.dy.includes("wd")?[1,2,3,4,5]:[]),...(p.dy.includes("we")?[0,6]:[])],f=[...s].filter(d=>g.includes(d));s=new Set(f.length?f:g)}
+ return s.size?s:null})}
+const TBL=[["am","Morning","before noon"],["pm","Afternoon","noon to 5pm"],["ev","Evening","5pm and later"]];
+const tbOfH=h=>h<12?"am":h<17?"pm":"ev";
+function txtTimes(t){const s=new Set();
+ const t2=t.replace(/(\d{1,2})(?::\d{2})?\s*(am|pm)?\s*[–-]\s*(\d{1,2})(?::\d{2})?\s*(am|pm)\b/gi,(m,a,ap,e,ep)=>{let h=+a;const E=+e;ep=ep.toLowerCase();
+  if(ap){ap=ap.toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0}else if(ep==="pm"){if(h!==12&&h<E&&E!==12)h+=12}else if(h===12)h=0;
+  s.add(tbOfH(h));return" "});
+ for(const m of t2.matchAll(/\b(\d{1,2})(?::\d{2})?\s*(am|pm)\b/gi)){let h=+m[1];if(m[2].toLowerCase()==="pm"&&h<12)h+=12;if(m[2].toLowerCase()==="am"&&h===12)h=0;s.add(tbOfH(h))}
+ if(/\bmornings?\b/i.test(t))s.add("am");if(/\bafternoons?\b/i.test(t))s.add("pm");if(/\bevenings?\b|\bnights?\b/i.test(t))s.add("ev");return s}
+function timeSet(p){return mz("t"+p.id,()=>{const w=WK[p.id];if(w)return new Set(w.x.map(it=>tbOfH(+it[2].slice(0,2))));const s=txtTimes([(p.cls||[]).map(c=>c[1]).join(" "),p.len].join(" "));return s.size?s:null})}
+const TYL=[["class","Weekly classes and sessions"],["dropin","Drop-in or pay per class"],["camp","Camps and weekend intensives"],["coach","Private coaches"],["social","Leagues and social play"]];
+function tySet(p){return mz("y"+p.id,()=>{const t=p.type||"",s=new Set();
+ if(p.mob||/private coach/i.test(t))s.add("coach");if(/camp|getaway|resort/i.test(t))s.add("camp");if(/drop-?in|pay per|10-pack/i.test(t))s.add("dropin");if(/league|social|event/i.test(t))s.add("social");
+ if(!s.has("camp")&&!s.has("coach")&&/\d+.?week|weekly|session|course|programs|clinics?$/i.test(t))s.add("class");if(!s.size)s.add("class");return s})}
+const SNL=[["now","Running now or ongoing"],["soon","Starting in the next 4 weeks"],["later","Starting later"]];
+function snSet(p){return mz("s"+p.id,()=>{const s=new Set(),w=WK[p.id],soon=new Date(TODAY.getTime()+28*864e5);
+ const add=(a,b)=>{if(b&&b<TODAY)return;if(a<=TODAY)s.add("now");else if(a<=soon)s.add("soon");else s.add("later")};
+ if(w)add(w.f?ld(w.f):TODAY,w.t?ld(w.t):null);
+ for(const e of p.ev||[]){const l=e[2]||"";if(/registration|deadline|closes|opens/i.test(l))continue;const a=ld(e[0]);add(a,e[1]?ld(e[1]):/start/i.test(l)?null:a)}
+ if(!s.size&&!w&&!(p.ev||[]).length&&p.st!=="past")s.add("now");return s})}
+const PML=[["0","Any price"],["30","$30 or less"],["45","$45 or less"],["60","$60 or less"],["90","$90 or less"]];
+const kwText=p=>mz("k"+p.id,()=>[p.n,p.o,p.where,p.why,p.type,SH[p.id],(p.cls||[]).map(c=>c[1]).join(" "),R[p.r]].join(" ").toLowerCase());
+function okDay(p){const dw=dwFrom(S.dys);if(!dw.length)return true;const d=daySet(p);return d?dw.some(x=>d.has(x)):S.unk}
+function match(p,skip){
+ if(skip!=="lvl"&&!okLvl(p))return false;if(!okDist(p))return false;
+ if(skip!=="dw"&&!okDay(p))return false;
+ if(skip!=="tb"&&S.tb.length){const t=timeSet(p);if(t?!S.tb.some(x=>t.has(x)):!S.unk)return false}
+ if(skip!=="ty"&&S.ty.length&&!S.ty.some(x=>tySet(p).has(x)))return false;
+ if(skip!=="sn"&&S.sn.length&&!S.sn.some(x=>snSet(p).has(x)))return false;
+ if(skip!=="pm"&&S.pmax!=="0"){const v=PP[p.id];if(v==null?!S.unk:v>+S.pmax)return false}
+ if(S.kw){const k=kwText(p);if(!S.kw.toLowerCase().split(/\s+/).filter(Boolean).every(w=>k.includes(w)))return false}
+ return true}
+const optOk={lvl:(p,v)=>{const o=S.lvl;S.lvl=v;const r=okLvl(p);S.lvl=o;return r},dw:(p,v)=>{const d=daySet(p);return d?d.has(+v):false},tb:(p,v)=>{const t=timeSet(p);return t?t.has(v):false},ty:(p,v)=>tySet(p).has(v),sn:(p,v)=>snSet(p).has(v),pm:(p,v)=>v==="0"||(PP[p.id]!=null&&PP[p.id]<=+v)};
+const fCount=(f,v)=>P.filter(p=>match(p,f)&&optOk[f](p,v)).length;
+function nSel(){return dwFrom(S.dys).length+S.tb.length+S.ty.length+S.sn.length+(S.pmax!=="0"?1:0)+(S.kw?1:0)}
+function fpanel(){const dw=dwFrom(S.dys),n=nSel(),mob=!(window.matchMedia&&matchMedia("(min-width:900px)").matches);
+ const opt=(f,v,lab,on,type,sub)=>`<label class="fo"><input type="${type||"checkbox"}" name="f-${f}" data-f="${f}" value="${v}"${on?" checked":""}><span>${esc(lab)}${sub?` <small style="color:var(--mute)">${esc(sub)}</small>`:""}</span><span class="cnt" data-c="${f}|${v}"></span></label>`;
+ const grp=(f,title,body,sel,open)=>`<details class="fg" data-g="${f}"${open||fOpen.has(f)?" open":""}><summary>${title} <span class="fn" data-n="${f}">${sel?"("+sel+")":""}</span></summary>${body}</details>`;
+ return`<aside class="fp"><details class="fpw"${mob&&!fpOpen?"":" open"}><summary>Filters: level, days, time, type, price <span class="fn" id="fpN">${n?"("+n+" on)":""}</span></summary><div class="fpb">
+<h2 class="fh">Find a program</h2>
+<label style="display:block;padding:0 0 8px"><span class="sr">Keyword search</span><input id="kw" type="search" placeholder="Keyword: club, coach, town…" value="${esc(S.kw)}" aria-label="Keyword search" autocomplete="off"></label>
+${grp("lvl","Level",[["beg","Beginner (1.0–2.0)"],["ab","Advanced beginner (2.5–3.0)"],["int","Intermediate (3.0–3.5)"],["adv","Advanced (4.0+)"],["any","All levels"]].map(([v,l])=>opt("lvl",v,l,S.lvl===v,"radio")).join(""),"",1)}
+${grp("dw","Days of week",`<div class="fq"><button type="button" data-dq="wd">Weekdays</button><button type="button" data-dq="we">Weekends</button><button type="button" data-dq="">Clear</button></div>`+[1,2,3,4,5,6,0].map(d=>opt("dw",d,DWL[d],dw.includes(d))).join(""),dw.length,1)}
+${grp("tb","Time of day",TBL.map(([v,l,sub])=>opt("tb",v,l,S.tb.includes(v),"checkbox",sub)).join(""),S.tb.length,1)}
+${grp("ty","Type",TYL.map(([v,l])=>opt("ty",v,l,S.ty.includes(v))).join(""),S.ty.length)}
+${grp("sn","Season",SNL.map(([v,l])=>opt("sn",v,l,S.sn.includes(v))).join(""),S.sn.length)}
+${grp("pm","Price per lesson",PML.map(([v,l])=>opt("pm",v,l,S.pmax===v,"radio")).join(""),S.pmax!=="0"?1:0)}
+<label class="fo" style="border-top:1px solid var(--line);padding-top:10px"><input type="checkbox" data-f="unk"${S.unk?" checked":""}><span>Include programs that don't publish their days, times or price</span></label>
+<div class="fbtn"><button class="chip" type="button" data-freset>Reset filters</button></div>
+</div></details></aside>`}
+let fOpen=new Set(),fpOpen=false;
+function achips(){const c=[],dw=dwFrom(S.dys);
+ if(S.kw)c.push([`kw|`,`“${S.kw}”`]);dw.forEach(d=>c.push(["dw|"+d,DWL[d]]));S.tb.forEach(v=>c.push(["tb|"+v,TBL.find(x=>x[0]===v)[1]]));
+ S.ty.forEach(v=>c.push(["ty|"+v,TYL.find(x=>x[0]===v)[1]]));S.sn.forEach(v=>c.push(["sn|"+v,SNL.find(x=>x[0]===v)[1]]));if(S.pmax!=="0")c.push(["pm|",PML.find(x=>x[0]===S.pmax)[1]]);
+ return c.map(([k,l])=>`<button class="achip" type="button" data-rm="${esc(k)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ✕</button>`).join("")}
+function results(){const L=sortList(P.filter(p=>match(p)));
+ const far=P.filter(p=>{if(okDist(p))return false;const o=S.maxd;S.maxd="0";const r=match(p);S.maxd=o;return r}).length;
+ let more=0;if(!S.unk){S.unk=true;more=P.filter(p=>match(p)).length-L.length;S.unk=false}
+ let n=`${L.length} program${L.length===1?"":"s"} within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}`;
+ if(far)n+=`. <button class="lnk" type="button" data-more>Show ${far} farther away</button>`;
+ if(more)n+=`. <button class="lnk" type="button" data-unk>Include ${more} that don't publish these details</button>`;
+ return`<p class="note">${n}.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">No programs match. Remove a filter or choose a larger distance.</div>`)}
+function refresh(){memo.clear();const res=document.getElementById("res");if(!res)return render();
+ res.innerHTML=results();const ac=document.getElementById("achips");if(ac)ac.innerHTML=achips();
+ document.querySelectorAll("[data-c]").forEach(el=>{const[f,v]=el.dataset.c.split("|");const k=fCount(f,v);el.textContent="("+k+")";el.closest(".fo").classList.toggle("zero",!k)});
+ const dw=dwFrom(S.dys),sel={lvl:"",dw:dw.length,tb:S.tb.length,ty:S.ty.length,sn:S.sn.length,pm:S.pmax!=="0"?1:0};
+ document.querySelectorAll("[data-n]").forEach(el=>{const k=sel[el.dataset.n];el.textContent=k?"("+k+")":""});
+ const fn=document.getElementById("fpN");if(fn){const n=nSel();fn.textContent=n?"("+n+" on)":""}
+ document.querySelectorAll("[data-f=dw]").forEach(i=>i.checked=dw.includes(+i.value));
+ document.querySelectorAll("[data-f=tb]").forEach(i=>i.checked=S.tb.includes(i.value));document.querySelectorAll("[data-f=ty]").forEach(i=>i.checked=S.ty.includes(i.value));
+ document.querySelectorAll("[data-f=sn]").forEach(i=>i.checked=S.sn.includes(i.value));document.querySelectorAll("[data-f=pm]").forEach(i=>i.checked=S.pmax===i.value);
+ const u=document.querySelector("[data-f=unk]");if(u)u.checked=S.unk;const kw=document.getElementById("kw");if(kw&&document.activeElement!==kw)kw.value=S.kw}
+function sortSel(){return`<label><span>Sort</span><select id="so2"><option value="dist">Nearest</option><option value="soon">Starting soonest</option><option value="price">Lowest price per lesson</option><option value="fit">Best fit for my level</option></select></label>`.replace(`value="${S.sort}"`,`value="${S.sort}" selected`)}
+function nextDow(w,dw){let d=new Date(Math.max(TODAY,w.f?ld(w.f):TODAY));d.setDate(d.getDate()+((dw-d.getDay()+7)%7));return w.t&&d>ld(w.t)?null:d}
+function secs(p,cl){const w=WK[p.id];
+ if(!w)return cl.length?`<details class="secs"><summary>${cl.length} class option${cl.length===1?"":"s"}${S.lvl!=="any"?" for your level":""} ▾</summary><ul class="cls">${cl.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul></details>`:"";
+ const dw=dwFrom(S.dys),rows=[];
+ w.x.forEach((it,i)=>{if(!lvOk(it[0]))return;if(S.tb.length&&!S.tb.includes(tbOfH(+it[2].slice(0,2))))return;
+  for(const c of it[1]){const d=+c;if(dw.length&&!dw.includes(d))continue;rows.push({it,i,d,nx:nextDow(w,d)})}});
+ if(!rows.length)return"";
+ rows.sort((a,b)=>((a.d+6)%7)-((b.d+6)%7)||a.it[2].localeCompare(b.it[2]));
+ const span=w.f&&w.t?`${fd(ld(w.f))}–${fd(ld(w.t))}`:w.t?"until "+fd(ld(w.t)):"weekly";
+ return`<details class="secs"><summary>${rows.length} class time${rows.length===1?"":"s"}${S.lvl!=="any"?" for your level":""} ▾ <small>${esc(span)}</small></summary><table class="sect"><thead><tr><th>Day</th><th>Time</th><th>Class</th><th><span class="sr">Book or remind</span></th></tr></thead><tbody>${rows.map(r=>{const wl=/\(waitlist\)/i.test(r.it[4]),lab=r.it[4].replace(/\s*\(waitlist\)/i,"");
+  return`<tr><td class="nw">${DW[r.d]}</td><td class="nw">${tRange(r.it[2],r.it[3])}</td><td>${esc(lab)}${wl?` <span class="wl">waitlist</span>`:""}</td><td>${r.nx?`<button class="sec-b" type="button" data-o="${p.id}" data-i="${r.i}" data-e="" data-d="${r.nx.getFullYear()}-${r.nx.getMonth()+1}-${r.nx.getDate()}">Book / alert</button>`:`<span class="wl">Ended</span>`}</td></tr>`}).join("")}</tbody></table></details>`}
+
 const cxShort=c=>{const h=/(\d+)[ -]?(?:hrs?|hours?)/i.exec(c);return /no credits or refunds/i.test(c)?"No refunds":h?"Cancel "+h[1]+" hrs ahead":"Cancel policy in details"};
 const okLvl=p=>{const f=fit(p);return!f||f[0]!=="low"};
 const dist=p=>{const t=trip(p);return t?t.mi:null};
@@ -393,14 +526,8 @@ function sortList(L){const rk={good:0,stretch:1,low:2},D=p=>dist(p)??1e9;
  else if(S.sort==="fit")L.sort((a,b)=>rk[(fit(a)||["good"])[0]]-rk[(fit(b)||["good"])[0]]||D(a)-D(b));
  else L.sort((a,b)=>D(a)-D(b));return L}
 function programs(saved){
- if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return bookedList()+(nD?`<p class="note"><button class="chip" type="button" data-icsall>🔔 Add all ${nD} saved program${nD===1?"'s":"s'"} dates to my calendar</button></p>`:"")+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(card).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
- const L=sortList(P.filter(p=>okLvl(p)&&okDay(p)&&okDist(p)));
- const far=P.filter(p=>okLvl(p)&&okDay(p)&&!okDist(p)).length,off=P.filter(p=>!okLvl(p)).length,offD=P.filter(p=>okLvl(p)&&!okDay(p)).length;
- let n=`${L.length} program${L.length===1?"":"s"} within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}`;
- if(far)n+=`. <button class="lnk" type="button" data-more>Show ${far} farther away</button>`;
- if(off&&S.lvl!=="any")n+=` · ${off} hidden as not your level`;
- if(offD)n+=` · ${offD} hidden as ${S.dys==="we"?"weekday only":"weekend only"}`;
- return`<p class="note">${n}.</p>`+(L.length?L.map(card).join(""):`<div class="empty">Nothing this close. Choose a larger distance.</div>`)}
+ if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return`<div class="rbar"><h2>Saved</h2>${sortSel()}</div>`+bookedList()+(nD?`<p class="note"><button class="chip" type="button" data-icsall>🔔 Add all ${nD} saved program${nD===1?"'s":"s'"} dates to my calendar</button></p>`:"")+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(card).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
+ return`<div class="srch">${fpanel()}<section aria-labelledby="resH"><div class="rbar"><h2 id="resH">Adult tennis programs</h2>${sortSel()}</div><div class="achips" id="achips">${achips()}</div><div id="res">${results()}</div></section></div>`}
 
 let wkOff=0,lastFocus=null,cur=null;
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -421,7 +548,7 @@ function calItems(day){const dw=String(day.getDay()),out=[];
  return out.sort((x,y)=>(x.t||"")<(y.t||"")?-1:(x.t||"")>(y.t||"")?1:0)}
 function calendar(){const mon=new Date(TODAY);mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+7*wkOff);
  let ds=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
- if(S.dys==="wd")ds=ds.slice(0,5);else if(S.dys==="we")ds=ds.slice(5);
+ {const dw=dwFrom(S.dys);if(dw.length)ds=ds.filter(d=>dw.includes(d.getDay()))}
  const end=new Date(mon);end.setDate(mon.getDate()+6);
  const lab=fd(mon)+" – "+(mon.getMonth()===end.getMonth()?end.getDate():fd(end))+", "+end.getFullYear();
  const noT=P.filter(p=>okLvl(p)&&okDist(p)&&okDay(p)&&!WK[p.id]&&!(p.ev||[]).length).length;
@@ -496,15 +623,15 @@ function levels(){const on={beg:[0],ab:[1,2],int:[2,3],adv:[4]}[S.lvl]||[];
 <h2>Intermediate (3.0–3.5)</h2><ul><li>Drill-and-play clinics at 3.0–3.5, round robins (Maywood 3.0+) and leagues (Skokie social league).</li><li>Match play sessions at Infinite Future and Maywood build point play.</li></ul>
 <h2>Advanced (4.0+)</h2><ul><li>Northwestern Advanced, Knoll Advanced, Maywood singles match play and Van der Meer's 4.0+ weekends.</li></ul></div>`}
 const sheet=document.getElementById("sheet"),sheetBody=document.getElementById("sheetBody"),view=document.getElementById("view"),sel=document.getElementById("baseSel"),msg=document.getElementById("baseMsg"),townF=document.getElementById("townF");
-const dySel=document.getElementById("dys"),lvlSel=document.getElementById("lvl"),mdSel=document.getElementById("md"),soSel=document.getElementById("so");
+const dySel=document.getElementById("dys"),lvlSel=document.getElementById("lvl"),mdSel=document.getElementById("md");
 function baseUI(){const opts=BASES.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`);
  if(S.base.k==="geo"||S.base.k==="town")opts.unshift(`<option value="${S.base.k}">${esc(S.base.name||"My location")}</option>`);
  opts.push(`<option value="geo-ask">Use my current location</option>`,`<option value="other">Search a city or town…</option>`);sel.innerHTML=opts.join("");sel.value=S.base.k}
 function render(){const h=(location.hash||"#programs").slice(1),v=["programs","calendar","levels","saved"].includes(h)?h:"programs";
- view.classList.toggle("wide",v==="calendar");
+ view.classList.toggle("wide",v==="calendar"||v==="programs");document.body.className="v-"+v;
  document.querySelectorAll("#tabs a").forEach(a=>{if(a.hash==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- lvlSel.value=S.lvl;mdSel.value=S.maxd;dySel.value=S.dys;soSel.value=S.sort;
- view.innerHTML=v==="programs"?programs(false):v==="calendar"?calendar():v==="levels"?levels():programs(true)}
+ memo.clear();lvlSel.value=S.lvl;mdSel.value=S.maxd;dySel.value=["any","wd","we"].includes(S.dys)?S.dys:"custom";
+ view.innerHTML=v==="programs"?programs(false):v==="calendar"?calendar():v==="levels"?levels():programs(true);if(v==="programs")refresh()}
 function setBase(b){S.base=b;document.getElementById("town").value="";persist();baseUI();render()}
 sel.addEventListener("change",()=>{const k=sel.value;msg.textContent="";
  if(k==="other"){document.getElementById("town").focus();sel.value=S.base.k;return}
@@ -528,16 +655,29 @@ townF.addEventListener("submit",async e=>{e.preventDefault();const t=document.ge
   else msg.textContent="Couldn't find that town. Try \"Town, ST\", for example Montclair, NJ."}catch(err){msg.textContent="Town lookup failed. Check your connection, or pick the nearest town from the list."}});
 lvlSel.addEventListener("change",()=>{S.lvl=lvlSel.value;persist();render()});
 mdSel.addEventListener("change",()=>{S.maxd=mdSel.value;persist();render()});
-soSel.addEventListener("change",()=>{S.sort=soSel.value;persist();render()});
-dySel.addEventListener("change",()=>{S.dys=dySel.value;persist();render()});
-view.addEventListener("change",e=>{if(e.target.id==="cv"){S.cv=e.target.value;persist();render()}});
+dySel.addEventListener("change",()=>{if(dySel.value!=="custom"){S.dys=dySel.value;persist();render()}});
+view.addEventListener("change",e=>{const t=e.target;if(t.id==="cv"){S.cv=t.value;persist();render();return}
+ if(t.id==="so2"){S.sort=t.value;persist();v0()==="programs"?refresh():render();return}
+ const f=t.dataset.f;if(!f)return;
+ if(f==="lvl"){S.lvl=t.value;persist();render();return}
+ if(f==="unk")S.unk=t.checked;else if(f==="pm")S.pmax=t.value;
+ else if(f==="dw"){const a=dwFrom(S.dys).filter(x=>x!==+t.value);if(t.checked)a.push(+t.value);S.dys=dwTo(a)}
+ else{const a=S[f].filter(x=>x!==t.value);if(t.checked)a.push(t.value);S[f]=a}
+ persist();refresh()});
+const v0=()=>{const h=(location.hash||"#programs").slice(1);return["programs","calendar","levels","saved"].includes(h)?h:"programs"};
+let kwT=0;view.addEventListener("input",e=>{if(e.target.id!=="kw")return;clearTimeout(kwT);kwT=setTimeout(()=>{S.kw=e.target.value.trim().slice(0,60);refresh()},200)});
+view.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("fg"))d.open?fOpen.add(d.dataset.g):fOpen.delete(d.dataset.g);if(d.classList&&d.classList.contains("fpw"))fpOpen=d.open},true);
 view.addEventListener("click",e=>{if(e.target.closest("[data-more]")){S.maxd="0";persist();render();return}
+ if(e.target.closest("[data-unk]")){S.unk=true;persist();refresh();return}
+ const dq=e.target.closest("[data-dq]");if(dq){S.dys=dq.dataset.dq||"any";persist();refresh();return}
+ if(e.target.closest("[data-freset]")){S.dys="any";S.tb=[];S.ty=[];S.sn=[];S.pmax="0";S.kw="";S.unk=false;persist();const k=document.getElementById("kw");if(k)k.value="";refresh();return}
+ const rm=e.target.closest("[data-rm]");if(rm){const[f,v]=rm.dataset.rm.split("|");if(f==="kw"){S.kw="";const k=document.getElementById("kw");if(k)k.value=""}else if(f==="pm")S.pmax="0";else if(f==="dw")S.dys=dwTo(dwFrom(S.dys).filter(x=>x!==+v));else S[f]=S[f].filter(x=>x!==v);persist();refresh();return}
  const w=e.target.closest("[data-w]");if(w){wkOff=w.dataset.w==="0"?0:wkOff+ +w.dataset.w;render();return}
  const ic=e.target.closest("[data-ics]");if(ic){const p=P.find(x=>x.id===ic.dataset.ics);if(p)dlIcs([p],"courtside-"+p.id);return}
  if(e.target.closest("[data-icsall]")){dlIcs(P.filter(p=>S.saved.has(p.id)),"courtside-saved");return}
  const ub=e.target.closest("[data-ub]");if(ub){S.booked.delete(ub.dataset.ub);persist();render();return}
- const ci=e.target.closest(".ci");if(ci){openSheet(ci);return}
- const s=e.target.closest("[data-s]");if(s){const id=s.dataset.s;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();render()}});
+ const ci=e.target.closest(".ci,.sec-b");if(ci){openSheet(ci);return}
+ const s=e.target.closest("[data-s]");if(s){const id=s.dataset.s;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();v0()==="programs"?refresh():render()}});
 sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest(".x"))return closeSheet();
  const bk=e.target.closest("[data-bk]");if(bk)return setBk(bk.dataset.bk);
  const al=e.target.closest("[data-al]");if(al)return setAl(al.dataset.al);
@@ -551,7 +691,7 @@ function applyRemote(d){if(!d)return;
  if(Array.isArray(d.booked))S.booked=new Set([...S.booked,...d.booked.filter(x=>typeof x==="string")].slice(0,500));
  if(Array.isArray(d.alerts))S.alerts=new Set([...S.alerts,...d.alerts.filter(x=>typeof x==="string")].slice(0,300));
  if(d.lvl&&LV[d.lvl])S.lvl=d.lvl;if(["dist","soon","price","fit"].includes(d.sort))S.sort=d.sort;
- if(["5","10","25","60","100","250","0"].includes(String(d.maxd)))S.maxd=String(d.maxd);if(["any","wd","we"].includes(d.dys))S.dys=d.dys;if(["all","sb","b"].includes(d.cv))S.cv=d.cv;
+ if(["5","10","25","60","100","250","0"].includes(String(d.maxd)))S.maxd=String(d.maxd);if(okDys(d.dys))S.dys=d.dys;if(["all","sb","b"].includes(d.cv))S.cv=d.cv;
  if(d.base&&typeof d.base.lat==="number")S.base={k:String(d.base.k),name:String(d.base.name||""),lat:d.base.lat,lon:d.base.lon}}
 const CFG=window.COURTSIDE_CONFIG||{},acctBtn=document.getElementById("acctBtn"),acctSheet=document.getElementById("acctSheet"),acctBody=document.getElementById("acctBody");
 let sb=null,me=null,amode="in",amsg="";
