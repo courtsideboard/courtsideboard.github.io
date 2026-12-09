@@ -500,6 +500,20 @@ nav#tabs a svg{width:20px;height:20px}
 .cd2 .foot{flex-wrap:nowrap}.cd2 .reg{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:28px}
 .cd2 .save{flex:none}
 @media(max-width:600px){.cd2 .reg{flex:1 1 auto;padding:6px 12px;font-size:13.5px}.cd2 .save{padding:6px 12px;font-size:13.5px}}
+
+/* Design review fixes (Dec 9) */
+.vt::after{display:none}
+.lines{opacity:.06!important}
+@media(min-width:900px){
+ .sub{display:none}
+ .ctx>summary{display:flex;margin:4px 0 8px;max-width:640px}
+ header .ctx{order:4;flex-basis:100%}
+}
+.ci{border-left:4px solid var(--cc,var(--court))!important}
+.ci b{font:600 14px/1.25 var(--fs)!important;color:var(--navy)}
+.mrow b{font:600 16px var(--fs)!important}
+.cd2 .plc{font:600 14px/1.35 var(--fs);color:var(--navy);margin:2px 0 0}
+@media(min-width:1100px){.cgridl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.cgridl .card{margin:0}}
 </style>
 </head>
 <body>
@@ -775,8 +789,8 @@ function card(p,open,inSheet){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),
  if(ok(p.ppl))F.push(["Price",p.ppl]);else if(ok(p.price))F.push(["Price",p.price.split(/[.;]/)[0]]);
  if(ok(p.size))F.push(["Group",/^[\d–-]+$/.test(p.size)?p.size+" players":p.size]);
  if(nx)F.push(["Dates",nx]);else if(p.bw)F.push(["Booking","Opens "+p.bw.d+" days ahead"]);
- return`<article class="card cd2"><div class="chd"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p></div>
-<div class="tags"><span class="tag tag-ty">${esc(tyBadge(p))}</span>${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}</div>
+ return`<article class="card cd2"><div class="chd"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>${isTrip(p)?`<p class="plc">${esc((p.where||"").split(",").slice(-2).join(",").trim())}</p>`:""}</div>
+<div class="tags"><span class="tag tag-ty">${esc(tyBadge(p))}</span>${f&&f[1]!=="Open to your level"?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}</div>
 ${F.length?`<dl class="kv">${F.slice(0,4).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
 <p class="why">${esc(p.why)}${p.cx?` ${esc(cxShort(p.cx))}.`:""}</p>
 ${isTrip(p)?campStrip(p):""}${inSheet?"":secs(p,cl)}<details class="more"><summary>More details</summary>
@@ -860,7 +874,7 @@ function results(){const L=sortList(P.filter(p=>match(p)));
  let n=`${L.length} program${L.length===1?"":"s"} within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}`;
  if(far)n+=`. <button class="lnk" type="button" data-more>Show ${far} farther away</button>`;
  if(more)n+=`. <button class="lnk" type="button" data-unk>Include ${more} that don't publish these details</button>`;
- return`<p class="note">${n}. Planning a tennis trip? See <a href="#camps">camps across the US</a>.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">No programs match. Remove a filter or choose a larger distance.</div>`)}
+ return`<p class="note">${n}. Planning a tennis trip? See <a href="#camps">camps across the US</a>.</p>`+(L.length?`<div class="cgridl">${L.map(p=>card(p)).join("")}</div>`:`<div class="empty">No programs match. Remove a filter or choose a larger distance.</div>`)}
 function refresh(){memo.clear();const res=document.getElementById("res");if(!res)return render();
  res.innerHTML=results();const ac=document.getElementById("achips");if(ac)ac.innerHTML=achips();
  document.querySelectorAll("[data-c]").forEach(el=>{const[f,v]=el.dataset.c.split("|");const k=fCount(f,v);el.textContent="("+k+")";el.closest(".fo").classList.toggle("zero",!k)});
@@ -894,6 +908,8 @@ function sortList(L){const rk={good:0,stretch:1,low:2},D=p=>dist(p)??1e9;
  else if(S.sort==="fit")L.sort((a,b)=>rk[(fit(a)||["good"])[0]]-rk[(fit(b)||["good"])[0]]||D(a)-D(b));
  else L.sort((a,b)=>D(a)-D(b));return L}
 const isTrip=p=>p.r==="us";
+const CCOL=["#1d55b8","#0e7c86","#6b4fb3","#b0306a","#2f7d32","#8a5a14","#0f2d63","#c2410c"];
+const clubCol=p=>{const k=(SH[p.id]||p.o.split(/[,(]/)[0]).trim();let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return CCOL[h%CCOL.length]};
 const RGN=[["ne","Northeast"],["se","Southeast"],["mw","Midwest"],["s","South and Texas"],["w","West"]];
 const RGS={NY:"ne",NJ:"ne",PA:"ne",MA:"ne",NH:"ne",VT:"ne",ME:"ne",CT:"ne",RI:"ne",DE:"ne",MD:"ne",DC:"ne",FL:"se",GA:"se",SC:"se",NC:"se",VA:"se",WV:"se",TN:"se",AL:"se",MS:"se",KY:"se",MI:"mw",IL:"mw",WI:"mw",OH:"mw",IN:"mw",MN:"mw",IA:"mw",MO:"mw",KS:"mw",NE:"mw",ND:"mw",SD:"mw",TX:"s",OK:"s",LA:"s",AR:"s",CA:"w",AZ:"w",NV:"w",CO:"w",UT:"w",WA:"w",OR:"w",HI:"w",NM:"w",ID:"w",MT:"w",WY:"w",AK:"w"};
 const stOf=p=>{const m=(p.where||"").match(/,\s*([A-Z]{2})\b/);return m?m[1]:""};
@@ -920,7 +936,7 @@ function campsView(){const n0=P.filter(isTrip).length;
  return`<p class="lead clead">Tennis trips worth a flight or a drive, checked on each camp's own site. Save one, or tap the dates you're going, and it shows up in This week next to your local classes.</p>
 <details class="fpw cpw"${cpOpen||matchMedia("(min-width:900px)").matches?" open":""}><summary>Filters <span class="fn">${["m","len","lod","rg"].filter(k=>CS[k]).length?"("+["m","len","lod","rg"].filter(k=>CS[k]).length+" on)":""}</span></summary><div class="fpb">${row("m","When",campMonths())}${row("len","Length",CLEN)}${row("lod","Stay",CLOD)}${row("rg","Region",RGN)}</div></details>
 <div class="rbar"><h2>${L.length} of ${n0} camps</h2><label>Sort <select id="csort">${CSORT.map(([v,l])=>`<option value="${v}"${CS.sort===v?" selected":""}>${l}</option>`).join("")}</select></label></div>
-${L.length?L.map(p=>card(p)).join(""):`<div class="empty">No camps match. Tap Any on a row to widen the search.</div>`}`}
+${L.length?`<div class="cgridl">${L.map(p=>card(p)).join("")}</div>`:`<div class="empty">No camps match. Tap Any on a row to widen the search.</div>`}`}
 const pnOf=p=>typeof p.pn==="number"?p.pn:null;
 function programs(saved){
  if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return`<div class="rbar"><h2>Saved programs</h2>${sortSel()}</div>`+bookedList()+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
@@ -951,7 +967,7 @@ function calendar(){const mon=new Date(TODAY);mon.setDate(mon.getDate()-((mon.ge
  const noT=P.filter(p=>okLvl(p)&&okDist(p)&&okDay(p)&&!WK[p.id]&&!(p.ev||[]).length).length;
  const cols=ds.map(d=>{const it=calItems(d),td=sameD(d,TODAY);
   return`<section class="dcol${td?" today":""}" aria-label="${DW[d.getDay()]} ${fd(d)}"><h3><span>${DW[d.getDay()]} ${d.getDate()}</span>${td?"<small>Today</small>":""}</h3>${it.length?it.map(x=>{const di=dist(x.p);
-   return`<button class="ci ci-${x.k}${x.bk?" ci-bk":""}" type="button" data-o="${x.p.id}" data-i="${x.i??""}" data-e="${x.e??""}" data-d="${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}"><span class="tm">${x.t?tRange(x.t,x.d):x.k==="dl"?"Deadline":x.k==="start"?"Session starts":"All day"}</span><b>${esc(SH[x.p.id]||x.p.o.split(/[,(]/)[0].trim())}</b><span class="lb">${esc(x.l)}</span>${x.bk?`<span class="bkd">Booked ✓</span>`:""}${di!=null?`<small>${fmtMi(di)} mi${S.saved.has(x.p.id)?" · Saved":""}</small>`:""}</button>`}).join(""):`<p class="none">No classes</p>`}</section>`}).join("");
+   return`<button style="--cc:${clubCol(x.p)}" class="ci ci-${x.k}${x.bk?" ci-bk":""}" type="button" data-o="${x.p.id}" data-i="${x.i??""}" data-e="${x.e??""}" data-d="${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}"><span class="tm">${x.t?tRange(x.t,x.d):x.k==="dl"?"Deadline":x.k==="start"?"Session starts":"All day"}</span><b>${esc(SH[x.p.id]||x.p.o.split(/[,(]/)[0].trim())}</b><span class="lb">${esc(x.l)}</span>${x.bk?`<span class="bkd">Booked ✓</span>`:""}${di!=null?`<small>${fmtMi(di)} mi${S.saved.has(x.p.id)?" · Saved":""}</small>`:""}</button>`}).join(""):`<p class="none">No classes</p>`}</section>`}).join("");
  return`<div class="wkbar"><h2>${lab}</h2><button class="chip" type="button" data-w="-1" aria-label="Previous week">‹ Prev</button><button class="chip" type="button" data-w="0">This week</button><button class="chip" type="button" data-w="1" aria-label="Next week">Next ›</button><label class="cvl"><span>Show</span><select id="cv"><option value="all"${S.cv==="all"?" selected":""}>All classes</option><option value="sb"${S.cv==="sb"?" selected":""}>Saved and booked</option><option value="b"${S.cv==="b"?" selected":""}>Only booked</option></select></label></div>
 <details class="about"><summary>About these times</summary><p class="note">${S.cv==="b"?"Only classes you marked as booked, whatever the filters above. ":S.cv==="sb"?"Classes from programs you saved, plus anything you booked. ":""}${S.cv==="b"?"":`Classes for your level within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}, shown only inside each club's published session dates. `} Holidays aren't marked, so check closures with the club. Tap any class for details, travel and the sign-up link.${noT?` ${noT} more program${noT===1?"":"s"} don't publish class times, so they're only in <a href="#programs">Explore</a>.`:""}</p></details>
 <div class="week" style="--n:${ds.length}">${cols}</div>${S.cv!=="all"&&!ds.some(d=>calItems(d).length)?`<div class="empty">${S.cv==="b"?"Nothing booked this week. Tap a class and choose Booked.":"Nothing saved or booked this week."}</div>`:""}`}
@@ -1211,7 +1227,7 @@ setTimeout(showBan,1200);
 document.getElementById("installBtn").addEventListener("click",async()=>{if(instEv){instEv.prompt();instEv=null}else{ls.set("cb.banUntil",0);banText();ban.hidden=false}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!acctSheet.hidden)closeAcct()});
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("../sw.js").catch(()=>{});
-if(matchMedia("(min-width:900px)").matches)document.getElementById("ctx").open=true;
+
 if(ls.get("cb.consent",null)==null)setTimeout(openConsent,300);
 document.addEventListener("click",e=>{if(e.target.closest("[data-consent]")){openConsent();return}if(e.target.closest("[data-acct]")){openAcct();return}if(e.target.closest("[data-fb]")){document.getElementById("fbBtn").click()}if(e.target.closest("[data-share]")){document.getElementById("shareBtn").click()}});
 }
