@@ -29,13 +29,13 @@ Deno.serve(async () => {
   try { due = await rest(`reminders?sent_at=is.null&fire_at=lte.${until}&fire_at=gte.${since}`,
     { method: "PATCH", body: JSON.stringify({ sent_at: now.toISOString() }), headers: { Prefer: "return=representation" } }); }
   catch (e) { console.log(String(e)); return out({ ok: false, why: String(e) }); }
-  if (!due.length) return out({ ok: true, due: 0 });
+  if (!due.length) return out({ ok: true, due: 0, mailOn });
 
   const users = [...new Set(due.map((r: any) => r.user_id))];
   const subs = vk ? await rest(`push_subs?select=*&user_id=in.(${users.join(",")})`) : [];
   const emails: Record<string, string> = {};
   if (mailOn) for (const u of users) { try { const r = await fetch(URL_ + "/auth/v1/admin/users/" + u, { headers: H }); if (r.ok) emails[u as string] = (await r.json()).email; } catch { /* skip */ } }
-  let pushed = 0, mailed = 0, gone = 0;
+  let pushed = 0, mailed = 0, gone = 0, mailErr = "";
   for (const r of due) {
     for (const s of subs.filter((x: any) => x.user_id === r.user_id)) {
       try {
@@ -51,8 +51,9 @@ Deno.serve(async () => {
         body: JSON.stringify({ sender: { name: "Courtside Board", email: FROM }, to: [{ email: emails[r.user_id] }], subject: r.title,
           htmlContent: `<p>${esc(r.body)}</p><p><a href="${esc(link)}">Book now</a></p><p style="color:#777;font-size:12px">You asked Courtside Board to alert you. Turn alerts off in the app (tap the class in This week) or untick "Also email me booking alerts" in Account. <a href="${SITE}">Open the app</a></p>` }) }).catch(() => null);
       if (res && res.ok) mailed++;
-    }
+      else { const t = res ? (await res.text().catch(() => "")).replace(/[^\s"]+@[^\s"]+/g, "[email]").slice(0, 200) : "no response"; mailErr = (res ? res.status + " " : "") + t; console.log("Brevo refused the email:", mailErr); }
+    } else if (r.email_ok && mailOn && !emails[r.user_id]) { mailErr = "could not look up the user's email"; console.log(mailErr); }
   }
   console.log(`Sent ${pushed} push, ${mailed} email, removed ${gone} expired device(s).`);
-  return out({ ok: true, due: due.length, pushed, mailed, gone });
+  return out({ ok: true, due: due.length, pushed, mailed, gone, mailOn, ...(mailErr ? { mailErr } : {}) });
 });
