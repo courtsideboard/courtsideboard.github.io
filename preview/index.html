@@ -951,7 +951,7 @@ function tRange(t,d){const[h,m]=t.split(":").map(Number);if(!d)return t12(h,m);c
 const lvOk=k=>S.lvl==="any"||k==="any"||k.split(" ").includes(S.lvl);
 const sameD=(a,b)=>a.getTime()===b.getTime();
 function calItems(day){const dw=String(day.getDay()),out=[];
- const keep=(p,bk,lvPass)=>S.cv==="b"?!!bk:bk?true:isTrip(p)?S.saved.has(p.id):(S.cv==="sb"&&!S.saved.has(p.id))?false:lvPass&&okDist(p);
+ const keep=(p,bk,lvPass)=>S.cv==="b"?!!bk:bk?true:isTrip(p)?S.saved.has(p.id):S.saved.has(p.id)?lvPass:S.cv==="sb"?false:lvPass&&okDist(p);
  for(const p of P){const w=WK[p.id];
   if(w&&(!w.f||ld(w.f)<=day)&&(!w.t||day<=ld(w.t)))w.x.forEach((it,i)=>{if(!it[1].includes(dw))return;const b=bkKey(p,dw,it[2],it[4]),bk=bkState(b,day);
    if(keep(p,bk,lvOk(it[0])))out.push({p,i,t:it[2],d:it[3],l:it[4],k:"cls",b,bk})});
