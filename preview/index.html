@@ -469,6 +469,37 @@ nav#tabs a svg{width:20px;height:20px}
 .cdt.on{background:var(--clay);border-color:var(--clay);color:#fff}
 .cdh{margin:6px 0 0;font-size:13px;color:var(--mute)}
 @media(max-width:600px){.cdt{font-size:13px;min-height:34px;padding:4px 10px}.cstrip{padding:8px 10px}.cstay{font-size:13px}}
+
+/* Card v3 (Dec 9): one serif title, everything else Instrument Sans at 14/12px, flat sections, no calendar download */
+.cd2{padding:16px 18px}
+.cd2 .chd{margin:0 0 8px}
+.cd2 h3{font:600 20px/1.2 var(--fd)!important;color:var(--navy);margin:0}
+.cd2 .org{font:500 14px/1.35 var(--fs);color:var(--mute);margin:2px 0 0}
+.cd2 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.cd2 .tag{font:600 12px/1 var(--fs);padding:6px 9px;border-radius:999px;border:0;background:var(--sky);color:var(--navy)}
+.cd2 .tag-ty{background:var(--court);color:#fff}
+.cd2 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin:0 0 10px;padding:0}
+.cd2 .kv div{min-width:0}
+.cd2 .kv dt{font:600 12px/1.3 var(--fs);color:var(--mute);margin:0}
+.cd2 .kv dd{font:500 14px/1.35 var(--fs);color:var(--ink);margin:2px 0 0}
+.cd2 .why{font:400 14px/1.45 var(--fs);color:var(--ink);margin:0 0 10px;max-width:75ch}
+.cd2 .cstrip{background:none;padding:10px 0 0;border-top:1px solid var(--line);border-radius:0;margin:0 0 6px}
+.cd2 .secs{background:none!important;border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.cd2 .secs>summary{padding:10px 0;font:600 14px var(--fs);color:var(--court);min-height:40px}
+.cd2 .secs .sect{font-size:14px}
+.cd2 .secs .sect td,.cd2 .secs .sect th{border-color:var(--line)}
+.cd2 .more{border-top:1px solid var(--line);margin:0}
+.cd2 .more>summary{padding:10px 0;font:600 14px var(--fs);color:var(--court);min-height:40px;cursor:pointer}
+.cd2 .dd{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;margin:4px 0 10px;font-size:14px}
+.cd2 .dd dt{color:var(--mute);font-weight:600;font-size:12px;padding-top:2px}.cd2 .dd dd{margin:0}
+.cd2 .src{font-size:12px;color:var(--mute)}
+.cd2 .foot{border-top:1px solid var(--line);padding-top:12px;margin-top:0}
+.cd2 .reg,.cd2 .save{font:600 14px var(--fs)}
+@media(max-width:600px){.cd2{padding:13px 14px}.cd2 h3{font-size:18px!important}.cd2 .kv{grid-template-columns:1fr 1fr;gap:6px 12px}.cd2 .kv dd{font-size:13.5px}.cd2 .why{font-size:13.5px}}
+.cd2 .secs+.more{border-top:0}.cd2 .secs[open]+.more{border-top:1px solid var(--line)}
+.cd2 .foot{flex-wrap:nowrap}.cd2 .reg{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:28px}
+.cd2 .save{flex:none}
+@media(max-width:600px){.cd2 .reg{flex:1 1 auto;padding:6px 12px;font-size:13.5px}.cd2 .save{padding:6px 12px;font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -738,19 +769,21 @@ function tripHtml(p){const t=trip(p);if(!t)return"";
  return`<div class="trip"><span class="mi">${fmtMi(t.mi)} mi</span><span class="go">Suggested: ${esc(t.go)}</span>${t.modes.map(m=>`<span class="nw">${m[0]} ${esc(m[1])}</span>`).join("")}<a href="${esc(dirUrl(p))}" target="_blank" rel="noopener">Directions</a><small>${t.exact==="nu"?"Google Maps routes from Northwestern campus, checked Dec 7, 2026 in the evening":t.exact==="wny"?"Google Maps routes from West New York, NJ, checked Dec 7, 2026 late evening. Transit times vary by time of day":"Estimated road distance from "+esc(S.base.name||"your location")+". Tap Directions for exact Google Maps times"}</small></div>`}
 function card(p,open,inSheet){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),t=trip(p);
  const dwf=dwFrom(S.dys),cl=(p.cls||[]).filter(c=>(S.lvl==="any"||c[0].split(" ").some(k=>k===S.lvl||k===S.lvl+"n"||k==="any"))&&(!dwf.length||!txtDays(c[1]).size||dwf.some(d=>txtDays(c[1]).has(d))));
- const dd=days(p),dTag=!dd?(dwFrom(S.dys).length?"Days not published":""):dd.includes("wd")&&dd.includes("we")?"Weekdays and weekends":dd.includes("we")?"Weekends":"Weekdays";
- const pp=p.ppl;
- return`<article class="card"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>
-<div class="tags"><span class="tag tag-ty">${esc(tyBadge(p))}</span>${nx?`<span class="tag tag-date">${esc(nx)}</span>`:""}${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${dTag&&!(dTag==="Weekends"&&/weekend/i.test(p.type))?`<span class="tag">${dTag}</span>`:""}</div>
-<p class="sum">${p.mob?`<span><b>Comes to you</b> · ${esc(p.where)}</span>`:t?`<span><b>${fmtMi(t.mi)} mi</b> · ${esc(t.go)}</span>`:""}${pp&&!/not published|see registration|^varies/i.test(pp)?`<span><b>${esc(pp)}</b></span>`:""}${p.size&&!/not published/i.test(p.size)?`<span>${esc(/^[\d–-]+$/.test(p.size)?p.size+" players":p.size)}</span>`:""}</p>
-<p class="hl">${esc(p.why)}</p>${p.bw||p.cx?`<p class="rules">${p.bw?`<span>📅 Books ${p.bw.d} days ahead</span>`:""}${p.cx?`<span>↩︎ ${esc(cxShort(p.cx))}</span>`:""}</p>`:""}${nextEv(p)?`<button class="lnk ics" type="button" data-ics="${p.id}">🔔 Add dates to my calendar</button>`:""}
-${isTrip(p)?campStrip(p):""}${inSheet?"":secs(p,cl)}<details class="more"><summary>Show details</summary>
-<div class="tags"><span class="tag">${esc(p.type)}</span><span class="tag">NTRP ${lvTxt(p)}</span></div>
+ const ok=v=>v&&!/not published|see registration|^varies|not posted/i.test(v);
+ const F=[];
+ if(p.mob)F.push(["Where","Comes to you"]);else if(t)F.push(["Distance",fmtMi(t.mi)+" mi, "+t.go.replace(/\s*\(.*\)/,"").toLowerCase()]);
+ if(ok(p.ppl))F.push(["Price",p.ppl]);else if(ok(p.price))F.push(["Price",p.price.split(/[.;]/)[0]]);
+ if(ok(p.size))F.push(["Group",/^[\d–-]+$/.test(p.size)?p.size+" players":p.size]);
+ if(nx)F.push(["Dates",nx]);else if(p.bw)F.push(["Booking","Opens "+p.bw.d+" days ahead"]);
+ return`<article class="card cd2"><div class="chd"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p></div>
+<div class="tags"><span class="tag tag-ty">${esc(tyBadge(p))}</span>${f?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}</div>
+${F.length?`<dl class="kv">${F.slice(0,4).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
+<p class="why">${esc(p.why)}${p.cx?` ${esc(cxShort(p.cx))}.`:""}</p>
+${isTrip(p)?campStrip(p):""}${inSheet?"":secs(p,cl)}<details class="more"><summary>More details</summary>
 ${p.mob?"":tripHtml(p)}
-<div class="facts"><div class="fact"><span>Session length</span><b>${esc(p.len)}</b></div><div class="fact"><span>Price per lesson</span><b>${esc(p.ppl)}</b></div><div class="fact"><span>Players per class</span><b>${esc(p.size)}</b></div></div>
-<dl>${p.bw?`<dt>Booking</dt><dd>${esc(p.bw.t)}</dd>`:""}${p.cx?`<dt>Cancel</dt><dd>${esc(p.cx)}</dd>`:""}<dt>Where</dt><dd>${esc(p.where)}</dd><dt>Price</dt><dd>${esc(p.price)}</dd><dt>Details</dt><dd>${esc(p.when)}</dd></dl>
-<p class="src">${ST[p.st]} · ${CHECKED} · <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a></p></details>
-<div class="foot">${p.reg?`<a class="reg" href="${esc(p.reg)}" target="_blank" rel="noopener">${esc(p.regT||"Register")} ↗</a>`:`<span class="src">No online sign-up. See details.</span>`}<button class="save" type="button" data-s="${p.id}" aria-pressed="${sv}">${sv?"Saved ✓":"☆ Save"}</button></div></article>`}
+<dl class="dd"><dt>Level</dt><dd>NTRP ${lvTxt(p)}</dd><dt>Format</dt><dd>${esc(p.type)}</dd><dt>Session</dt><dd>${esc(p.len)}</dd>${p.bw?`<dt>Booking</dt><dd>${esc(p.bw.t)}</dd>`:""}${p.cx?`<dt>Cancel</dt><dd>${esc(p.cx)}</dd>`:""}<dt>Where</dt><dd>${esc(p.where)}</dd><dt>Price</dt><dd>${esc(p.price)}</dd><dt>Notes</dt><dd>${esc(p.when)}</dd></dl>
+<p class="src">${ST[p.st]}, ${CHECKED}. <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a></p></details>
+<div class="foot">${p.reg?`<a class="reg" href="${esc(p.reg)}" target="_blank" rel="noopener">${esc(p.regT||"Register")} ↗</a>`:`<span class="src">No online sign-up. See More details.</span>`}<button class="save" type="button" data-s="${p.id}" aria-pressed="${sv}">${sv?"Saved ✓":"☆ Save"}</button></div></article>`}
 const WE=/\b(sat|sun|weekends?)\b/i,WD=/\b(mon|tue|tues|wed|thu|thur|thurs|fri|weekdays?|monday|tuesday|wednesday|thursday|friday)\b/i,WEw=/\b(saturday|sunday)\b/i;
 function lineDays(t){const e=WE.test(t)||WEw.test(t),d=WD.test(t);return(d?"wd":"")+(e?" we":"")}
 function days(p){if(p.dy)return p.dy;const t=[(p.cls||[]).map(c=>c[1]).join(" "),p.len,p.when].join(" ");return lineDays(t).trim()}
@@ -841,14 +874,14 @@ function refresh(){memo.clear();const res=document.getElementById("res");if(!res
 function sortSel(){return`<label><span>Sort</span><select id="so2"><option value="dist">Nearest</option><option value="soon">Starting soonest</option><option value="price">Lowest price per lesson</option><option value="fit">Best fit for my level</option></select></label>`.replace(`value="${S.sort}"`,`value="${S.sort}" selected`)}
 function nextDow(w,dw){let d=new Date(Math.max(TODAY,w.f?ld(w.f):TODAY));d.setDate(d.getDate()+((dw-d.getDay()+7)%7));return w.t&&d>ld(w.t)?null:d}
 function secs(p,cl){const w=WK[p.id];
- if(!w)return cl.length?`<details class="secs"><summary>${cl.length} class option${cl.length===1?"":"s"}${S.lvl!=="any"?" for your level":""} ▾</summary><ul class="cls">${cl.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul></details>`:"";
+ if(!w)return cl.length?`<details class="secs"><summary>${cl.length} class option${cl.length===1?"":"s"}${S.lvl!=="any"?" for your level":""}</summary><ul class="cls">${cl.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul></details>`:"";
  const dw=dwFrom(S.dys),rows=[];
  w.x.forEach((it,i)=>{if(!lvOk(it[0]))return;if(S.tb.length&&!S.tb.includes(tbOfH(+it[2].slice(0,2))))return;
   for(const c of it[1]){const d=+c;if(dw.length&&!dw.includes(d))continue;rows.push({it,i,d,nx:nextDow(w,d)})}});
  if(!rows.length)return"";
  rows.sort((a,b)=>((a.d+6)%7)-((b.d+6)%7)||a.it[2].localeCompare(b.it[2]));
  const span=w.f&&w.t?`${fd(ld(w.f))}–${fd(ld(w.t))}`:w.t?"until "+fd(ld(w.t)):"weekly";
- return`<details class="secs"><summary>${rows.length} class time${rows.length===1?"":"s"}${S.lvl!=="any"?" for your level":""} ▾ <small>${esc(span)}</small></summary><table class="sect"><thead><tr><th>Day</th><th>Time</th><th>Class</th><th><span class="sr">Book or save</span></th></tr></thead><tbody>${rows.map(r=>{const wl=/\(waitlist\)/i.test(r.it[4]),lab=r.it[4].replace(/\s*\(waitlist\)/i,"");
+ return`<details class="secs"><summary>${rows.length} class time${rows.length===1?"":"s"}${S.lvl!=="any"?" for your level":""}, ${esc(span)}</summary><table class="sect"><thead><tr><th>Day</th><th>Time</th><th>Class</th><th><span class="sr">Book or save</span></th></tr></thead><tbody>${rows.map(r=>{const wl=/\(waitlist\)/i.test(r.it[4]),lab=r.it[4].replace(/\s*\(waitlist\)/i,"");
   const bu=r.it[5]||p.reg||p.src;return`<tr><td class="nw">${DW[r.d]}</td><td class="nw">${tRange(r.it[2],r.it[3])}</td><td>${esc(lab)}${wl?` <span class="wl">waitlist</span>`:""}</td><td class="nw">${r.nx?`<a class="sec-b" href="${esc(bu)}" target="_blank" rel="noopener" title="${r.it[5]?"Opens this exact class on the club's booking site":"Opens the club's booking page"}">Book ↗</a>${S.saved.has(p.id)?"":` <button class="sec-b" type="button" data-s="${p.id}">☆ Save</button>`}`:`<span class="wl">Ended</span>`}</td></tr>`}).join("")}</tbody></table></details>`}
 
 const cxShort=c=>{const h=/(\d+)[ -]?(?:hrs?|hours?)/i.exec(c);return /no credits or refunds/i.test(c)?"No refunds":h?"Cancel "+h[1]+" hrs ahead":"Cancel policy in details"};
@@ -890,7 +923,7 @@ function campsView(){const n0=P.filter(isTrip).length;
 ${L.length?L.map(p=>card(p)).join(""):`<div class="empty">No camps match. Tap Any on a row to widen the search.</div>`}`}
 const pnOf=p=>typeof p.pn==="number"?p.pn:null;
 function programs(saved){
- if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return`<div class="rbar"><h2>Saved programs</h2>${sortSel()}</div>`+bookedList()+(nD?`<p class="note"><button class="chip" type="button" data-icsall>🔔 Add all ${nD} saved program${nD===1?"'s":"s'"} dates to my calendar</button></p>`:"")+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
+ if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return`<div class="rbar"><h2>Saved programs</h2>${sortSel()}</div>`+bookedList()+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
  return`<div class="srch">${fpanel()}<section aria-labelledby="resH"><div class="rbar"><h2 id="resH">Adult tennis programs</h2>${sortSel()}</div><div class="achips" id="achips">${achips()}</div><div id="res">${results()}</div></section></div>`}
 
 let wkOff=0,lastFocus=null,cur=null;
