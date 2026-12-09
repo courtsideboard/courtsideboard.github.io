@@ -1,0 +1,55 @@
+// Sends due booking-open alerts (phone push + optional email). Called every 5 minutes by pg_cron
+// (see supabase/alerts-cron.sql). Secrets: VAPID_PRIVATE_KEY (Edge Function secret). Optional: BREVO_API_KEY, ALERT_FROM_EMAIL.
+// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase. Never logs email addresses or keys.
+import { sendPush, vapidKey } from "./push.ts";
+
+const VPUB = "BGcCsLAFQ07KiUkj5ZHNXZG4jwvf8dqZTcyfQqHTBXPXRG7DdS4iegXOGq4UPzNmMOKsgdH7XNlt7E-mUSdQeUA";
+const SITE = "https://quweining518.github.io/courtside-board/";
+const pick = (v?: string) => { const m = String(v || "").match(/[A-Za-z0-9_-]{40,}/g); return m ? m[m.length - 1] : ""; };
+const esc = (s: string) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+
+Deno.serve(async () => {
+  const URL_ = Deno.env.get("SUPABASE_URL")!, KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const VPRIV = pick(Deno.env.get("VAPID_PRIVATE_KEY")), BREVO = Deno.env.get("BREVO_API_KEY"), FROM = Deno.env.get("ALERT_FROM_EMAIL");
+  let vk = null; if (VPRIV) try { vk = await vapidKey(VPUB, VPRIV); } catch { console.log("VAPID_PRIVATE_KEY is not a valid key."); }
+  const mailOn = !!(BREVO && FROM);
+  const out = (o: unknown) => new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json" } });
+  if (!vk && !mailOn) return out({ ok: false, why: "No alert channel set up; alerts stay queued." });
+
+  const H = { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" };
+  const rest = async (path: string, opt: RequestInit = {}) => {
+    const r = await fetch(URL_ + "/rest/v1/" + path, { ...opt, headers: { ...H, ...(opt.headers || {}) } });
+    if (!r.ok) throw new Error(path.split("?")[0] + " " + r.status);
+    return r.status === 204 ? null : r.json();
+  };
+  const now = new Date(), until = new Date(now.getTime() + 2 * 60e3).toISOString(), since = new Date(now.getTime() - 6 * 3600e3).toISOString();
+  // Claim due alerts in one step (sets sent_at), so two runs can't send the same alert twice.
+  const due = await rest(`reminders?sent_at=is.null&fire_at=lte.${until}&fire_at=gte.${since}`,
+    { method: "PATCH", body: JSON.stringify({ sent_at: now.toISOString() }), headers: { Prefer: "return=representation" } });
+  if (!due.length) return out({ ok: true, due: 0 });
+
+  const users = [...new Set(due.map((r: any) => r.user_id))];
+  const subs = vk ? await rest(`push_subs?select=*&user_id=in.(${users.join(",")})`) : [];
+  const emails: Record<string, string> = {};
+  if (mailOn) for (const u of users) { try { const r = await fetch(URL_ + "/auth/v1/admin/users/" + u, { headers: H }); if (r.ok) emails[u as string] = (await r.json()).email; } catch { /* skip */ } }
+  let pushed = 0, mailed = 0, gone = 0;
+  for (const r of due) {
+    for (const s of subs.filter((x: any) => x.user_id === r.user_id)) {
+      try {
+        const st = await sendPush(s, { title: r.title, body: r.body, url: r.url || SITE, tag: r.key }, vk, SITE);
+        if (st >= 200 && st < 300) pushed++;
+        else if (st === 404 || st === 410) { await rest(`push_subs?id=eq.${s.id}`, { method: "DELETE" }).catch(() => {}); gone++; }
+        else console.log("push service answered", st);
+      } catch (e) { console.log("push failed", String(e).slice(0, 120)); }
+    }
+    if (r.email_ok && mailOn && emails[r.user_id]) {
+      const link = r.url || SITE;
+      const res = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": BREVO!, "Content-Type": "application/json" },
+        body: JSON.stringify({ sender: { name: "Courtside Board", email: FROM }, to: [{ email: emails[r.user_id] }], subject: r.title,
+          htmlContent: `<p>${esc(r.body)}</p><p><a href="${esc(link)}">Book now</a></p><p style="color:#777;font-size:12px">You asked Courtside Board to alert you. Turn alerts off in the app (tap the class in This week) or untick "Also email me booking alerts" in Account. <a href="${SITE}">Open the app</a></p>` }) }).catch(() => null);
+      if (res && res.ok) mailed++;
+    }
+  }
+  console.log(`Sent ${pushed} push, ${mailed} email, removed ${gone} expired device(s).`);
+  return out({ ok: true, due: due.length, pushed, mailed, gone });
+});

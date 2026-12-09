@@ -1,9 +1,8 @@
 name: Send booking alerts
-# Checks every 10 minutes for booking-open alerts that are due and sends them.
-# GitHub may start scheduled runs a few minutes late, so alerts fire 15 minutes early.
+# Backup sender, manual only. Alerts now go out every 5 minutes from Supabase
+# (Edge Function supabase/functions/send-alerts, scheduled by supabase/alerts-cron.sql),
+# because GitHub ran this schedule only 2 times in 23 hours.
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
