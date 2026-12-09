@@ -808,7 +808,7 @@ function helpView(){return`<div class="lv hv"><h2>How Courtside Board works</h2>
 <li><b>Mark as booked</b> is a tracker only. It adds the class to your Booked view but doesn't book with the club. Use Show: All, Saved and booked, or Only booked.</li>
 <li><b>Alert me when booking opens</b> appears for clubs with a booking window (for example Tennis Prime opens 7 days ahead). Sign in and allow notifications. On iPhone, add the app to your Home Screen first.</li></ul>
 <h2>Level guide</h2><ul><li>How clubs' level names line up with NTRP, and where to start.</li></ul>
-<h2>Feedback</h2><ul><li>Spotted a wrong price or a missing club? Tap <b>Feedback</b> at the top right.</li></ul></div>`}
+<h2>Feedback</h2><ul><li>Spotted a wrong price or a missing club? Tap <b>Feedback</b> at the top right.</li></ul><h2>Privacy</h2><ul><li>Visits are counted anonymously with GoatCounter: no cookies and nothing personal. Your picks are saved only if you choose to.</li></ul></div>`}
 function levels(){const on={beg:[0],ab:[1,2],int:[2,3],adv:[4]}[S.lvl]||[];
  const rs=[["2.0","new player"],["2.5","rallies slowly"],["3.0","consistent at medium pace"],["3.5","directs the ball"],["4.0","dependable, plans points"]];
  return`<div class="lv"><h2>Where you are on the ladder</h2><div class="ladder">${rs.map((r,i)=>`<div class="rung ${on.includes(i)?"on":""}">${r[0]}<small>${r[1]}</small></div>`).join("")}</div>
@@ -992,5 +992,6 @@ if(ls.get("cb.consent",null)==null)setTimeout(openConsent,300);
 document.addEventListener("click",e=>{if(e.target.closest("[data-consent]")){openConsent();return}if(e.target.closest("[data-acct]")){openAcct();return}if(e.target.closest("[data-fb]")){document.getElementById("fbBtn").click()}if(e.target.closest("[data-share]")){document.getElementById("shareBtn").click()}});
 }
 </script>
+<script data-goatcounter="https://courtside.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
