@@ -448,6 +448,13 @@ nav#tabs a{min-height:44px!important;font-size:11px!important;padding:4px 2px!im
 nav#tabs a svg{width:20px;height:20px}
 .mrow{padding:10px 12px}
 }
+
+/* one-line header boxes (Dec 9) */
+.ctx>summary{flex-wrap:nowrap}
+.ctx>summary .cx1{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx>summary .ce{flex:none}
+.fpw>summary{flex-wrap:nowrap;white-space:nowrap}
+.chave{margin:2px 0 10px;font-size:15px}.chave .lnk{font:700 15px var(--fs);color:var(--court);background:none;border:0;padding:6px 2px;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -477,7 +484,7 @@ nav#tabs a svg{width:20px;height:20px}
 <div id="instBan" class="ban" role="region" aria-label="Add Courtside Board to your phone" hidden><div class="ban-in"><img src="../icons/icon-192.png" alt="" width="44" height="44"><div class="ban-t"><b id="banH">Add Courtside Board to your home screen</b><span id="banP"></span></div><div class="ban-b"><button type="button" class="ban-go" id="banGo" hidden>Install</button><button type="button" class="ban-x" id="banX">Not now</button></div></div></div>
 <div id="fbSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="fbH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="fbH" class="ah">Feedback</h2><div id="fbBody"></div></div></div>
 <div id="acctSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="acctH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="acctH" class="ah">Your account</h2><div id="acctBody"></div></div></div>
-<div id="consent" class="ovl" role="dialog" aria-modal="true" aria-labelledby="cH" hidden><div class="sheet-in cin"><h2 id="cH" class="ah">Welcome to Courtside Board</h2><p class="lead">Adult tennis classes you can book this week, checked on each club's own site.</p><div class="cgrid"><label><span>My level</span><select id="cLvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label><label><span>Near</span><select id="cBase"></select></label></div><h3 class="ch3">Can we save your picks?</h3><p class="note">We'd save your level, home base, saved classes and bookings so the app opens ready for you next time. Nothing is shared or sold, and you can change this anytime under Mine.</p><div class="cbtns"><button type="button" data-cs="acct">Create a free account<small>Your picks on every device, plus booking alerts</small></button><button type="button" data-cs="local">Save on this device<small>No account needed</small></button><button type="button" data-cs="none">Don't save anything<small>Everything resets when you close the page</small></button></div></div></div>
+<div id="consent" class="ovl" role="dialog" aria-modal="true" aria-labelledby="cH" hidden><div class="sheet-in cin"><h2 id="cH" class="ah">Welcome to Courtside Board</h2><p class="lead">Adult tennis classes you can book this week, checked on each club's own site.</p><div class="cgrid"><label><span>My level</span><select id="cLvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label><label><span>Near</span><select id="cBase"></select></label></div><p class="chave">Already have an account? <button type="button" class="lnk" data-cs="signin">Sign in</button></p><h3 class="ch3">Can we save your picks?</h3><p class="note">We'd save your level, home base, saved classes and bookings so the app opens ready for you next time. Nothing is shared or sold, and you can change this anytime under Mine.</p><div class="cbtns"><button type="button" data-cs="acct">Create a free account<small>Your picks on every device, plus booking alerts</small></button><button type="button" data-cs="local">Save on this device<small>No account needed</small></button><button type="button" data-cs="none">Don't save anything<small>Everything resets when you close the page</small></button></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Class details" hidden><div class="sheet-in"><button class="x" type="button" aria-label="Close">✕ Close</button><div id="sheetBody"></div></div></div>
 <script src="../vendor/supabase.js"></script>
 <script src="../config.js"></script>
@@ -778,7 +785,7 @@ function nSel(){return dwFrom(S.dys).length+S.tb.length+S.ty.length+S.sn.length+
 function fpanel(){const dw=dwFrom(S.dys),n=nSel(),mob=!(window.matchMedia&&matchMedia("(min-width:900px)").matches);
  const opt=(f,v,lab,on,type,sub)=>`<label class="fo"${sub?` title="${esc(sub)}"`:""}><input type="${type||"checkbox"}" name="f-${f}" data-f="${f}" value="${v}"${on?" checked":""}><span>${esc(lab)}${sub?` <small>${esc(sub)}</small>`:""}</span><span class="cnt" data-c="${f}|${v}"></span></label>`;
  const grp=(f,title,body,sel)=>`<fieldset class="fg" data-g="${f}"><legend>${title} <span class="fn" data-n="${f}">${sel?"("+sel+")":""}</span></legend><div class="fch">${body}</div></fieldset>`;
- return`<aside class="fp"><details class="fpw"${mob&&!fpOpen?"":" open"}><summary>Filters: level, days, time, type, price <span class="fn" id="fpN">${n?"("+n+" on)":""}</span></summary><div class="fpb">
+ return`<aside class="fp"><details class="fpw"${mob&&!fpOpen?"":" open"}><summary>Filters <span class="fn" id="fpN">${n?"("+n+" on)":""}</span></summary><div class="fpb">
 <div class="ftop"><h2 class="fh">Find a program</h2>
 <label class="fkw"><span class="sr">Keyword search</span><input id="kw" type="search" placeholder="Keyword: club, coach, town…" value="${esc(S.kw)}" aria-label="Keyword search" autocomplete="off"></label></div>
 ${grp("lvl","Level",[["beg","Beginner","1.0–2.0"],["ab","Advanced beginner","2.5–3.0"],["int","Intermediate","3.0–3.5"],["adv","Advanced","4.0+"],["any","All levels"]].map(([v,l,r])=>opt("lvl",v,l,S.lvl===v,"radio",r)).join(""),"")}
@@ -973,11 +980,11 @@ cs.addEventListener("click",e=>{const b=e.target.closest("[data-cs]");if(!b)retu
  S.lvl=document.getElementById("cLvl").value;const bb=BASES.find(x=>x[0]===document.getElementById("cBase").value);if(bb)S.base={k:bb[0],name:bb[1],lat:bb[2],lon:bb[3]};
  if(k==="none"){try{Object.keys(localStorage).filter(x=>x.startsWith("cb.")).forEach(x=>localStorage.removeItem(x))}catch(err){}localStorage.setItem("cb.consent",JSON.stringify("none"))}
  else{localStorage.setItem("cb.consent",JSON.stringify("local"));persist()}
- closeConsent();baseUI();render();if(k==="acct"&&typeof openAcct==="function")openAcct()});
+ closeConsent();baseUI();render();if((k==="acct"||k==="signin")&&typeof openAcct==="function"){amode=k==="acct"?"up":"in";openAcct()}});
 function render(){const h=(location.hash||"#calendar").slice(1),v=["programs","calendar","levels","saved","help","courts"].includes(h)?h:"calendar";
  view.classList.toggle("wide",v==="calendar"||v==="programs");document.body.className="v-"+v;
  const tv={levels:"saved",help:"saved"}[v]||v;document.querySelectorAll("#tabs a").forEach(a=>{if(a.hash==="#"+tv)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- memo.clear();{const lv=lvlSel.querySelector(`option[value="${S.lvl}"]`);document.getElementById("ctxS").innerHTML=`<span>${esc((lv?lv.textContent.replace(/ \(.*\)/,""):"Any level"))}, near ${esc(S.base.name||"you")}, ${S.maxd==="0"?"any distance":S.maxd+" mi"}</span><span class="ce">Change</span>`}lvlSel.value=S.lvl;mdSel.value=S.maxd;dySel.value=["any","wd","we"].includes(S.dys)?S.dys:"custom";
+ memo.clear();{const lv=lvlSel.querySelector(`option[value="${S.lvl}"]`);document.getElementById("ctxS").innerHTML=`<span class="cx1">${esc(({beg:"Beginner",ab:"Adv. beginner",int:"Intermediate",adv:"Advanced",any:"Any level"})[S.lvl]||"Any level")} near ${esc(S.base.name||"you")}, ${S.maxd==="0"?"any distance":S.maxd+" mi"}</span><span class="ce">Change</span>`}lvlSel.value=S.lvl;mdSel.value=S.maxd;dySel.value=["any","wd","we"].includes(S.dys)?S.dys:"custom";
  const VT={calendar:"This week",programs:"Explore programs",courts:"Courts",saved:"Mine"};view.innerHTML=(VT[v]?`<h1 class="vt">${VT[v]}</h1>`:"")+(v==="programs"?programs(false):v==="calendar"?calendar():v==="levels"?levels():v==="help"?helpView():v==="courts"?courtsView():mineLinks()+programs(true));if(v==="programs")refresh()}
 function setBase(b){S.base=b;document.getElementById("town").value="";persist();baseUI();render()}
 sel.addEventListener("change",()=>{const k=sel.value;msg.textContent="";

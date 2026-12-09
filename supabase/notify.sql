@@ -40,3 +40,8 @@ drop policy if exists "own reminders" on public.reminders;
 create policy "own reminders" on public.reminders for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 grant select, insert, update, delete on public.reminders to authenticated;
+
+-- The alert sender (GitHub Action, using the secret key) must read due reminders, mark them sent,
+-- read push subscriptions and remove expired ones. Without these grants it fails with "reminders 403".
+grant select, update on public.reminders to service_role;
+grant select, delete on public.push_subs to service_role;
