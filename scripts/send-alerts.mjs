@@ -4,17 +4,22 @@
 import webpush from "web-push";
 
 const URL_ = process.env.SUPABASE_URL, KEY = process.env.SUPABASE_SERVICE_KEY;
-const VPUB = process.env.VAPID_PUBLIC_KEY, VPRIV = process.env.VAPID_PRIVATE_KEY;
+// Accept a secret pasted with its note line or stray spaces/quotes: use the last long URL-safe base64 token.
+const pick = v => { const m = String(v || "").match(/[A-Za-z0-9_-]{40,}/g); return m ? m[m.length - 1] : ""; };
+const VPUB = pick(process.env.VAPID_PUBLIC_KEY), VPRIV = pick(process.env.VAPID_PRIVATE_KEY);
 const BREVO = process.env.BREVO_API_KEY, FROM = process.env.ALERT_FROM_EMAIL;
 if (!URL_ || !KEY) { console.log("Supabase secret not set yet; nothing to do."); process.exit(0); }
-const pushOn = !!(VPUB && VPRIV), mailOn = !!(BREVO && FROM);
-if (pushOn) webpush.setVapidDetails("https://quweining518.github.io/courtside-board/", VPUB, VPRIV);
+let pushOn = !!(VPUB && VPRIV); const mailOn = !!(BREVO && FROM);
+if (pushOn) try { webpush.setVapidDetails("https://quweining518.github.io/courtside-board/", VPUB, VPRIV); }
+  catch (e) { pushOn = false; console.log("VAPID_PRIVATE_KEY secret is not a valid key; phone alerts are off until it is fixed. Email still works."); }
 
 // New sb_secret_ keys go only in the apikey header; legacy service_role JWTs also need the Bearer header.
 const H = { apikey: KEY, "Content-Type": "application/json", ...(KEY.startsWith("eyJ") ? { Authorization: "Bearer " + KEY } : {}) };
 const rest = (path, opt = {}) => fetch(URL_ + "/rest/v1/" + path, { ...opt, headers: { ...H, ...(opt.headers || {}) } })
   .then(async r => { if (!r.ok) throw new Error(path.split("?")[0] + " " + r.status); return r.status === 204 ? null : r.json(); });
 
+// With no working channel, leave alerts queued (don't mark them sent) so they go out once setup is fixed.
+if (!pushOn && !mailOn) { console.log("No alert channel is set up (push key missing or invalid, no email key). Leaving alerts queued."); process.exit(0); }
 const until = new Date(Date.now() + 5 * 60e3).toISOString();
 const since = new Date(Date.now() - 6 * 3600e3).toISOString(); // skip alerts more than 6 h late
 const due = await rest(`reminders?select=*&sent_at=is.null&fire_at=lte.${until}&fire_at=gte.${since}&order=fire_at&limit=500`);
