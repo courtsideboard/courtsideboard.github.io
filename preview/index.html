@@ -197,7 +197,7 @@ body.v-programs .calonly{display:none}
 .sect .wl{color:var(--warn);font-size:13px}
 .sec-b{font:600 13px var(--fs);border:1.5px solid var(--line);background:none;color:var(--link);border-radius:16px;padding:4px 10px;min-height:34px;cursor:pointer;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(min-width:900px){.srch{grid-template-columns:290px minmax(0,1fr);gap:22px;align-items:start}.fp{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}.fpw>summary{display:none}.fpb{padding-top:6px}}
+@media(min-width:900px){.fpw>summary{display:none}.fpb{padding-top:6px}}
 .fpw>summary .fn{font:500 15px var(--fs);color:var(--mute)}
 a.sec-b{text-decoration:none;display:inline-flex;align-items:center}
 .secs ul.cls{margin:0;padding:6px 12px 10px 30px}
@@ -368,6 +368,86 @@ nav#tabs a[aria-current=page]{color:#fff;border-color:#fff}
 select,.f select,main select,.sheet-in select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d55b8' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px;padding-right:34px}
 .f select{border:0}
 header .sub{max-width:none;margin:2px 0 10px}
+
+/* Wide filter panel (preview): one full-width card, each criterion is a row of tappable chips */
+.fp{min-width:0}
+.fpb{padding:6px 18px 16px}
+.ftop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:6px 0 8px}
+.ftop .fh{margin:0}
+.fkw{flex:1 1 320px;display:block}
+.fg{border:0;border-top:1px solid #dbe5f4;margin:0;padding:10px 0;min-width:0}
+.fg>legend{float:left;font:700 15px var(--fs);color:var(--navy);padding:8px 0 0;width:100%;margin-bottom:8px}
+.fg>legend .fn{color:var(--mute);font-weight:500}
+.fch{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.fch .fo{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border-radius:999px;background:#f1f5fc;border:1.5px solid #d3def0;color:var(--navy);font:600 15px var(--fs);cursor:pointer;transition:background .12s,border-color .12s}
+.fch .fo input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.fch .fo small{color:var(--mute);font-weight:500;font-size:13px}
+.fch .fo .cnt{margin:0;font:500 13px var(--fs);color:var(--mute)}
+.fch .fo:hover{border-color:var(--court)}
+.fch .fo:has(input:checked){background:var(--court);border-color:var(--court);color:#fff}
+.fch .fo:has(input:checked) small,.fch .fo:has(input:checked) .cnt{color:#dbe7ff}
+.fch .fo:has(input:focus-visible){outline:3px solid var(--navy);outline-offset:2px}
+.fch .fo.zero{opacity:.5}
+.fch .fq{display:inline-flex;gap:4px;margin:0 0 0 6px;align-items:center}
+.fch .fq button{font:600 14px var(--fs);color:var(--court);background:none;border:0;padding:6px 8px;min-height:42px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.fend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-top:1px solid #dbe5f4;padding-top:12px}
+.fu{display:flex;align-items:center;gap:10px;font-size:15px;flex:1 1 300px;cursor:pointer;min-height:42px}
+.fu input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--court);flex:none}
+@media(min-width:900px){
+.fg{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:start;gap:0 14px}
+.fg>legend{float:left;width:150px;padding-top:10px;margin:0}
+.fch{clear:none;grid-column:2}
+}
+@media(max-width:899px){.fch .fo{min-height:44px}.fch .fq{margin:0;flex-basis:100%}}
+
+/* today's header stays readable on the navy bar */
+.dcol.today h3{color:#fff}
+/* Compact phone layer (preview, Dec 9): smaller type and tighter spacing so more fits on one screen. Inputs stay 16px so iPhone doesn't zoom. */
+@media(max-width:600px){
+body{font-size:14.5px;line-height:1.42}
+.pv{font-size:12px;padding:3px 8px}
+header h1,h1{font-size:20px!important;gap:8px}
+.ctx>summary{font-size:14px;min-height:40px;padding:4px 12px;margin:4px 0 8px}
+.vt{font-size:26px!important;margin:0 0 6px!important}
+main{padding-top:10px!important}
+.wkbar h2{flex:1 1 100%!important;font-size:14px!important}
+.wkbar .chip,.chip{font-size:13px;min-height:36px;padding:4px 11px}
+.about>summary{min-height:32px;font-size:13px}
+.dcol h3{font-size:13.5px;padding:5px 9px;margin:0 0 5px;border-radius:8px}
+.ci{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;font-size:12.5px;line-height:1.3;padding:6px 9px;margin:0 0 5px;min-height:40px}
+.ci .tm{flex:none;font-size:12.5px}
+.ci b{flex:1 1 calc(100% - 120px);min-width:0;font-size:14px}
+.ci .lb,.ci small{display:inline;font-size:12px;color:var(--mute)}
+.ci .bkd{font-size:11px;margin-top:2px}
+.card{padding:12px 13px;margin-bottom:9px;border-radius:13px}
+.card h3{font-size:18px!important;line-height:1.2}
+.org{font-size:13px;margin:0 0 4px}
+.tags{gap:4px!important}.tag{font-size:12px;padding:2px 8px}
+.sum,.hl{font-size:13.5px}.sum{gap:0 10px;margin:3px 0 4px}
+.lead{font-size:15px}
+.more{font-size:14px}
+.foot{margin-top:6px;gap:6px}
+.reg,.save,a.sec-b,.sec-b{font-size:13.5px;min-height:38px;padding:5px 13px}
+.facts{gap:6px;margin:6px 0}.fact{padding:6px 8px;font-size:13px}
+.trip{font-size:13px;padding:6px 0;margin:6px 0}
+.rbar h2{font-size:18px!important}.rbar{margin-bottom:6px}
+.note{font-size:13px}
+.fpw>summary{font-size:15px!important;min-height:42px;padding:8px 12px}
+.fpb{padding:2px 12px 12px}
+.ftop{margin:2px 0 4px}.ftop .fh{font-size:18px}
+.fg{padding:7px 0}.fg>legend{font-size:13.5px;padding-top:4px;margin-bottom:6px}
+.fch{gap:6px}
+.fch .fo{min-height:36px!important;padding:4px 11px;font-size:13.5px}
+.fch .fo small,.fch .fo .cnt{font-size:12px}
+.fch .fq button{min-height:34px;font-size:13px;padding:4px 6px}
+.fu{font-size:13.5px}
+.sect{font-size:13px}.sect tr{padding:7px 10px!important}
+.secs>summary{font-size:13.5px;min-height:36px;padding:6px 10px}
+nav#tabs{padding:3px 6px calc(3px + env(safe-area-inset-bottom))!important}
+nav#tabs a{min-height:44px!important;font-size:11px!important;padding:4px 2px!important}
+nav#tabs a svg{width:20px;height:20px}
+.mrow{padding:10px 12px}
+}
 </style>
 </head>
 <body>
@@ -696,19 +776,19 @@ const optOk={lvl:(p,v)=>{const o=S.lvl;S.lvl=v;const r=okLvl(p);S.lvl=o;return r
 const fCount=(f,v)=>P.filter(p=>match(p,f)&&optOk[f](p,v)).length;
 function nSel(){return dwFrom(S.dys).length+S.tb.length+S.ty.length+S.sn.length+(S.pmax!=="0"?1:0)+(S.kw?1:0)}
 function fpanel(){const dw=dwFrom(S.dys),n=nSel(),mob=!(window.matchMedia&&matchMedia("(min-width:900px)").matches);
- const opt=(f,v,lab,on,type,sub)=>`<label class="fo"><input type="${type||"checkbox"}" name="f-${f}" data-f="${f}" value="${v}"${on?" checked":""}><span>${esc(lab)}${sub?` <small style="color:var(--mute)">${esc(sub)}</small>`:""}</span><span class="cnt" data-c="${f}|${v}"></span></label>`;
- const grp=(f,title,body,sel,open)=>`<details class="fg" data-g="${f}"${open||fOpen.has(f)?" open":""}><summary>${title} <span class="fn" data-n="${f}">${sel?"("+sel+")":""}</span></summary>${body}</details>`;
+ const opt=(f,v,lab,on,type,sub)=>`<label class="fo"${sub?` title="${esc(sub)}"`:""}><input type="${type||"checkbox"}" name="f-${f}" data-f="${f}" value="${v}"${on?" checked":""}><span>${esc(lab)}${sub?` <small>${esc(sub)}</small>`:""}</span><span class="cnt" data-c="${f}|${v}"></span></label>`;
+ const grp=(f,title,body,sel)=>`<fieldset class="fg" data-g="${f}"><legend>${title} <span class="fn" data-n="${f}">${sel?"("+sel+")":""}</span></legend><div class="fch">${body}</div></fieldset>`;
  return`<aside class="fp"><details class="fpw"${mob&&!fpOpen?"":" open"}><summary>Filters: level, days, time, type, price <span class="fn" id="fpN">${n?"("+n+" on)":""}</span></summary><div class="fpb">
-<h2 class="fh">Find a program</h2>
-<label style="display:block;padding:0 0 8px"><span class="sr">Keyword search</span><input id="kw" type="search" placeholder="Keyword: club, coach, town…" value="${esc(S.kw)}" aria-label="Keyword search" autocomplete="off"></label>
-${grp("lvl","Level",[["beg","Beginner (1.0–2.0)"],["ab","Advanced beginner (2.5–3.0)"],["int","Intermediate (3.0–3.5)"],["adv","Advanced (4.0+)"],["any","All levels"]].map(([v,l])=>opt("lvl",v,l,S.lvl===v,"radio")).join(""),"",1)}
-${grp("dw","Days of week",`<div class="fq"><button type="button" data-dq="wd">Weekdays</button><button type="button" data-dq="we">Weekends</button><button type="button" data-dq="">Clear</button></div>`+[1,2,3,4,5,6,0].map(d=>opt("dw",d,DWL[d],dw.includes(d))).join(""),dw.length,1)}
-${grp("tb","Time of day",TBL.map(([v,l,sub])=>opt("tb",v,l,S.tb.includes(v),"checkbox",sub)).join(""),S.tb.length,1)}
+<div class="ftop"><h2 class="fh">Find a program</h2>
+<label class="fkw"><span class="sr">Keyword search</span><input id="kw" type="search" placeholder="Keyword: club, coach, town…" value="${esc(S.kw)}" aria-label="Keyword search" autocomplete="off"></label></div>
+${grp("lvl","Level",[["beg","Beginner","1.0–2.0"],["ab","Advanced beginner","2.5–3.0"],["int","Intermediate","3.0–3.5"],["adv","Advanced","4.0+"],["any","All levels"]].map(([v,l,r])=>opt("lvl",v,l,S.lvl===v,"radio",r)).join(""),"")}
+${grp("dw","Days",[1,2,3,4,5,6,0].map(d=>opt("dw",d,DWL[d].slice(0,3),dw.includes(d))).join("")+`<span class="fq"><button type="button" data-dq="wd">Weekdays</button><button type="button" data-dq="we">Weekends</button><button type="button" data-dq="">Any day</button></span>`,dw.length)}
+${grp("tb","Time of day",TBL.map(([v,l,sub])=>opt("tb",v,l,S.tb.includes(v),"checkbox",sub)).join(""),S.tb.length)}
 ${grp("ty","Type",TYL.map(([v,l])=>opt("ty",v,l,S.ty.includes(v))).join(""),S.ty.length)}
 ${grp("sn","Season",SNL.map(([v,l])=>opt("sn",v,l,S.sn.includes(v))).join(""),S.sn.length)}
-${grp("pm","Price per lesson",PML.map(([v,l])=>opt("pm",v,l,S.pmax===v,"radio")).join(""),S.pmax!=="0"?1:0)}
-<label class="fo" style="border-top:1px solid var(--line);padding-top:10px"><input type="checkbox" data-f="unk"${S.unk?" checked":""}><span>Include programs that don't publish their days, times or price</span></label>
-<div class="fbtn"><button class="chip" type="button" data-freset>Reset filters</button></div>
+${grp("pm","Price a lesson",PML.map(([v,l])=>opt("pm",v,l,S.pmax===v,"radio")).join(""),S.pmax!=="0"?1:0)}
+<div class="fend"><label class="fu"><input type="checkbox" data-f="unk"${S.unk?" checked":""}><span>Include programs that don't publish their days, times or price</span></label>
+<button class="chip" type="button" data-freset>Reset filters</button></div>
 </div></details></aside>`}
 let fOpen=new Set(),fpOpen=false;
 function achips(){const c=[],dw=dwFrom(S.dys);
