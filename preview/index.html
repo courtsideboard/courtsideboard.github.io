@@ -314,6 +314,60 @@ nav.mlinks a,.mlinks .lnk{color:var(--link);font:600 16px var(--fs);border:0;pad
 .sect tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:10px 12px;border-top:1px solid var(--line)}
 .sect td{border:0!important;padding:0!important}.sect td:nth-child(1){font-weight:700;color:var(--navy)}.sect td:nth-child(2){font-weight:700;color:var(--court)}
 .sect td:nth-child(3){grid-column:1/-1}.sect td:last-child{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}}
+
+/* v2 energy: court-blue header with lines, tinted page, livelier controls */
+:root{--bg:#eaf0f9;--ink:#13284a;--navy:#0f2d63;--court:#1d55b8;--link:#1d55b8;--deep:#0e2f6b;--sky:#dfe9f8}
+body{color:var(--ink)}
+header{background:linear-gradient(180deg,#1d55b8,#17489e);color:#fff;border:0;overflow:hidden;position:relative}
+header svg.lines{display:block;opacity:.16}
+header h1{color:#fff}
+header h1 svg circle{fill:#fff}header h1 svg path{stroke:#1d55b8}
+.sub{color:#d9e5fb}
+.abtn{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.f span,.cgrid span{color:#d9e5fb;font:600 13px var(--fs);letter-spacing:.01em}
+.cgrid span{color:var(--mute)}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d55b8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;padding:10px 34px 10px 14px;font:600 16px var(--fs);color:var(--navy);border:0;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 0 rgba(15,45,99,.12)}
+main select,.sheet-in select{background-color:var(--sky);box-shadow:none}
+input[type=search],input[type=text],input[type=email],input[type=password],textarea{font:500 16px var(--fs);color:var(--navy);border:0;border-radius:12px;background:#fff;box-shadow:0 1px 0 rgba(15,45,99,.12)}
+main input[type=search],.sheet-in input{background:var(--sky);box-shadow:none}
+input::placeholder{color:#62708a}
+#townF button{background:#fff;color:var(--court);font-weight:700;border-radius:12px}
+.msg{color:#fff}
+.ctx>summary{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.ctx .ce{color:#fff;text-decoration:underline}
+nav#tabs a{color:#cfe0fb}
+nav#tabs a[aria-current=page]{color:#fff;border-color:#fff}
+@media(max-width:899px){
+ nav#tabs{background:var(--deep);border-top:0;box-shadow:0 -6px 20px rgba(14,47,107,.18)}
+ nav#tabs a{color:#bcd0f3}
+ nav#tabs a[aria-current=page]{background:#fff;color:var(--court)}
+ .filters{grid-template-columns:minmax(0,1fr)!important}
+}
+.vt{color:var(--navy)}
+.vt::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--court);margin-top:10px}
+.card{border:0;box-shadow:0 1px 2px rgba(15,45,99,.06),0 6px 18px rgba(15,45,99,.06)}
+.card h3{color:var(--navy)}
+.tag{background:var(--sky);color:var(--navy)}
+.tag-ty{background:var(--court);color:#fff}
+.dcol h3{background:var(--court);color:#fff;border:0;border-radius:10px;padding:8px 10px;margin:0 0 8px}
+.dcol.today h3{background:var(--navy)}
+.dcol.today h3 small{background:#fff;color:var(--navy)}
+.ci{border:0;box-shadow:0 1px 2px rgba(15,45,99,.08)}
+.ci-bk{box-shadow:inset 0 0 0 2px var(--clay)}
+.chip{border:0;background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(15,45,99,.1)}
+.mrow{border:0;box-shadow:0 1px 2px rgba(15,45,99,.06),0 6px 18px rgba(15,45,99,.06)}
+.fpw,.secs{border:0;background:#fff}
+.secs{background:var(--sky)}.sect td,.sect th{border-color:#c9d8f0}
+.secs>summary{color:var(--navy)}
+.rbar h2,.fh,.fpw>summary{color:var(--navy)}
+.ft{background:var(--deep);color:#cfe0fb;border:0}.ft a,.ft .lnk{color:#fff}
+.pv{background:#fff;color:var(--navy)}
+.sheet-in{background:#f4f7fc}
+.cbtns button{border:0;box-shadow:0 1px 2px rgba(15,45,99,.1)}
+
+select,.f select,main select,.sheet-in select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d55b8' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px;padding-right:34px}
+.f select{border:0}
+header .sub{max-width:none;margin:2px 0 10px}
 </style>
 </head>
 <body>
