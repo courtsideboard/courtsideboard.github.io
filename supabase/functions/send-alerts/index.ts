@@ -1,6 +1,7 @@
 // Sends due booking-open alerts (phone push + optional email). Called every 5 minutes by pg_cron
 // (see supabase/alerts-cron.sql). Secrets: VAPID_PRIVATE_KEY (Edge Function secret). Optional: BREVO_API_KEY, ALERT_FROM_EMAIL.
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase. Never logs email addresses or keys.
+// Public on purpose (called by pg_cron without a token): it returns no data and only sends alerts that are already due.
 import { sendPush, vapidKey } from "./push.ts";
 
 const VPUB = "BGcCsLAFQ07KiUkj5ZHNXZG4jwvf8dqZTcyfQqHTBXPXRG7DdS4iegXOGq4UPzNmMOKsgdH7XNlt7E-mUSdQeUA";
@@ -23,9 +24,11 @@ Deno.serve(async () => {
     return r.status === 204 ? null : r.json();
   };
   const now = new Date(), until = new Date(now.getTime() + 2 * 60e3).toISOString(), since = new Date(now.getTime() - 6 * 3600e3).toISOString();
+  let due;
   // Claim due alerts in one step (sets sent_at), so two runs can't send the same alert twice.
-  const due = await rest(`reminders?sent_at=is.null&fire_at=lte.${until}&fire_at=gte.${since}`,
-    { method: "PATCH", body: JSON.stringify({ sent_at: now.toISOString() }), headers: { Prefer: "return=representation" } });
+  try { due = await rest(`reminders?sent_at=is.null&fire_at=lte.${until}&fire_at=gte.${since}`,
+    { method: "PATCH", body: JSON.stringify({ sent_at: now.toISOString() }), headers: { Prefer: "return=representation" } }); }
+  catch (e) { console.log(String(e)); return out({ ok: false, why: String(e) }); }
   if (!due.length) return out({ ok: true, due: 0 });
 
   const users = [...new Set(due.map((r: any) => r.user_id))];
