@@ -1293,7 +1293,7 @@ fbSheet.addEventListener("click",async e=>{if(e.target===fbSheet||e.target.close
   if(!error){await loadFb();fbBadge()}fbUI()}});
 fbSheet.addEventListener("submit",async e=>{e.preventDefault();const F=new FormData(e.target),m=String(F.get("msg")||"").trim(),em=String(F.get("email")||"").trim();
  if(!m){fbMsg="Write a short note first.";return fbUI()}if(em&&!/^\S+@\S+\.\S+$/.test(em)){fbMsg="That email doesn't look right.";return fbUI()}
- if(!sb){location.href="https://github.com/quweining518/courtside-board/issues/new?title="+encodeURIComponent("Feedback")+"&body="+encodeURIComponent(m);return}
+ if(!sb){location.href="https://github.com/courtsideboard/courtsideboard.github.io/issues/new?title="+encodeURIComponent("Feedback")+"&body="+encodeURIComponent(m);return}
  const b=e.target.querySelector("button[type=submit]");b.disabled=true;b.textContent="Sending…";
  const{error}=await sb.from("feedback").insert({message:m.slice(0,2000),email:em||null,user_id:me?me.id:null,page:(location.pathname+location.hash).slice(0,200)});
  if(error){fbMsg="Couldn't send. Please try again.";fbUI();return}

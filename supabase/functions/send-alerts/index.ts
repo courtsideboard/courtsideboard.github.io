@@ -5,7 +5,7 @@
 import { sendPush, vapidKey } from "./push.ts";
 
 const VPUB = "BGcCsLAFQ07KiUkj5ZHNXZG4jwvf8dqZTcyfQqHTBXPXRG7DdS4iegXOGq4UPzNmMOKsgdH7XNlt7E-mUSdQeUA";
-const SITE = "https://quweining518.github.io/courtside-board/";
+const SITE = "https://courtsideboard.github.io/";
 const pick = (v?: string) => { const m = String(v || "").match(/[A-Za-z0-9_-]{40,}/g); return m ? m[m.length - 1] : ""; };
 const esc = (s: string) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 

@@ -10,7 +10,7 @@ const VPUB = pick(process.env.VAPID_PUBLIC_KEY), VPRIV = pick(process.env.VAPID_
 const BREVO = process.env.BREVO_API_KEY, FROM = process.env.ALERT_FROM_EMAIL;
 if (!URL_ || !KEY) { console.log("Supabase secret not set yet; nothing to do."); process.exit(0); }
 let pushOn = !!(VPUB && VPRIV); const mailOn = !!(BREVO && FROM);
-if (pushOn) try { webpush.setVapidDetails("https://quweining518.github.io/courtside-board/", VPUB, VPRIV); }
+if (pushOn) try { webpush.setVapidDetails("https://courtsideboard.github.io/", VPUB, VPRIV); }
   catch (e) { pushOn = false; console.log("VAPID_PRIVATE_KEY secret is not a valid key; phone alerts are off until it is fixed. Email still works."); }
 
 // New sb_secret_ keys go only in the apikey header; legacy service_role JWTs also need the Bearer header.
@@ -32,7 +32,7 @@ const emails = {};
 if (mailOn) for (const u of users) {
   try { const r = await fetch(URL_ + "/auth/v1/admin/users/" + u, { headers: H }); if (r.ok) emails[u] = (await r.json()).email; } catch {}
 }
-const SITE = "https://quweining518.github.io/courtside-board/";
+const SITE = "https://courtsideboard.github.io/";
 const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let pushed = 0, mailed = 0, gone = 0;
 for (const r of due) {
