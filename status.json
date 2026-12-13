@@ -9,15 +9,6 @@
  "cls": [
   {
    "p": "centercourt",
-   "date": "2026-12-12",
-   "t": "14:30",
-   "r": "",
-   "g": "",
-   "st": "fu",
-   "u": "https://centercourtchatham.playbypoint.com/programs/adult-tennis-2-0-2-5-saturday-sunday-fall-winter-spring"
-  },
-  {
-   "p": "centercourt",
    "date": "2026-12-13",
    "t": "13:00",
    "r": "",
@@ -221,7 +212,7 @@
  "prev": {
   "maywood": null,
   "tprime": null,
-  "centercourt": "2026-12-12T18:45:00Z",
+  "centercourt": "2026-12-13T00:45:00Z",
   "wilmette": "2026-12-12T19:08:59.927Z"
  }
 }
