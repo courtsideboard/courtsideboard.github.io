@@ -218,5 +218,12 @@
   "tprime": null,
   "centercourt": "2026-12-13T00:45:00Z",
   "wilmette": "2026-12-13T10:04:50.134Z"
+ },
+ "paused": {
+  "tprime": {
+   "after": "2026-12-18",
+   "ck": "2026-12-13T20:11:33Z",
+   "note": "No classes posted after Fri Dec 18 (Sun Dec 20 never opened; Dec 20-26 empty)"
+  }
  }
 }

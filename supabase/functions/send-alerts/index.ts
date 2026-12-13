@@ -24,15 +24,22 @@ Deno.serve(async () => {
     return r.status === 204 ? null : r.json();
   };
   const now = new Date(), until = new Date(now.getTime() + 2 * 60e3).toISOString(), since = new Date(now.getTime() - 6 * 3600e3).toISOString();
-  let due;
-  // Claim due alerts in one step (sets sent_at), so two runs can't send the same alert twice.
+  let due: any[] = [], held = 0;
+  const J = await status(now);
+  // Find due alerts, drop the ones for clubs that stopped posting classes (held, not sent, so they still fire if the club
+  // starts posting again before the alert window passes), then claim the rest (sets sent_at, so two runs can't send twice).
   // Spot alerts (key sp|...) are not time-based: their fire_at is when the class starts, so they're left out here.
-  try { due = await rest(`reminders?sent_at=is.null&key=not.like.sp%7C*&fire_at=lte.${until}&fire_at=gte.${since}`,
-    { method: "PATCH", body: JSON.stringify({ sent_at: now.toISOString() }), headers: { Prefer: "return=representation" } }); }
-  catch (e) { console.log(String(e)); return out({ ok: false, why: String(e) }); }
+  try {
+    const cand = await rest(`reminders?select=id,key&sent_at=is.null&key=not.like.sp%7C*&fire_at=lte.${until}&fire_at=gte.${since}`);
+    const ok = cand.filter((r: any) => !isHeld(J, r.key, now));
+    held = cand.length - ok.length;
+    if (held) console.log(`Held ${held} alert(s): the club has not posted classes for those dates.`);
+    if (ok.length) due = await rest(`reminders?id=in.(${ok.map((r: any) => r.id).join(",")})&sent_at=is.null`,
+      { method: "PATCH", body: JSON.stringify({ sent_at: now.toISOString() }), headers: { Prefer: "return=representation" } });
+  } catch (e) { console.log(String(e)); return out({ ok: false, why: String(e) }); }
   let spots = 0;
-  try { const sp = await spotOpen(rest, now); spots = sp.length; due.push(...sp); } catch (e) { console.log("spot check failed", String(e).slice(0, 160)); }
-  if (!due.length) return out({ ok: true, due: 0, mailOn });
+  try { const sp = await spotOpen(rest, now, J); spots = sp.length; due.push(...sp); } catch (e) { console.log("spot check failed", String(e).slice(0, 160)); }
+  if (!due.length) return out({ ok: true, due: 0, held, mailOn });
 
   const users = [...new Set(due.map((r: any) => r.user_id))];
   const subs = vk ? await rest(`push_subs?select=*&user_id=in.(${users.join(",")})`) : [];
@@ -58,18 +65,17 @@ Deno.serve(async () => {
     } else if (r.email_ok && mailOn && !emails[r.user_id]) { mailErr = "could not look up the user's email"; console.log(mailErr); }
   }
   console.log(`Sent ${pushed} push, ${mailed} email, removed ${gone} expired device(s).`);
-  return out({ ok: true, due: due.length, spots, pushed, mailed, gone, mailOn, ...(mailErr ? { mailErr } : {}) });
+  return out({ ok: true, due: due.length, held, spots, pushed, mailed, gone, mailOn, ...(mailErr ? { mailErr } : {}) });
 });
 
 // "A spot opened" alerts. Keys: sp|<club>|<yyyy-mm-dd>|<HH:MM>[|<NTRP range>|<f/m>] (Maywood), sp|centercourt|...|<program slug>,
 // sp|tprime|<date>|<time>, sp|wilmette|sec|<section>. status.json is written by the spots job several times a day.
 // Fires only when every matching class in fresh data is bookable (di = drop-in open, op = spots open).
-async function spotOpen(rest: (p: string, o?: RequestInit) => Promise<any>, now: Date) {
+async function spotOpen(rest: (p: string, o?: RequestInit) => Promise<any>, now: Date, J: any) {
+  if (!J) return [];
   const want = await rest(`reminders?select=id,key&sent_at=is.null&key=like.sp%7C*&fire_at=gt.${now.toISOString()}`);
   if (!want.length) return [];
-  const r = await fetch(SITE + "status.json?t=" + now.getTime(), { headers: { "Cache-Control": "no-cache" } });
-  if (!r.ok) return [];
-  const J = await r.json(), fresh = (p: string) => J.ok?.[p] && J.prev?.[p] && now.getTime() - Date.parse(J.prev[p]) < 12 * 3600e3;
+  const fresh = (p: string) => J.ok?.[p] && J.prev?.[p] && now.getTime() - Date.parse(J.prev[p]) < 12 * 3600e3;
   const open = (st: string) => st === "di" || st === "op";
   const ids: string[] = [];
   for (const w of want) {
@@ -84,4 +90,20 @@ async function spotOpen(rest: (p: string, o?: RequestInit) => Promise<any>, now:
   if (!ids.length) return [];
   return await rest(`reminders?id=in.(${ids.join(",")})&sent_at=is.null`,
     { method: "PATCH", body: JSON.stringify({ sent_at: now.toISOString() }), headers: { Prefer: "return=representation" } });
+}
+
+// status.json from the site (null if it can't be read; then nothing is held and no spot alerts fire).
+async function status(now: Date) {
+  try { const r = await fetch(SITE + "status.json?t=" + now.getTime(), { headers: { "Cache-Control": "no-cache" } }); return r.ok ? await r.json() : null; }
+  catch { return null; }
+}
+
+// A booking alert (al|<club>|<dow>|<time>|<label>|<yyyy-mm-dd>) is held when the daily refresh found that the club stopped
+// posting classes: paused.<club> = {after: last date with a posted class, ck: when checked}. Only a check from the last 3 days
+// counts, so a stale mark never silences alerts for long.
+function isHeld(J: any, key: string, now: Date) {
+  const k = String(key).split("|"), P = J?.paused?.[k[1]];
+  if (k[0] !== "al" || !P?.after || !P.ck || now.getTime() - Date.parse(P.ck) > 3 * 864e5) return false;
+  const d = k[k.length - 1];
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) && d > P.after;
 }

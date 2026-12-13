@@ -1,7 +1,8 @@
 // Reads live class spots from the clubs' own booking systems and writes status.json at the repo root.
 // Runs in GitHub Actions (see .github/workflows/scrape-status.yml) with a real headless browser.
 // Polite by design: one page at a time, a pause between pages, stop on a rate-limit page.
-// Output: { ck, ok: {maywood,tprime,centercourt,wilmette}, cls: [{p, date, t, r, g, st, title?, u?}], sec: {"316018-04": "wl", ...} }
+// Output: { ck, ok: {maywood,tprime,centercourt,wilmette}, cls: [{p, date, t, r, g, st, title?, u?}], sec: {"316018-04": "wl", ...},
+//   paused?: {club: {after: "yyyy-mm-dd", ck, note}} } (paused is written by the daily refresh and carried forward here)
 // st codes match the app: di drop-in open, op spots open, wl waitlist, fu full.
 import { chromium } from "playwright";
 import { writeFileSync, readFileSync, existsSync } from "node:fs";
@@ -167,6 +168,7 @@ if (existsSync(OUT)) {
     for (const p of ["maywood", "tprime", "centercourt"]) if (!out.ok[p]) out.cls.push(...(prev.cls || []).filter((x) => x.p === p));
     out.sec = out.ok.wilmette ? { ...(prev.sec || {}), ...out.sec } : prev.sec || {}; // a blocked search keeps its old marks
     out.prev = { ...(prev.prev || {}) };
+    if (prev.paused) out.paused = prev.paused; // written by the daily refresh: clubs that stopped posting new classes
     for (const p of ["maywood", "tprime", "centercourt", "wilmette"]) {
       out.prev[p] = out.ok[p] ? out.ck : (prev.prev || {})[p] || null;
       if (!CLUBS.includes(p)) out.ok[p] = !!(prev.ok || {})[p]; // not read here: keep what the daily refresh wrote
