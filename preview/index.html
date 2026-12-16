@@ -279,7 +279,9 @@ a.sec-b{background:var(--clay);color:#fff;border-color:var(--clay)}
 .mrow{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .mrow b{display:block;font:700 17px var(--fd);color:var(--navy)}.mrow span{display:block;color:var(--mute);font-size:14px}
 .mrow .chip{flex:none}
-.mlinks{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 2px}.mlinks a,.mlinks .lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.mlinks{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 2px}
+nav.mlinks{margin:0;padding:4px 2px;overflow:visible}
+nav.mlinks a{flex:initial;padding:0;border-bottom:0;font-size:16px}.mlinks a,.mlinks .lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .cin{max-width:520px;padding:22px 20px 24px}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0 6px}
 .cgrid span{display:block;font-weight:600;font-size:14px;color:var(--mute);margin-bottom:4px}.cgrid select{width:100%}
@@ -1281,7 +1283,7 @@ function campsView(){const n0=P.filter(isTrip).length;
 ${L.length?(CS.sort==="total"||CS.sort==="cph"?`<p class="note">Totals add about $${LODGE} a night for a room when the camp is more than ${LODGE_MI} miles from ${esc(S.base.name||"your home base")} and the price does not include one. That room price is our rough estimate.</p>`:"")+byState(L,"cst",CS.sort==="soon"):`<div class="empty">No camps match. Tap Any on a row to widen the search.</div>`}${cmpBar()}`}
 const pnOf=p=>typeof p.pn==="number"?p.pn:null;
 function programs(saved){
- if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return spendBox()+`<div class="rbar"><h2>Saved programs</h2>${sortSel()}</div>`+bookedList()+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
+ if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return spendBox()+bookedList()+`<div class="rbar"><h2>Saved programs</h2>${sortSel()}</div>`+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
  return`<div class="srch">${fpanel()}<section aria-labelledby="resH"><div class="rbar"><h2 id="resH">Adult tennis programs</h2>${sortSel()}</div><div id="wtp">${wtPanel()}</div><div class="achips" id="achips">${achips()}</div><div id="res">${results()}</div></section></div>`}
 
 let wkOff=0,lastFocus=null,cur=null;
@@ -1330,7 +1332,7 @@ function setBk(m){const b=cur.b;if(cur.ev){m==="off"?S.booked.delete(b):S.booked
 const hrsOf=p=>{const m=/(\d+(?:\.\d+)?)\s*(?:court\s*)?(?:hours|hrs?)\b/i.exec(p.len||"");return m?+m[1]:null};
 function spendRows(){const now=new Date(),rows=new Map();
  const add=(k,p,kind,date,min)=>{let r=rows.get(k);if(!r){const est=kind==="ev"?(isTrip(p)?pnOf(p):null):PP[p.id]??null;r={k,p,kind,est,price:S.px[k]!=null?S.px[k]:est,past:0,ahead:0,pm:0,am:0,mu:0,mo:0};rows.set(k,r)}
-  const past=date<=now;past?r.past++:r.ahead++;if(min!=null){past?r.pm+=min:r.am+=min}else past?r.mu++:0;
+  const past=date<=now;past?r.past++:r.ahead++;const mn2=min!=null?min:60;if(min==null)r.mu++;past?r.pm+=mn2:r.am+=mn2;
   if(past&&date.getMonth()===now.getMonth()&&date.getFullYear()===now.getFullYear())r.mo++};
  for(const key of S.booked){const q=key.split("|"),p=P.find(x=>x.id===q[0]);if(!p)continue;
   if(q[1]==="ev"){const e=(p.ev||[]).find(e=>e[0]===q[2]);if(!e)continue;const h=hrsOf(p);add(p.id+"|ev",p,"ev",ld(e[0]),h!=null?h*60:null);continue}
@@ -1344,18 +1346,19 @@ const usd=v=>"$"+(Math.round(v)).toLocaleString();
 function spendBox(){const R0=spendRows();if(!R0.length)return"";
  let spent=0,ahead=0,mo=0,hrs=0,hrsCost=0,miss=0,cnt=0;
  for(const r of R0){if(r.price==null){miss+=r.past+r.ahead;continue}spent+=r.price*r.past;ahead+=r.price*r.ahead;mo+=r.price*r.mo;cnt+=r.past;
-  if(r.kind==="ev"){if(r.pm){hrs+=r.pm/60;hrsCost+=r.price*r.past}}else if(r.pm){hrs+=r.pm/60;hrsCost+=r.price*(r.past-r.mu)}}
+  hrs+=(r.pm+r.am)/60;hrsCost+=r.price*(r.past+r.ahead);if(r.kind==="ev"&&hrsOf(r.p)==null){hrs-=(r.pm+r.am)/60;hrsCost-=r.price*(r.past+r.ahead)}}
+ let cntA=0;for(const r of R0)if(r.price!=null)cntA+=r.ahead;const guess=R0.some(r=>r.mu);
  const avg=hrs?hrsCost/hrs:null,mn=TODAY.toLocaleString("en-US",{month:"long"});
- const tiles=[[usd(mo),"Spent in "+mn],[usd(spent),"Spent so far ("+cnt+" class"+(cnt===1?"":"es")+")"],[usd(ahead),"Booked ahead"],[avg!=null?usd(avg):"–",avg!=null?"Average per court hour ("+(Math.round(hrs*10)/10)+" h)":"Average per hour"]];
+ const pl=n=>n+" class"+(n===1?"":"es"),tiles=[[usd(spent),"Spent so far, "+pl(cnt)],[usd(ahead),"Booked ahead, "+pl(cntA)],[usd(spent+ahead),"Total booked"],[avg!=null?usd(avg):"–",avg!=null?"Per court hour, over "+(Math.round(hrs*10)/10)+" h":"Per court hour"]];
  return`<section class="spend" aria-labelledby="spH"><h2 id="spH">What I'm spending</h2><div class="sptiles">${tiles.map(([b,l])=>`<div class="sptile"><b>${b}</b><span>${esc(l)}</span></div>`).join("")}</div>
-<table class="sptbl"><thead><tr><th>Booked</th><th class="n">Done</th><th class="n">Ahead</th><th class="n hid">Hours</th><th class="n">Price each</th></tr></thead><tbody>${R0.sort((a,b)=>(b.past+b.ahead)-(a.past+a.ahead)).map(r=>`<tr><td>${esc(SH[r.p.id]||r.p.o.split(/[,(]/)[0])}${r.kind==="ev"?` <small>(${isTrip(r.p)?"camp":"session"})</small>`:""}</td><td class="n">${r.past}</td><td class="n">${r.ahead}</td><td class="n hid">${r.pm||r.am?Math.round((r.pm+r.am)/6)/10:"–"}</td><td class="n">$<input type="number" inputmode="decimal" min="0" step="1" data-px="${esc(r.k)}" value="${r.price!=null?r.price:""}" placeholder="?" aria-label="Price each for ${esc(SH[r.p.id]||r.p.n)}"></td></tr>`).join("")}</tbody></table>
-<p class="spnote">Counts the classes you marked as booked, at each club's listed drop-in or per-class price. Change a price if you pay a member, package or season rate; it's saved on this device.${miss?` ${miss} booked class${miss===1?" has":"es have"} no price yet, so ${miss===1?"it isn't":"they aren't"} counted.`:""} Weekly bookings count every week of the club's session${S.booked.size?"":""}, up to 4 weeks ahead when the session has no end date.</p></section>`}
+<table class="sptbl"><thead><tr><th>Booked</th><th class="n">Done</th><th class="n">Ahead</th><th class="n hid">Hours</th><th class="n hid">Cost</th><th class="n">Price each</th></tr></thead><tbody>${R0.sort((a,b)=>(b.past+b.ahead)-(a.past+a.ahead)).map(r=>`<tr><td>${esc(SH[r.p.id]||r.p.o.split(/[,(]/)[0])}${r.kind==="ev"?` <small>(${isTrip(r.p)?"camp":"session"})</small>`:""}</td><td class="n">${r.past}</td><td class="n">${r.ahead}</td><td class="n hid">${r.kind==="ev"&&hrsOf(r.p)==null?"–":Math.round((r.pm+r.am)/6)/10}</td><td class="n hid">${r.price!=null?usd(r.price*(r.past+r.ahead)):"–"}</td><td class="n">$<input type="number" inputmode="decimal" min="0" step="1" data-px="${esc(r.k)}" value="${r.price!=null?r.price:""}" placeholder="?" aria-label="Price each for ${esc(SH[r.p.id]||r.p.n)}"></td></tr>`).join("")}</tbody></table>
+<p class="spnote">Counts the classes you marked as booked, at each club's listed drop-in or per-class price. Change a price if you pay a member, package or season rate; it's saved on this device.${guess?" Classes whose length isn't listed count as 1 hour.":""}${miss?` ${miss} booked class${miss===1?" has":"es have"} no price yet, so ${miss===1?"it isn't":"they aren't"} counted.`:""} Weekly bookings count every week from when you marked them (or the session start for older ones), up to 4 weeks ahead when the session has no end date.</p></section>`}
 function bookedList(){const L=[...S.booked].map(k=>{const q=k.split("|"),p=P.find(x=>x.id===q[0]);if(!p)return null;
   if(q[1]==="ev"){const e=(p.ev||[]).find(e=>e[0]===q[2]);return{k,s:q[2],t:`${e?fd(ld(e[0]))+(e[1]?" – "+fd(ld(e[1])):""):q[2]} · ${esc(SH[p.id]||p.o)} · ${esc(e&&e[2]||p.n)}`}}
   const when=q[4]==="*"?"Every "+DW[+q[1]]:DW[+q[1]]+" "+fd(ld(q[4]));
   return{k,s:q[4]==="*"?"0"+q[1]:q[4],t:`${when}, ${tRange(q[2],(WK[p.id]?.x.find(x=>x[2]===q[2]&&x[4]===q[3])||[])[3])} · ${esc(SH[p.id]||p.o)} · ${esc(q[3])}`}}).filter(Boolean).sort((a,b)=>a.s<b.s?-1:1);
  if(!L.length)return"";
- return`<h2 class="bkh">Booked classes</h2><ul class="bkl">${L.map(x=>`<li><span>${x.t}</span><button class="lnk" type="button" data-ub="${esc(x.k)}">Unbook</button></li>`).join("")}</ul><h2 class="bkh">Saved programs</h2>`}
+ return`<h2 class="bkh">Booked classes</h2><ul class="bkl">${L.map(x=>`<li><span>${x.t}</span><button class="lnk" type="button" data-ub="${esc(x.k)}">Unbook</button></li>`).join("")}</ul>`}
 function icsFor(ps){const pad=n=>String(n).padStart(2,"0"),dt=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),now=new Date(),st=now.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",tx=t=>String(t).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Courtside Board//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
  for(const p of ps)(p.ev||[]).forEach((e,i)=>{const a=ld(e[0]),b=e[1]?ld(e[1]):a;if(b<TODAY)return;const span=(b-a)/864e5,lab=e[2]||p.n,reg=/regist/i.test(lab);
