@@ -612,6 +612,31 @@ nav#tabs a svg{width:20px;height:20px}
 .nws ul{list-style:none;margin:0;padding:4px 12px 2px;display:grid;gap:8px;border-top:1px solid var(--line)}
 .nws ul li{padding-top:6px}.nws .note{margin:6px 12px 10px;font-size:12.5px}
 @media(max-width:600px){.nwsc{display:none}.nws summary{padding:8px 10px}}
+/* Guided setup chat */
+#guide .gin{max-width:520px;display:flex;flex-direction:column;padding:12px 14px 14px;max-height:92vh}
+.ghd{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ghd h2{font:700 20px/1.1 var(--fd);margin:0;flex:1}
+.ghd .gst{font:600 13px var(--fs);color:var(--mute)}.ghd .x{float:none;min-height:36px;padding:4px 12px;font-size:14px}
+.gbar{height:4px;background:var(--line);border-radius:4px;margin:0 0 8px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--court);transition:width .25s}
+.glog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px 8px;min-height:120px}
+.gb{max-width:86%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.4}
+.gb.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.gb.bot small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.gb.me{align-self:flex-end;background:var(--court);color:#fff;border-bottom-right-radius:4px;border:0;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.gb.me:after{content:" ✎";opacity:.7;font-size:12px}
+.gb.typ{color:var(--mute);letter-spacing:2px}
+.gans{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.gans .chip{min-height:40px;padding:6px 12px;text-align:left;line-height:1.2}
+.gans .chip small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.gans .chip[aria-pressed=true]{background:var(--tint);border-color:var(--court);color:var(--court)}
+.gans .chip[aria-pressed=true]:before{content:"✓ "}
+.gans .gnav{display:flex;gap:6px;width:100%;margin-top:4px}
+.gans .gnext{flex:1;font:700 15px var(--fs);min-height:44px;border:0;border-radius:22px;background:var(--court);color:#fff;cursor:pointer}
+.gans .gnext:disabled{opacity:.45;cursor:default}
+.gans .gback{font:600 14px var(--fs);min-height:44px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+.gans form{display:flex;gap:6px;width:100%}.gans form input{flex:1}
+.gans .gmsg{width:100%;font-size:13px;color:var(--mute);margin:0}
+.gsum{margin:4px 0 0;padding:0;list-style:none;font-size:14px}.gsum li{padding:1px 0}.gsum b{font-weight:600}
+@media(prefers-reduced-motion:no-preference){.gb.nw{animation:gin .2s ease-out}@keyframes gin{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
 <body>
@@ -642,6 +667,7 @@ nav#tabs a svg{width:20px;height:20px}
 <div id="fbSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="fbH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="fbH" class="ah">Feedback</h2><div id="fbBody"></div></div></div>
 <div id="acctSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="acctH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="acctH" class="ah">Your account</h2><div id="acctBody"></div></div></div>
 <div id="consent" class="ovl" role="dialog" aria-modal="true" aria-labelledby="cH" hidden><div class="sheet-in cin"><h2 id="cH" class="ah">Welcome to Courtside Board</h2><p class="lead">Adult tennis classes you can book this week, checked on each club's own site.</p><div class="cgrid"><label><span>My level</span><select id="cLvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label><label><span>Near</span><select id="cBase"></select></label></div><p class="chave">Already have an account? <button type="button" class="lnk" data-cs="signin">Sign in</button></p><h3 class="ch3">Can we save your picks?</h3><p class="note">We'd save your level, home base, saved classes and bookings so the app opens ready for you next time. Nothing is shared or sold, and you can change this anytime under Mine.</p><div class="cbtns"><button type="button" data-cs="acct">Create a free account<small>Your picks on every device, plus booking alerts</small></button><button type="button" data-cs="local">Save on this device<small>No account needed</small></button><button type="button" data-cs="none">Don't save anything<small>Everything resets when you close the page</small></button></div></div></div>
+<div id="guide" class="ovl" role="dialog" aria-modal="true" aria-labelledby="gH" hidden><div class="sheet-in gin"><div class="ghd"><h2 id="gH">Set up your board</h2><span class="gst" id="gSt"></span><button class="x" type="button" data-gclose aria-label="Close setup">✕</button></div><div class="gbar"><i></i></div><div id="gLog" class="glog" aria-live="polite"></div><div id="gAns" class="gans"></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Class details" hidden><div class="sheet-in"><button class="x" type="button" aria-label="Close">✕ Close</button><div id="sheetBody"></div></div></div>
 <script src="../vendor/supabase.js"></script>
 <script src="../config.js"></script>
@@ -979,11 +1005,11 @@ const SORTS=[["best","Best match"],["dist","Nearest"],["price","Lowest price per
 const WTL=[["lv","Level fit","has classes at your level"],["di","Distance","closer to your home base"],["pr","Price","lower price per hour"],["dy","Your days","more class times on the days you picked"],["rv","Reviews","higher star ratings"]],WT0={lv:3,di:2,pr:2,dy:1,rv:1},WTN=["Off","Low","Medium","High"];
 function okWt(v){const o={...WT0};if(v&&typeof v==="object")for(const k in WT0)if([0,1,2,3].includes(v[k]))o[k]=v[k];return o}
 const okDys=v=>["any","wd","we"].includes(v)||/^[0-6](,[0-6]){0,6}$/.test(v||"");
-const S={kw:"",tb:ls.get("cb.tb",[]),ty:ls.get("cb.ty",[]),sn:ls.get("cb.sn",[]),pmax:ls.get("cb.pmax","0"),unk:ls.get("cb.unk2",true),hf:ls.get("cb.hf",false),lvl:ls.get("cb.lvl","ab"),sort:ls.get("cb.sort2","best"),wt:okWt(ls.get("cb.wt",null)),maxd:ls.get("cb.maxd2","25"),dys:ls.get("cb.dys","any"),cv:ls.get("cb.cv","all"),booked:new Set(ls.get("cb.booked",[])),alerts:new Set(ls.get("cb.alerts",[])),emailAlerts:ls.get("cb.emAl",true),saved:new Set(ls.get("cb.saved",[])),fw:ls.get("cb.fw",[]),fwOn:ls.get("cb.fwOn",false),px:ls.get("cb.px",{}),bkSince:ls.get("cb.bkSince",{}),cmp:ls.get("cb.cmp",[]),base:ls.get("cb.base",{k:"nu",name:BASES[0][1],lat:BASES[0][2],lon:BASES[0][3]})};
+const S={kw:"",tb:ls.get("cb.tb",[]),ty:ls.get("cb.ty",[]),sn:ls.get("cb.sn",[]),pmax:ls.get("cb.pmax","0"),unk:ls.get("cb.unk2",true),hf:ls.get("cb.hf",false),lvl:ls.get("cb.lvl","ab"),sort:ls.get("cb.sort2","best"),wt:okWt(ls.get("cb.wt",null)),maxd:ls.get("cb.maxd2","25"),dys:ls.get("cb.dys","any"),cv:ls.get("cb.cv","all"),booked:new Set(ls.get("cb.booked",[])),alerts:new Set(ls.get("cb.alerts",[])),emailAlerts:ls.get("cb.emAl",true),saved:new Set(ls.get("cb.saved",[])),fw:ls.get("cb.fw",[]),fwOn:ls.get("cb.fwOn",false),px:ls.get("cb.px",{}),bkSince:ls.get("cb.bkSince",{}),cmp:ls.get("cb.cmp",[]),goal:ls.get("cb.goal",null),base:ls.get("cb.base",{k:"nu",name:BASES[0][1],lat:BASES[0][2],lon:BASES[0][3]})};
 if(!okLvS(S.lvl))S.lvl="ab";if(S.sort==="fit"||!SORTS.some(x=>x[0]===S.sort))S.sort="best";if(!okDys(S.dys))S.dys="any";if(!["all","sb","b"].includes(S.cv))S.cv="all";
 let dbRef=null,writing=Promise.resolve();
-function persist(){ls.set("cb.tb",S.tb);ls.set("cb.ty",S.ty);ls.set("cb.sn",S.sn);ls.set("cb.pmax",S.pmax);ls.set("cb.unk2",S.unk);ls.set("cb.hf",S.hf);ls.set("cb.lvl",S.lvl);ls.set("cb.sort2",S.sort);ls.set("cb.wt",S.wt);ls.set("cb.maxd2",S.maxd);ls.set("cb.dys",S.dys);ls.set("cb.cv",S.cv);ls.set("cb.booked",[...S.booked]);ls.set("cb.alerts",[...S.alerts]);ls.set("cb.saved",[...S.saved]);ls.set("cb.base",S.base);ls.set("cb.fw",S.fw);ls.set("cb.fwOn",S.fwOn);ls.set("cb.px",S.px);ls.set("cb.bkSince",S.bkSince);ls.set("cb.cmp",S.cmp);
- if(dbRef){const d={lvl:S.lvl,sort:S.sort,wt:S.wt,maxd:S.maxd,dys:S.dys,cv:S.cv,booked:[...S.booked],alerts:[...S.alerts],saved:[...S.saved],base:S.base};writing=writing.then(()=>dbRef.set(d)).catch(()=>{})}}
+function persist(){ls.set("cb.tb",S.tb);ls.set("cb.ty",S.ty);ls.set("cb.sn",S.sn);ls.set("cb.pmax",S.pmax);ls.set("cb.unk2",S.unk);ls.set("cb.hf",S.hf);ls.set("cb.lvl",S.lvl);ls.set("cb.sort2",S.sort);ls.set("cb.wt",S.wt);ls.set("cb.maxd2",S.maxd);ls.set("cb.dys",S.dys);ls.set("cb.cv",S.cv);ls.set("cb.booked",[...S.booked]);ls.set("cb.alerts",[...S.alerts]);ls.set("cb.saved",[...S.saved]);ls.set("cb.base",S.base);ls.set("cb.fw",S.fw);ls.set("cb.fwOn",S.fwOn);ls.set("cb.px",S.px);ls.set("cb.bkSince",S.bkSince);ls.set("cb.cmp",S.cmp);ls.set("cb.goal",S.goal||null);
+ if(dbRef){const d={lvl:S.lvl,sort:S.sort,wt:S.wt,maxd:S.maxd,dys:S.dys,cv:S.cv,booked:[...S.booked],alerts:[...S.alerts],saved:[...S.saved],base:{...S.base,pf:{goal:S.goal||null,fw:S.fw,fwOn:S.fwOn,ty:S.ty,pmax:S.pmax,wt:S.wt,g:ls.get("cb.gDone",null)}}};writing=writing.then(()=>dbRef.set(d)).catch(()=>{})}}
 function hav(a,b,c,d){const r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*3958.8*Math.asin(Math.sqrt(h))}
 const mins=t=>{if(!t)return Infinity;const h=/(\d+)\s*h/.exec(t),m=/(\d+)\s*min/.exec(t),m2=/h\s*(\d+)m/.exec(t);return(h?+h[1]*60:0)+(m?+m[1]:m2?+m2[1]:0)};
 function trip(p){if(!p.c)return null;const B=S.base;
@@ -1456,9 +1482,103 @@ function courtsView(){return`<div class="lv hv"><p class="lead">Public and club 
 <p class="note">This part is coming next. Know a good court near you? Tell us and we'll add it.</p><p><button class="reg" type="button" data-fb>Suggest a court</button></p></div>`}
 const meNow=()=>{try{return me}catch(e){return null}};
 function consentTxt(){const c=ls.get("cb.consent",null);return meNow()?"Saved to your account, so your picks follow you to any device.":c==="none"?"Not saved. Your picks reset when you close this page.":c==="local"?"Saved on this device only.":"Not chosen yet."}
-function mineLinks(){const me=meNow();return`<div class="mine"><div class="mrow"><div><b>Your data</b><span>${esc(consentTxt())}</span></div><button class="chip" type="button" data-consent>Change</button></div>
+function mineLinks(){const me=meNow();return`<div class="mine">${prefRow()}<div class="mrow"><div><b>Your data</b><span>${esc(consentTxt())}</span></div><button class="chip" type="button" data-consent>Change</button></div>
 <div class="mrow"><div><b>${me?"Signed in as "+esc(nameOf(me)):"Account"}</b><span>${me?"Saved programs, bookings and alerts sync across your devices.":"Create a free account to keep your picks on every device and get booking alerts."}</span></div><button class="chip" type="button" data-acct>${me?"Manage":"Sign in or create"}</button></div>
 <nav class="mlinks" aria-label="More"><a href="#levels">Level guide</a><a href="#help">How it works</a><button class="lnk" type="button" data-fb>Send feedback</button><button class="lnk" type="button" data-share>Share this app</button></nav></div>`}
+// Guided setup: a short chat that asks for preferences and applies them to filters and Best match.
+// Answers live in S (lvl, base, maxd, fw/fwOn, ty, pmax, wt) plus S.goal; synced inside prefs.base.pf (no new DB column).
+const GD=document.getElementById("guide"),gLog=document.getElementById("gLog"),gAns=document.getElementById("gAns"),gBar=document.querySelector("#guide .gbar i"),gSt=document.getElementById("gSt");
+const GFWO=[["wdam","Weekday mornings",[1,2,3,4,5],"am"],["wdpm","Weekday afternoons",[1,2,3,4,5],"pm"],["wdev","Weekday evenings",[1,2,3,4,5],"ev"],["weam","Weekend mornings",[0,6],"am"],["wepm","Weekend afternoons",[0,6],"pm"],["weev","Weekend evenings",[0,6],"ev"]];
+const fwSlots=k=>{const o=GFWO.find(x=>x[0]===k);return o?o[2].map(d=>d+"|"+o[3]):[]};
+const GGOALS=[["rally","Rally longer and more consistently"],["tech","Clean up my strokes"],["match","Play more points and matches"],["social","Meet people to play with"],["fit","Get fit and have fun"]];
+const GWTPICK=[["lv","Right level for me"],["di","Close to home"],["pr","Low price"],["dy","Fits my free times"],["rv","Great reviews"]];
+const GMDO=[["5","5 mi"],["10","10 mi"],["25","25 mi"],["60","60 mi"],["100","100 mi"],["0","Any distance"]];
+const GLVO=[["beg","Beginner","New, or back after many years (NTRP 1.0–2.0)"],["ab","Advanced beginner","I can rally slowly, still working on consistency (2.5–3.0)"],["int","Intermediate","I keep medium-pace rallies and play points (3.0–3.5)"],["adv","Advanced","I play matches and direct the ball (4.0+)"]];
+const wtTop=()=>{const w=okWt(S.wt);if(GWTPICK.every(x=>w[x[0]]===WT0[x[0]]))return[];return GWTPICK.map(x=>x[0]).filter(k=>w[k]===3)};
+const GS=[
+ {k:"lvl",q:()=>"Hi! A few quick taps and I'll tune the board to you. First, which sounds most like your tennis right now?",
+  opts:()=>GLVO.map(o=>[o[0],o[1],o[2]]),cur:()=>[S.lvl.split(" ")[0]],set:v=>{S.lvl=v[0]},say:()=>(GLVO.find(o=>o[0]===S.lvl.split(" ")[0])||[,"All levels"])[1]},
+ {k:"base",q:()=>"Where do you usually start from? I'll measure distance and travel time from there.",
+  opts:()=>BASES.map(b=>[b[0],b[1].split(",")[0]]).concat([["geo","Use my location"],["town","Another town…"]]),cur:()=>[S.base.k],set:null,say:()=>S.base.name||"My location"},
+ {k:"maxd",q:()=>`How far will you travel for a class from ${S.base.name||"there"}?`,
+  opts:()=>GMDO,cur:()=>[S.maxd],set:v=>{S.maxd=v[0]},say:()=>GMDO.find(o=>o[0]===S.maxd)[1]},
+ {k:"fw",multi:1,any:["any","Any time works"],q:()=>"When are you usually free to play? Pick all that fit.",
+  opts:()=>GFWO.map(o=>[o[0],o[1]]),cur:()=>{const c=GFWO.filter(o=>fwSlots(o[0]).every(s=>S.fw.includes(s))).map(o=>o[0]);return S.fwOn&&c.length?c:(ls.get("cb.gDone",null)?["any"]:[])},
+  set:v=>{if(v.includes("any")){S.fwOn=false;return}S.fw=[...new Set(v.flatMap(fwSlots))];S.fwOn=S.fw.length>0;S.dys="any"},
+  say:()=>{const c=GS[3].cur();return c.includes("any")||!c.length?"Any time works":c.map(k=>GFWO.find(o=>o[0]===k)[1]).join(", ")}},
+ {k:"ty",multi:1,any:["any","Show me everything"],q:()=>"What kind of tennis are you after?",
+  opts:()=>TYL,cur:()=>S.ty.length?S.ty:(ls.get("cb.gDone",null)?["any"]:[]),set:v=>{S.ty=v.includes("any")?[]:v},say:()=>S.ty.length?S.ty.map(k=>TYL.find(o=>o[0]===k)[1]).join(", "):"Everything"},
+ {k:"pmax",q:()=>"What's your budget for one group lesson?",
+  opts:()=>PML.map(o=>[o[0],o[0]==="0"?"No limit":o[1]]),cur:()=>[S.pmax],set:v=>{S.pmax=v[0]},say:()=>S.pmax==="0"?"No limit":PML.find(o=>o[0]===S.pmax)[1]},
+ {k:"wt",multi:1,max:2,any:["bal","A bit of everything"],q:()=>"When I rank programs as your Best match, what matters most? Pick up to two.",
+  opts:()=>GWTPICK,cur:()=>{const t=wtTop();return t.length?t:(ls.get("cb.gDone",null)?["bal"]:[])},
+  set:v=>{if(v.includes("bal")){S.wt={...WT0};return}const w={lv:2,di:1,pr:1,dy:1,rv:1};v.forEach(k=>w[k]=3);S.wt=w;S.sort="best"},
+  say:()=>{const t=wtTop();return t.length?t.map(k=>GWTPICK.find(o=>o[0]===k)[1]).join(", "):"A bit of everything"}},
+ {k:"goal",multi:1,max:2,q:()=>"Last one about tennis: what do you want out of it this season? Up to two.",
+  opts:()=>GGOALS,cur:()=>S.goal||[],set:v=>{S.goal=v},say:()=>(S.goal||[]).map(k=>GGOALS.find(o=>o[0]===k)[1]).join(", ")||"Not sure yet"},
+ {k:"save",q:()=>meNow()?`All set. I've saved this to your account (${nameOf(me)}), so it follows you to any device.`:"Where should I keep your answers?",
+  opts:()=>meNow()?[]:[["acct","Create a free account","On every device, plus booking alerts"],["local","Save on this device","No account needed"],["none","Don't save","Resets when you close the page"],["signin","I already have an account"]],
+  cur:()=>[],set:null,say:()=>({acct:"Create a free account",local:"Save on this device",none:"Don't save",signin:"Sign in"})[G.save]||""}
+];
+const G={i:0,seen:0,sel:[],save:"",busy:0};
+function gSay(i){return GS[i].say()}
+function gTip(){const g=S.goal||[],t=[];
+ if(g.includes("rally"))t.push("For consistency, look for live-ball drill clinics rather than stroke-only lessons.");
+ if(g.includes("match"))t.push("Leagues, round robins and match play sessions build point play; they're under Leagues and social play.");
+ if(g.includes("social"))t.push("Drop-ins and social play are the easiest way to meet hitting partners.");
+ if(g.includes("tech"))t.push("A few private lessons alongside a weekly clinic speed up stroke changes.");
+ return t[0]||""}
+function gSummary(){return`<ul class="gsum">${GS.slice(0,8).map((s,i)=>`<li><b>${["Level","Home base","Travel","Free times","Type","Budget","Matters most","Goals"][i]}:</b> ${esc(gSay(i))}</li>`).join("")}</ul>`}
+function gDraw(anim){const n=GS.length,i=G.i;gBar.style.width=Math.round(Math.min(i,n)/n*100)+"%";gSt.textContent=i<n?`${i+1} of ${n}`:"Done";
+ let h="";for(let j=0;j<Math.min(i,n);j++){h+=`<div class="gb bot">${esc(GS[j].q())}</div>`;if(GS[j].k!=="save"||G.save)h+=`<button type="button" class="gb me${anim&&j===i-1?" nw":""}" data-gj="${j}" aria-label="Change: ${esc(gSay(j))}">${esc(gSay(j))}</button>`}
+ if(i<n){h+=`<div class="gb bot${anim?" nw":""}" id="gCur">${esc(GS[i].q())}</div>`}
+ else{const tip=gTip();h+=`<div class="gb bot nw">Here's what I'll use. Tap any of your answers above to change it.${gSummary()}${tip?`<small>${esc(tip)}</small>`:""}</div>`}
+ gLog.innerHTML=h;
+ const cur=document.getElementById("gCur");if(anim&&cur&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const t=cur.textContent;cur.classList.add("typ");cur.textContent="•••";G.busy=1;setTimeout(()=>{cur.classList.remove("typ");cur.textContent=t;G.busy=0},380)}
+ gLog.scrollTop=gLog.scrollHeight;gOpts()}
+function gOpts(){const i=G.i,s=GS[i];
+ if(!s){gAns.innerHTML=`<div class="gnav"><button type="button" class="gback" data-gback>Back</button><button type="button" class="gnext" data-gfin>See my matches</button></div>`;gAns.querySelector(".gnext").focus();return}
+ if(s.k==="save"&&meNow()){gAns.innerHTML=`<div class="gnav"><button type="button" class="gback" data-gback>Back</button><button type="button" class="gnext" data-gnext>Show my summary</button></div>`;return}
+ const o=s.opts().concat(s.any?[s.any]:[]),sel=G.sel;
+ gAns.innerHTML=o.map(x=>`<button type="button" class="chip" data-go="${esc(x[0])}" aria-pressed="${sel.includes(x[0])}">${esc(x[1])}${x[2]?`<small>${esc(x[2])}</small>`:""}</button>`).join("")
+  +(s.k==="base"?`<form id="gTown" hidden><input type="search" id="gTownI" placeholder="Type a US city or town" aria-label="City or town" autocomplete="off" enterkeyhint="search"><button type="submit" class="gback">Find</button></form><p class="gmsg" id="gMsg" aria-live="polite"></p>`:"")
+  +`<div class="gnav">${i?`<button type="button" class="gback" data-gback>Back</button>`:`<button type="button" class="gback" data-gskip>Skip for now</button>`}${s.multi?`<button type="button" class="gnext" data-gnext${sel.length?"":" disabled"}>Next</button>`:sel.length?`<button type="button" class="gnext" data-gnext>Keep ${esc(gSay(i))}</button>`:""}</div>`;
+ const f=gAns.querySelector("[data-go]");if(f)f.focus({preventScroll:true})}
+function gGo(i,anim){G.i=i;const s=GS[i];G.sel=s?s.cur().filter(Boolean):[];G.seen=Math.max(G.seen,i);gDraw(anim)}
+function gCommit(){const s=GS[G.i];if(s.set)s.set(G.sel);memo.clear();persist();baseUI();gGo(G.i+1,true)}
+function openGuide(first){G.first=!!first;G.save="";G.seen=0;GD.hidden=false;document.body.style.overflow="hidden";gGo(0,true)}
+function closeGuide(){GD.hidden=true;document.body.style.overflow="";render()}
+GD.addEventListener("click",e=>{if(G.busy)return;const s=GS[G.i];
+ if(e.target.closest("[data-gclose]")||e.target.closest("[data-gskip]")){closeGuide();if(ls.get("cb.consent",null)==null)openConsent();return}
+ const j=e.target.closest("[data-gj]");if(j){gGo(+j.dataset.gj,false);return}
+ if(e.target.closest("[data-gback]")){gGo(Math.max(0,G.i-1),false);return}
+ if(e.target.closest("[data-gnext]")){if(s&&s.k==="save"){gFinish();return}gCommit();return}
+ if(e.target.closest("[data-gfin]")){closeGuide();location.hash="#programs";render();return}
+ const b=e.target.closest("[data-go]");if(!b||!s)return;const v=b.dataset.go;
+ if(s.k==="base"){if(v==="town"){const f=document.getElementById("gTown");f.hidden=false;document.getElementById("gTownI").focus();return}
+  if(v==="geo"){const m=document.getElementById("gMsg");m.textContent="Asking your browser for your location…";
+   if(!navigator.geolocation){m.textContent="Your browser can't share a location here. Pick a place or type a town.";return}
+   navigator.geolocation.getCurrentPosition(p=>{S.base={k:"geo",name:"My location",lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4)};G.sel=["geo"];gCommit()},()=>{m.textContent="Your browser didn't share a location. Pick a place or type a town."},{timeout:10000});return}
+  const bb=BASES.find(x=>x[0]===v);if(bb){S.base={k:bb[0],name:bb[1],lat:bb[2],lon:bb[3]};G.sel=[v];gCommit()}return}
+ if(s.k==="save"){G.save=v;gFinish();return}
+ if(s.multi){const any=s.any&&s.any[0];if(v===any)G.sel=G.sel.includes(any)?[]:[any];else{G.sel=G.sel.filter(x=>x!==any);G.sel=G.sel.includes(v)?G.sel.filter(x=>x!==v):[...G.sel,v];if(s.max&&G.sel.length>s.max)G.sel=G.sel.slice(-s.max)}
+  gAns.querySelectorAll("[data-go]").forEach(c=>c.setAttribute("aria-pressed",G.sel.includes(c.dataset.go)));const nx=gAns.querySelector("[data-gnext]");if(nx)nx.disabled=!G.sel.length;return}
+ G.sel=[v];gCommit()});
+GD.addEventListener("submit",async e=>{e.preventDefault();const q=document.getElementById("gTownI").value.trim(),m=document.getElementById("gMsg");if(q.length<2)return;m.textContent="Searching…";
+ try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&countryCode=US&name="+encodeURIComponent(q.split(",")[0].trim()));const J=await r.json();
+  const L=(J.results||[]).map(g=>{const ab=Object.keys(STN).find(k=>STN[k]===g.admin1);return{k:"town",name:(g.name+(ab?", "+ab:"")).slice(0,60),lat:+g.latitude.toFixed(4),lon:+g.longitude.toFixed(4)}});
+  if(!L.length){m.textContent="No US town found. Check the spelling.";return}
+  m.innerHTML=L.map((b,n)=>`<button type="button" class="chip" data-gt="${n}">${esc(b.name)}</button>`).join(" ");
+  m.onclick=ev=>{const t=ev.target.closest("[data-gt]");if(!t)return;S.base=L[+t.dataset.gt];G.sel=["town"];gCommit()}}catch(err){m.textContent="Couldn't search right now. Pick a place above instead."}});
+function gFinish(){const v=G.save;ls.set("cb.gDone",new Date().toISOString().slice(0,10));
+ if(!meNow()){if(v==="none"){try{Object.keys(localStorage).filter(x=>x.startsWith("cb.")).forEach(x=>localStorage.removeItem(x))}catch(err){}localStorage.setItem("cb.consent",JSON.stringify("none"))}
+  else{localStorage.setItem("cb.consent",JSON.stringify("local"));persist()}}
+ else persist();
+ G.i=GS.length;gDraw(false);
+ if((v==="acct"||v==="signin")&&typeof openAcct==="function"){closeGuide();amode=v==="acct"?"up":"in";openAcct()}}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!GD.hidden)closeGuide()});
+function prefRow(){const d=ls.get("cb.gDone",null);return`<div class="mrow"><div><b>Your tennis profile</b><span>${d?esc([gSay(0),(S.base.name||"").split(",")[0],gSay(2),S.fwOn?gSay(3):"",S.pmax!=="0"?gSay(5):""].filter(Boolean).join(" · ")):"Answer 9 quick questions and the board sorts and filters for you."}</span></div><button class="chip" type="button" data-guide>${d?"Redo":"Start"}</button></div>`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-guide]"))openGuide(false)});
 const cs=document.getElementById("consent");
 function openConsent(){const c=ls.get("cb.consent",null);
  document.getElementById("cLvl").value=S.lvl.split(" ")[0];const bs=document.getElementById("cBase");bs.innerHTML=BASES.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`).join("");bs.value=BASES.some(b=>b[0]===S.base.k)?S.base.k:"nu";
@@ -1563,7 +1683,9 @@ function applyRemote(d){if(!d)return;
  if(Array.isArray(d.alerts))S.alerts=new Set([...S.alerts,...d.alerts.filter(x=>typeof x==="string")].slice(0,300));
  if(d.lvl&&okLvS(d.lvl))S.lvl=d.lvl;if(SORTS.some(x=>x[0]===d.sort))S.sort=d.sort;if(d.wt)S.wt=okWt(d.wt);
  if(["5","10","25","60","100","250","0"].includes(String(d.maxd)))S.maxd=String(d.maxd);if(okDys(d.dys))S.dys=d.dys;if(["all","sb","b"].includes(d.cv))S.cv=d.cv;
- if(d.base&&typeof d.base.lat==="number")S.base={k:String(d.base.k),name:String(d.base.name||""),lat:d.base.lat,lon:d.base.lon}}
+ if(d.base&&typeof d.base.lat==="number")S.base={k:String(d.base.k),name:String(d.base.name||""),lat:d.base.lat,lon:d.base.lon};
+ const pf=d.base&&d.base.pf;if(pf&&typeof pf==="object"){if(Array.isArray(pf.goal))S.goal=pf.goal.filter(x=>typeof x==="string").slice(0,3);if(Array.isArray(pf.fw))S.fw=pf.fw.filter(x=>/^[0-6]\|(am|pm|ev)$/.test(x));if(typeof pf.fwOn==="boolean")S.fwOn=pf.fwOn&&S.fw.length>0;
+  if(Array.isArray(pf.ty))S.ty=pf.ty.filter(x=>TYL.some(o=>o[0]===x));if(PML.some(o=>o[0]===pf.pmax))S.pmax=pf.pmax;if(pf.wt&&!d.wt)S.wt=okWt(pf.wt);if(typeof pf.g==="string"&&/^\d{4}-\d\d-\d\d$/.test(pf.g))ls.set("cb.gDone",pf.g)}}
 const CFG=window.COURTSIDE_CONFIG||{},acctBtn=document.getElementById("acctBtn"),acctSheet=document.getElementById("acctSheet"),acctBody=document.getElementById("acctBody");
 let sb=null,me=null,amode="in",amsg="";
 try{if(CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase)sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey)}catch(e){sb=null}
@@ -1653,7 +1775,7 @@ document.getElementById("installBtn").addEventListener("click",async()=>{if(inst
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!acctSheet.hidden)closeAcct()});
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("../sw.js").catch(()=>{});
 
-if(ls.get("cb.consent",null)==null)setTimeout(openConsent,300);
+if(ls.get("cb.consent",null)==null)setTimeout(()=>openGuide(true),300);
 document.addEventListener("click",e=>{if(e.target.closest("[data-consent]")){openConsent();return}if(e.target.closest("[data-acct]")){openAcct();return}if(e.target.closest("[data-fb]")){document.getElementById("fbBtn").click()}if(e.target.closest("[data-share]")){document.getElementById("shareBtn").click()}});
 }
 </script>
