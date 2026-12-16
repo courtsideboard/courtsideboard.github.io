@@ -517,6 +517,14 @@ nav#tabs a svg{width:20px;height:20px}
 .cd2 .plc{font:600 14px/1.35 var(--fs);color:var(--navy);margin:2px 0 0}
 @media(min-width:1100px){.cgridl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.cgridl .card{margin:0}}
 .lvch{border:0;margin:0;padding:0;min-width:0;grid-column:span 2}.lvch legend{font:600 13px var(--fs);color:#d9e5fb;margin:0 0 4px;padding:0}.lvch legend small{font-weight:400;opacity:.8}.lvr{display:flex;flex-wrap:wrap;gap:6px}.lvr label{position:relative;display:inline-flex;cursor:pointer}.lvr input{position:absolute;opacity:0;width:1px;height:1px}.lvr b{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);color:#fff;font:600 13px var(--fs);white-space:nowrap}.lvr input:checked+b{background:#fff;color:var(--court);border-color:#fff}.lvr input:focus-visible+b{outline:2px solid #fff;outline-offset:2px}@media(max-width:600px){.lvch{grid-column:auto}.lvr b{padding:7px 10px}}.st{display:inline-block;font:600 12.5px/1.3 var(--fs);white-space:nowrap;color:var(--mute)}.st::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin:0 5px 1px 0}.st-di,.st-op{color:#17643a}.st-wl{color:var(--warn)}.st-fu{color:#a3231a}.st-lf{color:#7a5a2e}.st-ns{color:var(--mute)}.stck{font-weight:400;color:var(--mute)}.ci .st{display:block;flex-basis:100%;font-size:11.5px;margin-top:1px}.sh-when .st{font-size:13px}
+.stj{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 10px}
+.stjl{font-size:13px;color:var(--mute);margin-right:2px}
+.stjb{font:600 13px/1 var(--fs);padding:7px 11px;border-radius:999px;border:1px solid #c9d6ea;background:#fff;color:var(--navy);cursor:pointer}
+.stjb:hover{background:#eef3fb}.stjb .cnt{font-weight:500;color:var(--mute);margin-left:2px}
+.stg{scroll-margin-top:72px;margin:0 0 18px}
+.sth{display:flex;align-items:baseline;gap:8px;font:700 17px var(--fd);color:var(--navy);margin:14px 0 8px;padding-bottom:5px;border-bottom:2px solid #d5e0f0}
+.sth span{font:500 13px var(--fs);color:var(--mute)}
+.stg:first-of-type .sth{margin-top:4px}
 </style>
 </head>
 <body>
@@ -966,7 +974,7 @@ function results(){const L=sortList(P.filter(p=>match(p)));
  let n=`${L.length} program${L.length===1?"":"s"} within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}`;
  if(far)n+=`. <button class="lnk" type="button" data-more>Show ${far} farther away</button>`;
  if(more)n+=`. <button class="lnk" type="button" data-unk>Include ${more} that don't publish these details</button>`;
- return`<p class="note">${n}. Planning a tennis trip? See <a href="#camps">camps across the US</a>.</p>`+(L.length?`<div class="cgridl">${L.map(p=>card(p)).join("")}</div>`:`<div class="empty">No programs match. Remove a filter or choose a larger distance.</div>`)}
+ return`<p class="note">${n}. Planning a tennis trip? See <a href="#camps">camps across the US</a>.</p>`+(L.length?byState(L,"pst"):`<div class="empty">No programs match. Remove a filter or choose a larger distance.</div>`)}
 function refresh(){memo.clear();const res=document.getElementById("res");if(!res)return render();
  res.innerHTML=results();const ac=document.getElementById("achips");if(ac)ac.innerHTML=achips();
  document.querySelectorAll("[data-c]").forEach(el=>{const[f,v]=el.dataset.c.split("|");const k=fCount(f,v);el.textContent="("+k+")";el.closest(".fo").classList.toggle("zero",!k)});
@@ -1022,6 +1030,12 @@ const clubCol=p=>{const k=(SH[p.id]||p.o.split(/[,(]/)[0]).trim();let h=0;for(co
 const RGN=[["ne","Northeast"],["se","Southeast"],["mw","Midwest"],["s","South and Texas"],["w","West"]];
 const RGS={NY:"ne",NJ:"ne",PA:"ne",MA:"ne",NH:"ne",VT:"ne",ME:"ne",CT:"ne",RI:"ne",DE:"ne",MD:"ne",DC:"ne",FL:"se",GA:"se",SC:"se",NC:"se",VA:"se",WV:"se",TN:"se",AL:"se",MS:"se",KY:"se",MI:"mw",IL:"mw",WI:"mw",OH:"mw",IN:"mw",MN:"mw",IA:"mw",MO:"mw",KS:"mw",NE:"mw",ND:"mw",SD:"mw",TX:"s",OK:"s",LA:"s",AR:"s",CA:"w",AZ:"w",NV:"w",CO:"w",UT:"w",WA:"w",OR:"w",HI:"w",NM:"w",ID:"w",MT:"w",WY:"w",AK:"w"};
 const stOf=p=>{const m=(p.where||"").match(/,\s*([A-Z]{2})\b/);return m?m[1]:""};
+const RST={ev:"IL",chi:"IL",nj:"NJ",nyc:"NY",phl:"PA",sf:"CA"};
+const stateOf=p=>{const s=stOf(p);return STN[s]?s:RST[p.r]||""};
+function byState(L,pre,abc){const g=new Map();for(const p of L){const k=stateOf(p)||"zz";if(!g.has(k))g.set(k,[]);g.get(k).push(p)}
+ const nm=k=>k==="zz"?"Other places":STN[k],ks=[...g.keys()];if(abc)ks.sort((a,b)=>a==="zz"?1:b==="zz"?-1:nm(a).localeCompare(nm(b)));
+ const jump=ks.length>1?`<div class="stj" role="group" aria-label="Jump to a state"><span class="stjl">Jump to</span>${ks.map(k=>`<button type="button" class="stjb" data-stj="${pre}-${k}">${k==="zz"?"Other":k} <span class="cnt">${g.get(k).length}</span></button>`).join("")}</div>`:"";
+ return jump+ks.map(k=>`<section class="stg" id="${pre}-${k}" aria-label="${esc(nm(k))}"><h3 class="sth">${esc(nm(k))} <span>${g.get(k).length} ${pre==="cst"?"camp":"program"}${g.get(k).length===1?"":"s"}</span></h3><div class="cgridl">${g.get(k).map(p=>card(p)).join("")}</div></section>`).join("")}
 const CLEN=[["day","One day"],["wknd","Weekend (2–3 days)"],["week","Most of a week"]],CLOD=[["yes","Room and meals included"],["no","Tennis only"]];
 const CSORT=[["soon","Soonest dates"],["price","Lowest price"],["near","Closest to me"]];
 let CS={m:"",len:"",lod:"",rg:"",sort:"soon"},cpOpen=false;
@@ -1045,7 +1059,7 @@ function campsView(){const n0=P.filter(isTrip).length;
  return`<p class="lead clead">Tennis trips worth a flight or a drive, checked on each camp's own site. Save one, or tap the dates you're going, and it shows up in This week next to your local classes.</p>
 <details class="fpw cpw"${cpOpen||matchMedia("(min-width:900px)").matches?" open":""}><summary>Filters <span class="fn">${["m","len","lod","rg"].filter(k=>CS[k]).length?"("+["m","len","lod","rg"].filter(k=>CS[k]).length+" on)":""}</span></summary><div class="fpb">${row("m","When",campMonths())}${row("len","Length",CLEN)}${row("lod","Stay",CLOD)}${row("rg","Region",RGN)}</div></details>
 <div class="rbar"><h2>${L.length} of ${n0} camps</h2><label>Sort <select id="csort">${CSORT.map(([v,l])=>`<option value="${v}"${CS.sort===v?" selected":""}>${l}</option>`).join("")}</select></label></div>
-${L.length?`<div class="cgridl">${L.map(p=>card(p)).join("")}</div>`:`<div class="empty">No camps match. Tap Any on a row to widen the search.</div>`}`}
+${L.length?byState(L,"cst",CS.sort!=="near"):`<div class="empty">No camps match. Tap Any on a row to widen the search.</div>`}`}
 const pnOf=p=>typeof p.pn==="number"?p.pn:null;
 function programs(saved){
  if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return`<div class="rbar"><h2>Saved programs</h2>${sortSel()}</div>`+bookedList()+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
@@ -1249,7 +1263,7 @@ view.addEventListener("change",e=>{const t=e.target;if(t.id==="csort"){CS.sort=t
 const v0=()=>{const h=(location.hash||"#calendar").slice(1);return["programs","calendar","levels","saved","help","courts","camps"].includes(h)?h:"calendar"};
 let kwT=0;view.addEventListener("input",e=>{if(e.target.id!=="kw")return;clearTimeout(kwT);kwT=setTimeout(()=>{S.kw=e.target.value.trim().slice(0,60);refresh()},200)});
 view.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("fg"))d.open?fOpen.add(d.dataset.g):fOpen.delete(d.dataset.g);if(d.classList&&d.classList.contains("fpw")){if(d.classList.contains("cpw"))cpOpen=d.open;else fpOpen=d.open}},true);
-view.addEventListener("click",e=>{if(e.target.closest("[data-more]")){S.maxd="0";persist();render();return}
+view.addEventListener("click",e=>{{const j=e.target.closest("[data-stj]");if(j){const t=document.getElementById(j.dataset.stj);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});return}}if(e.target.closest("[data-more]")){S.maxd="0";persist();render();return}
  const cf=e.target.closest("[data-cf]");if(cf){const[f,v]=cf.dataset.cf.split("|");CS[f]=CS[f]===v?"":v;const y=window.scrollY;render();window.scrollTo(0,y);return}
  const cg=e.target.closest("[data-cg]");if(cg){const k=cg.dataset.cg;S.booked.has(k)?S.booked.delete(k):S.booked.add(k);persist();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(e.target.closest("[data-unk]")){S.unk=true;persist();refresh();return}
