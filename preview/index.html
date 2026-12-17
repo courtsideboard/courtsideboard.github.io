@@ -637,6 +637,20 @@ nav#tabs a svg{width:20px;height:20px}
 .gans .gmsg{width:100%;font-size:13px;color:var(--mute);margin:0}
 .gsum{margin:4px 0 0;padding:0;list-style:none;font-size:14px}.gsum li{padding:1px 0}.gsum b{font-weight:600}
 @media(prefers-reduced-motion:no-preference){.gb.nw{animation:gin .2s ease-out}@keyframes gin{from{opacity:0;transform:translateY(6px)}}}
+/* Ask Courtside */
+#ask .gin{max-width:560px}
+.gb.me2{align-self:flex-end;background:var(--court);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.acards{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.acard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.acard b{display:block;font-size:14px}.acard span{display:block;font-size:14px}.acard small{display:block;color:var(--mute);font-size:13px;margin:0}
+.acb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.acb .chip{min-height:36px;padding:4px 12px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.acb .chip[aria-pressed=true]{background:var(--tint);border-color:var(--court);color:var(--court)}
+.asug{display:flex;flex-wrap:wrap;gap:6px}.asug .chip{min-height:38px;padding:6px 12px;font-size:14px;text-align:left}
+#aF{display:flex;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+#aF textarea{flex:1;font:16px/1.35 var(--fs);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;resize:none;min-height:44px;max-height:120px;background:var(--card);color:var(--ink)}
+#aF .gnext{flex:0 0 auto;padding:0 18px;font:700 15px var(--fs);min-height:44px;border:0;border-radius:22px;background:var(--court);color:#fff;cursor:pointer}#aF .gnext:disabled{opacity:.45}
+.afoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);margin-top:6px}
+.afoot .lnk{font-size:12px}
 </style>
 </head>
 <body>
@@ -644,7 +658,7 @@ nav#tabs a svg{width:20px;height:20px}
 <header>
 <svg class="lines" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><rect x="20" y="20" width="360" height="160"/><line x1="20" y1="40" x2="380" y2="40"/><line x1="20" y1="160" x2="380" y2="160"/><line x1="200" y1="20" x2="200" y2="180" stroke-width="3"/><line x1="110" y1="40" x2="110" y2="160"/><line x1="290" y1="40" x2="290" y2="160"/><line x1="110" y1="100" x2="290" y2="100"/></g></svg>
 <div class="wrap">
-<div class="acct" id="acct"><button class="abtn dko" type="button" id="fbBtn">Feedback<span class="fbn" id="fbN" hidden></span></button><button class="abtn dko" type="button" id="shareBtn">Share</button><button class="abtn" type="button" id="acctBtn" hidden>Sign in</button></div>
+<div class="acct" id="acct"><button class="abtn" type="button" data-ask>✦ Ask</button><button class="abtn dko" type="button" id="fbBtn">Feedback<span class="fbn" id="fbN" hidden></span></button><button class="abtn dko" type="button" id="shareBtn">Share</button><button class="abtn" type="button" id="acctBtn" hidden>Sign in</button></div>
 <h1><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#1f4e9e"/><path d="M4 7c6 3 6 13 0 16M26 7c-6 3-6 13 0 16" stroke="#fff" stroke-width="2" fill="none"/></svg>Courtside Board</h1>
 <p class="sub">Adult clinics, drop-ins, coaches and camps in Evanston near Northwestern, North Jersey, New York City, Philadelphia and San Francisco, plus the best-value camps across the US.</p>
 <details class="ctx" id="ctx"><summary id="ctxS">Your filters</summary>
@@ -668,6 +682,7 @@ nav#tabs a svg{width:20px;height:20px}
 <div id="acctSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="acctH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="acctH" class="ah">Your account</h2><div id="acctBody"></div></div></div>
 <div id="consent" class="ovl" role="dialog" aria-modal="true" aria-labelledby="cH" hidden><div class="sheet-in cin"><h2 id="cH" class="ah">Welcome to Courtside Board</h2><p class="lead">Adult tennis classes you can book this week, checked on each club's own site.</p><div class="cgrid"><label><span>My level</span><select id="cLvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label><label><span>Near</span><select id="cBase"></select></label></div><p class="chave">Already have an account? <button type="button" class="lnk" data-cs="signin">Sign in</button></p><h3 class="ch3">Can we save your picks?</h3><p class="note">We'd save your level, home base, saved classes and bookings so the app opens ready for you next time. Nothing is shared or sold, and you can change this anytime under Mine.</p><div class="cbtns"><button type="button" data-cs="acct">Create a free account<small>Your picks on every device, plus booking alerts</small></button><button type="button" data-cs="local">Save on this device<small>No account needed</small></button><button type="button" data-cs="none">Don't save anything<small>Everything resets when you close the page</small></button></div></div></div>
 <div id="guide" class="ovl" role="dialog" aria-modal="true" aria-labelledby="gH" hidden><div class="sheet-in gin"><div class="ghd"><h2 id="gH">Set up your board</h2><span class="gst" id="gSt"></span><button class="x" type="button" data-gclose aria-label="Close setup">✕</button></div><div class="gbar"><i></i></div><div id="gLog" class="glog" aria-live="polite"></div><div id="gAns" class="gans"></div></div></div>
+<div id="ask" class="ovl" role="dialog" aria-modal="true" aria-labelledby="aH" hidden><div class="sheet-in gin"><div class="ghd"><h2 id="aH">Ask Courtside</h2><button class="x" type="button" data-aclose aria-label="Close assistant">✕</button></div><div id="aLog" class="glog" aria-live="polite"></div><form id="aF"><textarea id="aIn" rows="1" maxlength="1500" placeholder="Ask, or tell me your schedule" aria-label="Your message"></textarea><button class="gnext" id="aSend" type="submit">Send</button></form><div class="afoot"><span>AI can be wrong. Check the club's page before you book.</span><span><span id="aLeft"></span> <button type="button" class="lnk" data-aclear>New chat</button></span></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Class details" hidden><div class="sheet-in"><button class="x" type="button" aria-label="Close">✕ Close</button><div id="sheetBody"></div></div></div>
 <script src="../vendor/supabase.js"></script>
 <script src="../config.js"></script>
@@ -1482,7 +1497,7 @@ function courtsView(){return`<div class="lv hv"><p class="lead">Public and club 
 <p class="note">This part is coming next. Know a good court near you? Tell us and we'll add it.</p><p><button class="reg" type="button" data-fb>Suggest a court</button></p></div>`}
 const meNow=()=>{try{return me}catch(e){return null}};
 function consentTxt(){const c=ls.get("cb.consent",null);return meNow()?"Saved to your account, so your picks follow you to any device.":c==="none"?"Not saved. Your picks reset when you close this page.":c==="local"?"Saved on this device only.":"Not chosen yet."}
-function mineLinks(){const me=meNow();return`<div class="mine">${prefRow()}<div class="mrow"><div><b>Your data</b><span>${esc(consentTxt())}</span></div><button class="chip" type="button" data-consent>Change</button></div>
+function mineLinks(){const me=meNow();return`<div class="mine">${prefRow()}<div class="mrow"><div><b>Ask Courtside</b><span>Ask the AI assistant about classes and camps, or tell it your schedule and it updates your profile.</span></div><button class="chip" type="button" data-ask>Ask</button></div><div class="mrow"><div><b>Your data</b><span>${esc(consentTxt())}</span></div><button class="chip" type="button" data-consent>Change</button></div>
 <div class="mrow"><div><b>${me?"Signed in as "+esc(nameOf(me)):"Account"}</b><span>${me?"Saved programs, bookings and alerts sync across your devices.":"Create a free account to keep your picks on every device and get booking alerts."}</span></div><button class="chip" type="button" data-acct>${me?"Manage":"Sign in or create"}</button></div>
 <nav class="mlinks" aria-label="More"><a href="#levels">Level guide</a><a href="#help">How it works</a><button class="lnk" type="button" data-fb>Send feedback</button><button class="lnk" type="button" data-share>Share this app</button></nav></div>`}
 // Guided setup: a short chat that asks for preferences and applies them to filters and Best match.
@@ -1579,6 +1594,62 @@ function gFinish(){const v=G.save;ls.set("cb.gDone",new Date().toISOString().sli
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!GD.hidden)closeGuide()});
 function prefRow(){const d=ls.get("cb.gDone",null);return`<div class="mrow"><div><b>Your tennis profile</b><span>${d?esc([gSay(0),(S.base.name||"").split(",")[0],gSay(2),S.fwOn?gSay(3):"",S.pmax!=="0"?gSay(5):""].filter(Boolean).join(" · ")):"Answer 9 quick questions and the board sorts and filters for you."}</span></div><button class="chip" type="button" data-guide>${d?"Redo":"Start"}</button></div>`}
 document.addEventListener("click",e=>{if(e.target.closest("[data-guide]"))openGuide(false)});
+// Ask Courtside: free-text AI assistant (Supabase Edge Function "assistant", signed-in users, daily limit).
+// The app sends a compact digest of the board plus the user's own preferences; replies may carry actions
+// (prefs = update preferences like the guided setup, show = program cards).
+const AK=document.getElementById("ask"),aLog=document.getElementById("aLog"),aIn=document.getElementById("aIn"),aSend=document.getElementById("aSend");
+let AM=[];try{AM=JSON.parse(sessionStorage.getItem("cb.ask")||"[]")}catch(e){AM=[]}
+let aBusy=false,aLeft=null;
+const ASUG=["I'm free Tuesday evenings and Saturday mornings","Find me a drop-in class under $50 near me","Which camp is the best value for an advanced beginner?","Plan a month of classes for me under $200"];
+function digestOf(p){const d=dist(p),cut=(s,n)=>String(s||"").replace(/\s+/g," ").slice(0,n);
+ const nw=(NW[p.id]||[]).map(x=>(x.k==="deal"?"Deal: ":"News: ")+x.t).join("; ");
+ return`[${p.id}] ${cut(p.n,110)} | ${cut(p.o,70)} | ${cut(p.where,90)}${d!=null?` | ${fmtMi(d)} mi`:""} | ${cut(p.type,40)} | price ${cut(p.ppl||p.price,80)}${PP[p.id]?` (about $${PP[p.id]} a class)`:""} | ${cut(p.len,110)}${p.size&&p.size!==NL?` | ${cut(p.size,50)}`:""}
+ levels and times: ${(p.cls||[]).map(c=>cut(c[1],160)).join("; ")||"not published"}
+ notes: ${cut(p.when,220)}${nw?` | ${cut(nw,200)}`:""}${S.saved.has(p.id)?" | SAVED by the person":""}${p.reg?" | has Book link":""}`}
+function boardDigest(){const lim=Math.max(+S.maxd||9999,60);
+ return P.filter(p=>isTrip(p)||(dist(p)!=null&&dist(p)<=lim)||S.saved.has(p.id)).map(digestOf).join("\n")}
+function prefTxt(){return[`level ${S.lvl}`,`home base ${S.base.name||"not set"}`,`travel ${S.maxd==="0"?"any distance":S.maxd+" mi"}`,`free times ${S.fwOn?gSay(3):"any"}`,`types ${gSay(4)}`,`budget ${gSay(5)}`,`matters most ${gSay(6)}`,`goals ${gSay(7)}`].join("; ")}
+function aCard(id){const p=P.find(x=>x.id===id);if(!p)return"";const d=dist(p),sv=S.saved.has(p.id);
+ return`<div class="acard"><b>${esc(p.o)}</b><span>${esc(p.n)}</span><small>${[d!=null?fmtMi(d)+" mi":"",p.ppl&&p.ppl!==NL?p.ppl:""].filter(Boolean).map(esc).join(" · ")}</small><div class="acb"><button type="button" class="chip" data-ado="${esc(p.id)}">Details</button><button type="button" class="chip" data-asv="${esc(p.id)}" aria-pressed="${sv}">${sv?"★ Saved":"☆ Save"}</button>${p.reg?`<a class="chip" href="${esc(p.reg)}" target="_blank" rel="noopener">Book ↗</a>`:""}</div></div>`}
+function aDraw(){const me0=meNow();let h="";
+ if(!AM.length)h+=`<div class="gb bot">Hi! Ask me anything about classes, drop-ins, coaches or camps on the board, or just tell me about your tennis and I'll update your preferences.${me0?"":"<small>Sign in first: the assistant is free for members, with a daily limit.</small>"}</div>`;
+ for(const m of AM){if(m.r==="user")h+=`<div class="gb me2">${esc(m.t)}</div>`;else h+=`<div class="gb bot">${esc(m.t).replace(/\n/g,"<br>")}${m.ch?`<small>✓ Updated your ${esc(m.ch)}</small>`:""}${m.ids&&m.ids.length?`<div class="acards">${m.ids.map(aCard).join("")}</div>`:""}</div>`}
+ if(aBusy)h+=`<div class="gb bot typ">•••</div>`;
+ if(!me0)h+=`<div class="gnav"><button type="button" class="gnext" data-acct>Sign in or create a free account</button></div>`;
+ else if(!AM.length)h+=`<div class="asug">${ASUG.map(s=>`<button type="button" class="chip" data-asug>${esc(s)}</button>`).join("")}</div>`;
+ aLog.innerHTML=h;aLog.scrollTop=aLog.scrollHeight;aIn.disabled=aSend.disabled=!me0||aBusy;
+ document.getElementById("aLeft").textContent=aLeft!=null?`${aLeft} left today`:""}
+function openAsk(){AK.hidden=false;document.body.style.overflow="hidden";aDraw();if(meNow())aIn.focus()}
+function closeAsk(){AK.hidden=true;document.body.style.overflow="";render()}
+async function findTown(q){const t=q.toLowerCase(),b=BASES.find(x=>x[1].toLowerCase().includes(t.split(",")[0].trim())||t.includes(x[1].split(",")[0].toLowerCase()));if(b)return{k:b[0],name:b[1],lat:b[2],lon:b[3]};
+ try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&countryCode=US&name="+encodeURIComponent(q.split(",")[0].trim()));const J=await r.json();const st=(q.split(",")[1]||"").trim().toUpperCase();
+  const L=(J.results||[]).map(g=>({g,ab:Object.keys(STN).find(k=>STN[k]===g.admin1)}));const h=L.find(x=>st&&(x.ab===st||(STN[st]||"")===x.g.admin1))||L[0];
+  return h?{k:"town",name:(h.g.name+(h.ab?", "+h.ab:"")).slice(0,60),lat:+h.g.latitude.toFixed(4),lon:+h.g.longitude.toFixed(4)}:null}catch(e){return null}}
+async function applyAI(a){const ch=[];
+ if(a.level){S.lvl=a.level;ch.push("level")}if(a.max_miles){S.maxd=a.max_miles;ch.push("travel distance")}
+ if(a.free_times&&a.free_times.length){GS[3].set(a.free_times);ch.push("free times")}if(a.class_types){S.ty=a.class_types;ch.push("class types")}
+ if(a.max_price){S.pmax=a.max_price;ch.push("budget")}if(a.priorities){GS[6].set(a.priorities.length?a.priorities:["bal"]);ch.push("Best match priorities")}
+ if(a.goals){S.goal=a.goals;ch.push("goals")}
+ if(a.home_base){const b=await findTown(a.home_base);if(b){S.base=b;ch.push("home base")}}
+ if(ch.length){if(!ls.get("cb.gDone",null))ls.set("cb.gDone",new Date().toISOString().slice(0,10));memo.clear();persist();baseUI()}return ch}
+async function askSend(t){t=t.trim().slice(0,1500);if(!t||aBusy||!sb||!meNow())return;AM.push({r:"user",t});aBusy=true;aIn.value="";aDraw();
+ let rep={r:"assistant",t:""};
+ try{const{data,error}=await sb.functions.invoke("assistant",{body:{messages:AM.filter(m=>!m.err).slice(-12).map(m=>({role:m.r,text:m.t})),board:boardDigest(),prefs:prefTxt(),today:new Date().toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}});
+  if(error){let m="";try{const j=await error.context.json();m=j.msg||""}catch(e){}throw new Error(m||"Couldn't reach the assistant. Check your connection and try again.")}
+  rep.t=data.text||"";aLeft=data.left??aLeft;const ch=[];for(const a of data.actions||[]){if(a.type==="prefs")ch.push(...await applyAI(a));if(a.type==="show")rep.ids=[...new Set([...(rep.ids||[]),...a.ids])].slice(0,6)}
+  if(ch.length)rep.ch=[...new Set(ch)].join(", ")}
+ catch(e){rep={r:"assistant",t:e.message||"Something went wrong.",err:1}}
+ aBusy=false;AM.push(rep);
+ try{sessionStorage.setItem("cb.ask",JSON.stringify(AM.slice(-30)))}catch(e){}aDraw();if(meNow())aIn.focus()}
+document.getElementById("aF").addEventListener("submit",e=>{e.preventDefault();askSend(aIn.value)});
+aIn.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askSend(aIn.value)}});
+AK.addEventListener("click",e=>{if(e.target.closest("[data-aclose]")){closeAsk();return}
+ if(e.target.closest("[data-aclear]")){AM=[];sessionStorage.removeItem("cb.ask");aDraw();return}
+ const s=e.target.closest("[data-asug]");if(s){askSend(s.textContent);return}
+ const sv=e.target.closest("[data-asv]");if(sv){const id=sv.dataset.asv;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();aDraw();return}
+ const d=e.target.closest("[data-ado]");if(d){const p=P.find(x=>x.id===d.dataset.ado);if(!p)return;lastFocus=d;sheetBody.innerHTML=card(p,true,true);sheet.hidden=false;sheet.querySelector(".x").focus()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!AK.hidden&&sheet.hidden)closeAsk()});
+document.addEventListener("click",e=>{if(e.target.closest("[data-ask]"))openAsk()});
 const cs=document.getElementById("consent");
 function openConsent(){const c=ls.get("cb.consent",null);
  document.getElementById("cLvl").value=S.lvl.split(" ")[0];const bs=document.getElementById("cBase");bs.innerHTML=BASES.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`).join("");bs.value=BASES.some(b=>b[0]===S.base.k)?S.base.k:"nu";
