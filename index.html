@@ -279,7 +279,9 @@ a.sec-b{background:var(--clay);color:#fff;border-color:var(--clay)}
 .mrow{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .mrow b{display:block;font:700 17px var(--fd);color:var(--navy)}.mrow span{display:block;color:var(--mute);font-size:14px}
 .mrow .chip{flex:none}
-.mlinks{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 2px}.mlinks a,.mlinks .lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.mlinks{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 2px}
+nav.mlinks{margin:0;padding:4px 2px;overflow:visible}
+nav.mlinks a{flex:initial;padding:0;border-bottom:0;font-size:16px}.mlinks a,.mlinks .lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .cin{max-width:520px;padding:22px 20px 24px}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0 6px}
 .cgrid span{display:block;font-weight:600;font-size:14px;color:var(--mute);margin-bottom:4px}.cgrid select{width:100%}
@@ -390,6 +392,8 @@ header .sub{max-width:none;margin:2px 0 10px}
 .fch .fo.zero{opacity:.5}
 .fch .fq{display:inline-flex;gap:4px;margin:0 0 0 6px;align-items:center}
 .fch .fq button{font:600 14px var(--fs);color:var(--court);background:none;border:0;padding:6px 8px;min-height:42px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hfn{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.hfl{cursor:pointer}.hfl input{width:18px;height:18px;min-height:0;margin:0 6px 0 0;accent-color:var(--court)}
 .fend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-top:1px solid #dbe5f4;padding-top:12px}
 .fu{display:flex;align-items:center;gap:10px;font-size:15px;flex:1 1 300px;cursor:pointer;min-height:42px}
 .fu input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--court);flex:none}
@@ -515,6 +519,124 @@ nav#tabs a svg{width:20px;height:20px}
 .cd2 .plc{font:600 14px/1.35 var(--fs);color:var(--navy);margin:2px 0 0}
 @media(min-width:1100px){.cgridl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.cgridl .card{margin:0}}
 .lvch{border:0;margin:0;padding:0;min-width:0;grid-column:span 2}.lvch legend{font:600 13px var(--fs);color:#d9e5fb;margin:0 0 4px;padding:0}.lvch legend small{font-weight:400;opacity:.8}.lvr{display:flex;flex-wrap:wrap;gap:6px}.lvr label{position:relative;display:inline-flex;cursor:pointer}.lvr input{position:absolute;opacity:0;width:1px;height:1px}.lvr b{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);color:#fff;font:600 13px var(--fs);white-space:nowrap}.lvr input:checked+b{background:#fff;color:var(--court);border-color:#fff}.lvr input:focus-visible+b{outline:2px solid #fff;outline-offset:2px}@media(max-width:600px){.lvch{grid-column:auto}.lvr b{padding:7px 10px}}.st{display:inline-block;font:600 12.5px/1.3 var(--fs);white-space:nowrap;color:var(--mute)}.st::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin:0 5px 1px 0}.st-di,.st-op{color:#17643a}.st-wl{color:var(--warn)}.st-fu{color:#a3231a}.st-lf{color:#7a5a2e}.st-ns{color:var(--mute)}.stck{font-weight:400;color:var(--mute)}.ci .st{display:block;flex-basis:100%;font-size:11.5px;margin-top:1px}.sh-when .st{font-size:13px}
+.stj{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 10px}
+.stjl{font-size:13px;color:var(--mute);margin-right:2px}
+.stjb{font:600 13px/1 var(--fs);padding:7px 11px;border-radius:999px;border:1px solid #c9d6ea;background:#fff;color:var(--navy);cursor:pointer}
+.stjb:hover{background:#eef3fb}.stjb .cnt{font-weight:500;color:var(--mute);margin-left:2px}
+.stg{scroll-margin-top:72px;margin:0 0 18px}
+.sth{display:flex;align-items:baseline;gap:8px;font:700 17px var(--fd);color:var(--navy);margin:14px 0 8px;padding-bottom:5px;border-bottom:2px solid #d5e0f0}
+.sth span{font:500 13px var(--fs);color:var(--mute)}
+.stg:first-of-type .sth{margin-top:4px}
+/* Sort, Best match weights, ratings (Dec 16) */
+.wtp{margin:0 0 10px;background:#fff;border:1px solid #dbe4f2;border-radius:14px}
+.wtp>summary{cursor:pointer;padding:10px 14px;font:600 14px var(--fs);color:var(--court)}
+.wtb{padding:2px 14px 12px;display:grid;gap:8px}
+@media(min-width:900px){.wtb{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.wtn,.wtb>.chip{grid-column:1/-1}}
+.wtr{display:grid;grid-template-columns:minmax(0,220px) 130px 62px;justify-content:start;align-items:center;gap:10px;font-size:14px;color:var(--navy)}
+.wtl{font-weight:600}.wtl small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.wtr input{width:100%;accent-color:var(--court);min-height:32px}.wtr output{font-size:13px;color:var(--mute)}
+.wtn{font-size:12.5px;color:var(--mute);margin:2px 0}.wtb>.chip{justify-self:start;min-height:36px;padding:6px 12px;font-size:13px}
+.cd2 .tag-m{background:#e7f4ec;color:#145c32}.cd2 .tag-op{background:#e7f4ec;color:#145c32}
+.cd2 .tag-rv{background:#fff6e0;color:#6b4a00}.cd2 .tag-rv small{font-weight:500;opacity:.8}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:8px 0 4px;font-size:13px;color:var(--mute)}
+.rate>span:first-child{margin-right:6px}
+.star{font-size:22px;line-height:1;background:none;border:0;color:#c08a00;cursor:pointer;min-width:36px;min-height:36px;padding:0}
+@media(max-width:599px){.wtl small{display:none}.wtr{grid-template-columns:minmax(0,1fr) 120px 56px;font-size:13.5px}.wtb{gap:4px}}
+.rmsg{margin-left:8px;font-size:12px;color:var(--mute)}
+
+/* Fits my week */
+.fwg{grid-column:1/-1}.fwg .fch{display:block}
+.fwtop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.fwon{display:inline-flex;align-items:center;gap:8px;font:600 14.5px var(--fs);color:var(--navy);cursor:pointer}
+.fwon input{width:18px;height:18px;accent-color:var(--court)}
+.fwsum{font:500 13px var(--fs);color:var(--mute)}
+.fwd>summary{display:inline-block;font:600 13.5px var(--fs);color:var(--link);cursor:pointer;padding:4px 0}
+.fwgrid{display:grid;grid-template-columns:40px repeat(3,minmax(0,1fr));gap:4px;max-width:380px;margin:6px 0 4px}
+.fwgrid .h{font:600 11.5px/1.2 var(--fs);color:var(--mute);text-align:center;align-self:end;padding-bottom:2px}
+.fwgrid .h small{display:block;font-weight:400}
+.fwgrid .dl{font:600 13px var(--fs);color:var(--navy);align-self:center}
+.fwc{min-height:30px;border-radius:8px;border:1.5px solid #d3def0;background:#f7f9fd;cursor:pointer;font:600 12px var(--fs);color:transparent}
+.fwc.on{background:var(--court);border-color:var(--court);color:#fff}
+.fwc:focus-visible{outline:2px solid var(--court);outline-offset:2px}
+.fwq{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.fwq button{font:600 12.5px var(--fs);border:1.5px solid var(--line);background:#fff;color:var(--link);border-radius:999px;padding:4px 10px;min-height:32px;cursor:pointer}
+/* Booking countdown */
+.st-ns{color:#1d55b8}
+.cdn{font-weight:400;color:var(--mute)}
+.sec-b.bell{display:inline-flex;align-items:center;min-height:28px!important;padding:2px 9px!important;font-size:12.5px!important;margin-left:4px;color:var(--court);border-color:#b9cbea;vertical-align:middle}
+.sec-b.bell.on{background:#e6edf8;border-color:#b9cbea;color:var(--navy)}
+.cdbig{font:700 15px var(--fs);color:var(--court)}
+/* Cost tracker */
+.spend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.spend h2{font:700 24px/1.15 var(--fd);color:var(--navy);margin:0 0 10px}
+.sptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.sptile{background:#f4f7fc;border-radius:10px;padding:10px 12px}
+.sptile b{display:block;font:700 22px/1.1 var(--fs);color:var(--navy);font-variant-numeric:tabular-nums}
+.sptile span{font:500 12.5px/1.3 var(--fs);color:var(--mute)}
+.sptbl{width:100%;border-collapse:collapse;font:14px var(--fs);font-variant-numeric:tabular-nums}
+.sptbl th{font:600 12px var(--fs);color:var(--mute);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.sptbl td{padding:6px;border-bottom:1px solid #edf1f7;vertical-align:middle}
+.sptbl td.n,.sptbl th.n{text-align:right;white-space:nowrap}
+.sptbl input{width:72px;font:15px var(--fs);padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;text-align:right}
+.spnote{font:13px/1.45 var(--fs);color:var(--mute);margin:8px 0 0}
+@media(max-width:700px){.sptiles{grid-template-columns:repeat(2,minmax(0,1fr))}.sptbl .hid{display:none}}
+/* Camp compare */
+.cmpb{font:600 13px var(--fs);border:1.5px solid var(--line);background:#fff;color:var(--link);border-radius:16px;padding:4px 11px;min-height:34px;cursor:pointer;margin-top:8px}
+.cmpb.on{background:var(--court);border-color:var(--court);color:#fff}
+.cmpbar{position:sticky;bottom:10px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin:14px 0 0;box-shadow:0 6px 20px rgba(11,31,58,.25)}
+.cmpbar span{font:600 14px var(--fs)}
+.cmpbar button{font:600 14px var(--fs);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff}
+.cmpbar button.go{background:var(--clay);border-color:var(--clay)}
+.cmpbar button:disabled{opacity:.5;cursor:default}
+.cmpw{overflow-x:auto;margin:0 -4px}
+.cmpt{border-collapse:collapse;min-width:100%;font:14px/1.4 var(--fs)}
+.cmpt th,.cmpt td{padding:8px;border-bottom:1px solid #edf1f7;vertical-align:top;text-align:left;min-width:150px}
+.cmpt thead th{font:700 16px/1.2 var(--fd);color:var(--navy);border-bottom:2px solid var(--line)}
+.cmpt thead th small{display:block;font:500 12.5px var(--fs);color:var(--mute);margin-top:3px}
+.cmpt tbody th{font:600 12.5px var(--fs);color:var(--mute);min-width:84px;width:84px;position:sticky;left:0;background:var(--card)}
+.cmpt .best{display:inline-block;font:600 11.5px var(--fs);color:#17643a;background:#e3f3e8;border-radius:6px;padding:1px 6px;margin-left:4px}
+.cmpt a.reg{display:inline-block}
+@media(max-width:899px){.cmpbar{bottom:calc(64px + env(safe-area-inset-bottom))}.cmpt th,.cmpt td{min-width:136px}.cmpt tbody th{min-width:68px;width:68px}}
+.nwl{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:4px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.nwl li,.nws li{display:flex;gap:8px;align-items:baseline}
+.nwk{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:6px;background:var(--tint);color:var(--court)}
+.nw-deal .nwk{background:var(--ball);color:var(--clay)}
+.nwh{color:var(--clay);font-weight:700;white-space:nowrap}
+.nws{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 12px;font-size:14px}
+.nws summary{display:flex;gap:10px;align-items:baseline;padding:9px 12px;cursor:pointer;list-style:none}
+.nws summary::-webkit-details-marker{display:none}
+.nws summary::after{content:"▾";margin-left:auto;color:var(--mute)}.nws[open] summary::after{content:"▴"}
+.nwsh{flex:none;font-weight:700;color:var(--navy)}
+.nwst{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.nwsc{flex:none;font-size:12.5px;color:var(--mute)}
+.nws ul{list-style:none;margin:0;padding:4px 12px 2px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.nws ul li{padding-top:6px}.nws .note{margin:6px 12px 10px;font-size:12.5px}
+@media(max-width:600px){.nwsc{display:none}.nws summary{padding:8px 10px}}
+/* Guided setup chat */
+#guide .gin{max-width:520px;display:flex;flex-direction:column;padding:12px 14px 14px;max-height:92vh}
+.ghd{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ghd h2{font:700 20px/1.1 var(--fd);margin:0;flex:1}
+.ghd .gst{font:600 13px var(--fs);color:var(--mute)}.ghd .x{float:none;min-height:36px;padding:4px 12px;font-size:14px}
+.gbar{height:4px;background:var(--line);border-radius:4px;margin:0 0 8px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--court);transition:width .25s}
+.glog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px 8px;min-height:120px}
+.gb{max-width:86%;padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.4}
+.gb.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.gb.bot small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.gb.me{align-self:flex-end;background:var(--court);color:#fff;border-bottom-right-radius:4px;border:0;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.gb.me:after{content:" ✎";opacity:.7;font-size:12px}
+.gb.typ{color:var(--mute);letter-spacing:2px}
+.gans{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.gans .chip{min-height:40px;padding:6px 12px;text-align:left;line-height:1.2}
+.gans .chip small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.gans .chip[aria-pressed=true]{background:var(--tint);border-color:var(--court);color:var(--court)}
+.gans .chip[aria-pressed=true]:before{content:"✓ "}
+.gans .gnav{display:flex;gap:6px;width:100%;margin-top:4px}
+.gans .gnext{flex:1;font:700 15px var(--fs);min-height:44px;border:0;border-radius:22px;background:var(--court);color:#fff;cursor:pointer}
+.gans .gnext:disabled{opacity:.45;cursor:default}
+.gans .gback{font:600 14px var(--fs);min-height:44px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+.gans form{display:flex;gap:6px;width:100%}.gans form input{flex:1}
+.gans .gmsg{width:100%;font-size:13px;color:var(--mute);margin:0}
+.gsum{margin:4px 0 0;padding:0;list-style:none;font-size:14px}.gsum li{padding:1px 0}.gsum b{font-weight:600}
+@media(prefers-reduced-motion:no-preference){.gb.nw{animation:gin .2s ease-out}@keyframes gin{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
 <body>
@@ -544,6 +666,7 @@ nav#tabs a svg{width:20px;height:20px}
 <div id="fbSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="fbH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="fbH" class="ah">Feedback</h2><div id="fbBody"></div></div></div>
 <div id="acctSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="acctH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="acctH" class="ah">Your account</h2><div id="acctBody"></div></div></div>
 <div id="consent" class="ovl" role="dialog" aria-modal="true" aria-labelledby="cH" hidden><div class="sheet-in cin"><h2 id="cH" class="ah">Welcome to Courtside Board</h2><p class="lead">Adult tennis classes you can book this week, checked on each club's own site.</p><div class="cgrid"><label><span>My level</span><select id="cLvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label><label><span>Near</span><select id="cBase"></select></label></div><p class="chave">Already have an account? <button type="button" class="lnk" data-cs="signin">Sign in</button></p><h3 class="ch3">Can we save your picks?</h3><p class="note">We'd save your level, home base, saved classes and bookings so the app opens ready for you next time. Nothing is shared or sold, and you can change this anytime under Mine.</p><div class="cbtns"><button type="button" data-cs="acct">Create a free account<small>Your picks on every device, plus booking alerts</small></button><button type="button" data-cs="local">Save on this device<small>No account needed</small></button><button type="button" data-cs="none">Don't save anything<small>Everything resets when you close the page</small></button></div></div></div>
+<div id="guide" class="ovl" role="dialog" aria-modal="true" aria-labelledby="gH" hidden><div class="sheet-in gin"><div class="ghd"><h2 id="gH">Set up your board</h2><span class="gst" id="gSt"></span><button class="x" type="button" data-gclose aria-label="Close setup">✕</button></div><div class="gbar"><i></i></div><div id="gLog" class="glog" aria-live="polite"></div><div id="gAns" class="gans"></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Class details" hidden><div class="sheet-in"><button class="x" type="button" aria-label="Close">✕ Close</button><div id="sheetBody"></div></div></div>
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
@@ -694,19 +817,19 @@ const P=[
  when:"13 certified coaches in the Chicago area as of Dec 2026. Lessons are mostly outdoors in season",why:"A private coach on a park court near campus, no club needed.",src:"https://www.playyourcourt.com/locations/chicago-il-tennis-lessons/",st:"ok"},
 {id:"flrc",r:"nj",n:"Adult clinics, early-bird contract time and round robins",o:"Fort Lee Racquet Club",where:"532 North Ave, Fort Lee, NJ (indoor)",c:[40.85287,-73.98236],type:"Club programs",lv:[2,4.5],len:"Season Sep–May",ppl:NL,size:NL,price:"Call for clinic rates; Early Bird season $1,699–$1,899",pn:null,
  when:"Group adult and senior clinics, private and semi-private lessons. Contact Marla, Director of Tennis, marla@fortleeracquetclub.com, 201-461-6212",why:"Same building as Tennis Prime's indoor classes, with its own club clinics.",src:"https://fortleeracquetclub.com/adult-tennis/",st:"check"},
-{id:"vdm",cmp:{lod:"no",len:["wknd"]},dy:"we",reg:"https://campscui.active.com/orgs/VanderMeerTennis",regT:"Register on Active.com",r:"us",n:"Adult Weekend Clinic",o:"Van der Meer Tennis",where:"116 Shipyard Dr, Hilton Head Island, SC",c:[32.15425,-80.73374],type:"Weekend camp",lv:[2,4.5],len:"3 days, 9 court hours",ppl:"About $108 per 3-hr session",size:NL,price:"$325",pn:325,when:"Fri 2–5pm, Sat and Sun 9am–12pm. Lodging not included",why:"Best value per court hour found, grouped 2.0–4.5.",src:"https://vandermeertennis.com/adult-tennis-clinics-weekend-clinics/",st:"ok",ev:[["2027-01-01","2027-01-03"],["2027-02-12","2027-02-14"],["2027-03-05","2027-03-07"],["2027-04-02","2027-04-04"],["2027-05-14","2027-05-16"],["2027-06-18","2027-06-20"],["2027-07-02","2027-07-04"],["2027-07-30","2027-08-01"],["2027-08-27","2027-08-29"],["2027-09-24","2027-09-26"],["2027-11-26","2027-11-28"]]},
-{id:"vdm-adv",cmp:{lod:"no",len:["wknd"]},dy:"we",reg:"https://campscui.active.com/orgs/VanderMeerTennis",regT:"Register on Active.com",r:"us",n:"Advanced Adult Weekend Clinic",o:"Van der Meer Tennis",where:"116 Shipyard Dr, Hilton Head Island, SC",c:[32.15425,-80.73374],type:"Weekend camp",lv:[4,5],len:"3 days, 9 court hours",ppl:"About $115 per 3-hr session",size:NL,price:"$345",pn:345,when:"4.0+ only",why:"For advanced players.",src:"https://vandermeertennis.com/adult-tennis-clinics-weekend-clinics/",st:"ok",ev:[["2027-04-30","2027-05-02"],["2027-10-22","2027-10-24"]]},
-{id:"newk",cmp:{lod:"yes",len:["wknd","week"],yr:1},dy:"wd we",reg:"https://newcombe.campmanagement.com/p/request_for_info.php?action=enroll",regT:"Enroll online",r:"us",n:"Tennis weekend or week, all-inclusive",o:"John Newcombe Tennis Ranch",where:"325 Mission Valley Rd, New Braunfels, TX",c:[29.72479,-98.19431],type:"Resort camp",lv:[1,4.5],allLv:1,len:"3 days (3 clinics) or 6 days (9 clinics)",ppl:"About $155–$195 per day with room and meals",size:"4 guests per pro",price:"3 days $465–$585; 6 days $1,145–$1,415 (shared room)",pn:465,when:"Year-round. 2-for-1 Nov–Feb",why:"Cheapest camp here that includes lodging and meals.",src:"https://newktennis.com/adult-tennis/",st:"ok",ev:[["2026-12-08","2027-02-28","Newcombe Ranch 2-for-1 season"]]},
-{id:"nike-acton",cmp:{lod:"no",len:["wknd"]},dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-acton-racquet-club",regT:"Register on US Sports Camps",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, Acton Racquet Club",where:"10 Granite Rd, Acton, MA",c:[42.51341,-71.41521],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"2 days, 9 court hours",ppl:"About $68 per court hour",size:NL,price:"$609",pn:609,when:"Sat 12–5pm, Sun 12–4pm. Almost full",why:"Indoor winter weekend grouped by level.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-acton-racquet-club",st:"ok",ev:[["2026-12-12","2026-12-13"]]},
-{id:"nike-lq",cmp:{lod:"opt",len:["wknd"]},dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-laquinta-resort",regT:"Register on US Sports Camps",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, La Quinta Resort",where:"49499 Eisenhower Dr, La Quinta, CA",c:[33.68768,-116.31113],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"3 days, about 11 court hours",ppl:"About $93 per court hour",size:NL,price:"$1,025 (tuition only)",pn:1025,when:"Discounted resort rooms available",why:"Winter sun trip, pricier.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-laquinta-resort",st:"ok",ev:[["2026-12-11","2026-12-13"],["2027-01-22","2027-01-24"],["2027-02-19","2027-02-21"],["2027-03-12","2027-03-14"],["2027-04-30","2027-05-02"]]},
+{id:"vdm",cmp:{pk:["3-day weekend",325,9,2,0],lod:"no",len:["wknd"]},dy:"we",reg:"https://campscui.active.com/orgs/VanderMeerTennis",regT:"Register on Active.com",r:"us",n:"Adult Weekend Clinic",o:"Van der Meer Tennis",where:"116 Shipyard Dr, Hilton Head Island, SC",c:[32.15425,-80.73374],type:"Weekend camp",lv:[2,4.5],len:"3 days, 9 court hours",ppl:"About $108 per 3-hr session",size:NL,price:"$325",pn:325,when:"Fri 2–5pm, Sat and Sun 9am–12pm. Lodging not included",why:"Best value per court hour found, grouped 2.0–4.5.",src:"https://vandermeertennis.com/adult-tennis-clinics-weekend-clinics/",st:"ok",ev:[["2027-01-01","2027-01-03"],["2027-02-12","2027-02-14"],["2027-03-05","2027-03-07"],["2027-04-02","2027-04-04"],["2027-05-14","2027-05-16"],["2027-06-18","2027-06-20"],["2027-07-02","2027-07-04"],["2027-07-30","2027-08-01"],["2027-08-27","2027-08-29"],["2027-09-24","2027-09-26"],["2027-11-26","2027-11-28"]]},
+{id:"vdm-adv",cmp:{pk:["3-day weekend",345,9,2,0],lod:"no",len:["wknd"]},dy:"we",reg:"https://campscui.active.com/orgs/VanderMeerTennis",regT:"Register on Active.com",r:"us",n:"Advanced Adult Weekend Clinic",o:"Van der Meer Tennis",where:"116 Shipyard Dr, Hilton Head Island, SC",c:[32.15425,-80.73374],type:"Weekend camp",lv:[4,5],len:"3 days, 9 court hours",ppl:"About $115 per 3-hr session",size:NL,price:"$345",pn:345,when:"4.0+ only",why:"For advanced players.",src:"https://vandermeertennis.com/adult-tennis-clinics-weekend-clinics/",st:"ok",ev:[["2027-04-30","2027-05-02"],["2027-10-22","2027-10-24"]]},
+{id:"newk",cmp:{pk:["3 days with room and meals",465,null,2,1],lod:"yes",len:["wknd","week"],yr:1},dy:"wd we",reg:"https://newcombe.campmanagement.com/p/request_for_info.php?action=enroll",regT:"Enroll online",r:"us",n:"Tennis weekend or week, all-inclusive",o:"John Newcombe Tennis Ranch",where:"325 Mission Valley Rd, New Braunfels, TX",c:[29.72479,-98.19431],type:"Resort camp",lv:[1,4.5],allLv:1,len:"3 days (3 clinics) or 6 days (9 clinics)",ppl:"About $155–$195 per day with room and meals",size:"4 guests per pro",price:"3 days $465–$585; 6 days $1,145–$1,415 (shared room)",pn:465,when:"Year-round. 2-for-1 Nov–Feb",why:"Cheapest camp here that includes lodging and meals.",src:"https://newktennis.com/adult-tennis/",st:"ok",ev:[["2026-12-08","2027-02-28","Newcombe Ranch 2-for-1 season"]]},
+{id:"nike-acton",cmp:{pk:["2-day weekend",609,9,1,0],lod:"no",len:["wknd"]},dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-acton-racquet-club",regT:"Register on US Sports Camps",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, Acton Racquet Club",where:"10 Granite Rd, Acton, MA",c:[42.51341,-71.41521],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"2 days, 9 court hours",ppl:"About $68 per court hour",size:NL,price:"$609",pn:609,when:"Sat 12–5pm, Sun 12–4pm. Almost full",why:"Indoor winter weekend grouped by level.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-acton-racquet-club",st:"ok",ev:[["2026-12-12","2026-12-13"]]},
+{id:"nike-lq",cmp:{pk:["3-day weekend",1025,11,2,0],lod:"opt",len:["wknd"]},dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-laquinta-resort",regT:"Register on US Sports Camps",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, La Quinta Resort",where:"49499 Eisenhower Dr, La Quinta, CA",c:[33.68768,-116.31113],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"3 days, about 11 court hours",ppl:"About $93 per court hour",size:NL,price:"$1,025 (tuition only)",pn:1025,when:"Discounted resort rooms available",why:"Winter sun trip, pricier.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-laquinta-resort",st:"ok",ev:[["2026-12-11","2026-12-13"],["2027-01-22","2027-01-24"],["2027-02-19","2027-02-21"],["2027-03-12","2027-03-14"],["2027-04-30","2027-05-02"]]},
 {id:"nike-kzoo",cmp:{lod:"?",len:["wknd"]},dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-at-kalamazoo-college",regT:"Join priority list",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, Kalamazoo College",where:"1200 Academy St, Kalamazoo, MI",c:[42.29004,-85.59815],gm:[166,"2 hr 49 min",null,null,null],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"3 days, about 13 court hours",ppl:"Not posted",size:NL,price:"Not posted yet",pn:null,when:"Groups: 2.0 and below, about 3.0, 3.5+. 2027 dates coming",why:"Closest Nike adult camp to Northwestern.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-at-kalamazoo-college",st:"tba"},
 {id:"nike-sea",cmp:{lod:"?",len:["wknd"]},dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-sea-colony-beach-resort",regT:"Join priority list",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, Sea Colony Beach Resort",where:"39539 Racquet Ln, Bethany Beach, DE",c:[38.52804,-75.06507],type:"Weekend camp",lv:[1,4.5],allLv:1,len:"3 days, 8 court hours",ppl:"Not posted",size:NL,price:"Not posted yet",pn:null,when:"Beginner group is 3.0 and below. 2027 dates coming",why:"Beach weekend within driving distance of North Jersey.",src:"https://www.ussportscamps.com/tennis/nike/nike-adult-tennis-camp-sea-colony-beach-resort",st:"tba"},
 {id:"nike-rv",cmp:{lod:"?",len:["wknd"]},dy:"we",reg:"https://www.ussportscamps.com/tennis/nike/adult-river-valley-club",regT:"Join priority list",r:"us",n:"Nike Adult Tennis Camp",o:"US Sports Camps, River Valley Club",where:"33 Morgan Dr, Lebanon, NH",c:[43.67762,-72.26092],type:"Weekend camp",lv:[1,3.5],len:"3 days, about 8 court hours",ppl:"Not posted",size:NL,price:"Not posted yet",pn:null,when:"Beginner and Intermediate only, indoor",why:"Built for players at your stage.",src:"https://www.ussportscamps.com/tennis/nike/adult-river-valley-club",st:"tba"},
-{id:"stratton",cmp:{lod:"opt",len:["day","wknd"]},dy:"wd we",reg:"https://www.stratton.com/things-to-do/activities/cliff-drysdale-tennis-center/adult-tennis-camps",regT:"Book on Stratton.com",r:"us",n:"One Day Camp and Doubles Boot Camp",o:"Cliff Drysdale Tennis, Stratton Mountain",where:"Stratton Mountain, VT",c:[43.11342,-72.90814],type:"Day or weekend camp",lv:[1,4.5],allLv:1,len:"1 day: 3-hr clinic plus 90-min private",ppl:"$200–$220 per day",size:NL,price:"$200 midweek, $220 weekend",pn:200,when:"Summer. Doubles Boot Camps with 2 nights lodging Jun–Oct",why:"Affordable way to try a camp, private lesson included.",src:"https://www.stratton.com/things-to-do/activities/cliff-drysdale-tennis-center/adult-tennis-camps",st:"tba"},
-{id:"saddlebrook",cmp:{lod:"opt",len:["day","week"],yr:1},r:"us",reg:"https://www.jotform.com/app/261383080019149",regT:"Request dates on Saddlebrook's form",n:"Hopman adult tennis program, by the day",o:"Saddlebrook Resort, Hopman Tennis Academy",where:"5700 Saddlebrook Way, Wesley Chapel, FL",c:[28.2205,-82.3456],type:"Resort camp",lv:[1,5],allLv:1,len:"Full day (5 hours) or half day; add as many days as you like",ppl:"About $60 per court hour (full day)",size:"4 players per pro",price:"$300 full day, $225 half day per adult. Room packages (Stay and Play) cost extra",pn:225,when:"Year-round, booked ahead; busy in peak season. Grouped by NTRP. Seasonal rates: 813-907-4200",why:"Train by the day at a well-known Tampa-area academy, grouped by NTRP rating.",src:"https://www.saddlebrook.com/tennis/adult-program/",st:"ok"},
-{id:"img-adult",cmp:{lod:"opt",len:["day","week"],yr:1},r:"us",dy:"wd",reg:"https://www.imgacademy.com/adult-camps/adult-tennis-camp",regT:"Book on IMG Academy",n:"Adult tennis camp, 1, 3 or 5 days",o:"IMG Academy",where:"5500 34th St W, Bradenton, FL",c:[27.4355,-82.6029],type:"Academy camp",lv:[1,5],allLv:1,len:"1, 3 or 5 days, Monday to Friday: two tennis sessions, lunch and a mental or nutrition session each day",ppl:"About $299 a day (tennis only)",size:"Small groups (ratio not published)",price:"Tennis only: 1 day $299, 3 days $1,229, 5 days $1,599. With a room at the Legacy Hotel: $839, $2,309, $3,219 (average prices)",pn:299,when:"Weekdays year-round. Levels aren't listed; drills move from fed balls to live points",why:"Train where pros trained, with a 1-day option if you're already in Florida.",src:"https://www.imgacademy.com/adult-camps/adult-tennis-camp",st:"ok"},
-{id:"neth",cmp:{lod:"no",len:["wknd","week"]},r:"us",reg:"https://netennisholidays.com/schedule-registration/",regT:"Register with New England Tennis Holidays",n:"Adult tennis camp, 2 to 5 days on red clay",o:"New England Tennis Holidays",where:"Waterville Valley, NH",c:[43.9506,-71.5004],type:"Resort camp",lv:[1,5],allLv:1,len:"2 to 5 days, 5 hours of tennis a day with lunch",ppl:"About $40–$45 per court hour",size:"4 players per pro",price:"2 days $445, 3 days $615, 4 days $795, 5 days $995. $200 deposit. Lodging booked separately at partner rates",pn:445,when:"Outdoor season Memorial Day to Columbus Day in the White Mountains. 2027 clinic days are being posted",why:"Good value for 5 hours a day, with mountain views and 18 red-clay courts.",src:"https://netennisholidays.com/",st:"ok",ev:[["2027-05-31","2027-10-11","Outdoor camp season"]]},
-{id:"totaltennis",cmp:{lod:"yes",len:["wknd","week"],yr:1},r:"us",dy:"we",n:"Weekend tennis camp with room and meals",o:"Total Tennis",where:"1811 Old Kings Hwy, Saugerties, NY",c:[42.0936,-73.9876],type:"Resort camp",lv:[1,5],allLv:1,len:"Friday evening to Sunday: 7 hours of group lessons plus a 30-minute private lesson",ppl:"About $750 a weekend with room and meals",size:"4 players per court",price:"$750 per person in a shared room, meals included (Dec 2026 group weekend); single room +$150; tax and tips extra",pn:750,when:"Weekends year-round; outdoor courts mid-May to mid-October. Book by phone 1-800-221-6496 ($300 deposit)",why:"An all-inclusive tennis weekend 2.5 hours from New York City.",src:"https://metrotennisgroup.com/event-6817833",st:"ok"},
+{id:"stratton",cmp:{pk:["1-day camp",200,4.5,1,0],lod:"opt",len:["day","wknd"]},dy:"wd we",reg:"https://www.stratton.com/things-to-do/activities/cliff-drysdale-tennis-center/adult-tennis-camps",regT:"Book on Stratton.com",r:"us",n:"One Day Camp and Doubles Boot Camp",o:"Cliff Drysdale Tennis, Stratton Mountain",where:"Stratton Mountain, VT",c:[43.11342,-72.90814],type:"Day or weekend camp",lv:[1,4.5],allLv:1,len:"1 day: 3-hr clinic plus 90-min private",ppl:"$200–$220 per day",size:NL,price:"$200 midweek, $220 weekend",pn:200,when:"Summer. Doubles Boot Camps with 2 nights lodging Jun–Oct",why:"Affordable way to try a camp, private lesson included.",src:"https://www.stratton.com/things-to-do/activities/cliff-drysdale-tennis-center/adult-tennis-camps",st:"tba"},
+{id:"saddlebrook",cmp:{pk:["1 full day",300,5,1,0],lod:"opt",len:["day","week"],yr:1},r:"us",reg:"https://www.jotform.com/app/261383080019149",regT:"Request dates on Saddlebrook's form",n:"Hopman adult tennis program, by the day",o:"Saddlebrook Resort, Hopman Tennis Academy",where:"5700 Saddlebrook Way, Wesley Chapel, FL",c:[28.2205,-82.3456],type:"Resort camp",lv:[1,5],allLv:1,len:"Full day (5 hours) or half day; add as many days as you like",ppl:"About $60 per court hour (full day)",size:"4 players per pro",price:"$300 full day, $225 half day per adult. Room packages (Stay and Play) cost extra",pn:225,when:"Year-round, booked ahead; busy in peak season. Grouped by NTRP. Seasonal rates: 813-907-4200",why:"Train by the day at a well-known Tampa-area academy, grouped by NTRP rating.",src:"https://www.saddlebrook.com/tennis/adult-program/",st:"ok"},
+{id:"img-adult",cmp:{pk:["1 day with a hotel room",839,null,1,1],lod:"opt",len:["day","week"],yr:1},r:"us",dy:"wd",reg:"https://www.imgacademy.com/adult-camps/adult-tennis-camp",regT:"Book on IMG Academy",n:"Adult tennis camp, 1, 3 or 5 days",o:"IMG Academy",where:"5500 34th St W, Bradenton, FL",c:[27.4355,-82.6029],type:"Academy camp",lv:[1,5],allLv:1,len:"1, 3 or 5 days, Monday to Friday: two tennis sessions, lunch and a mental or nutrition session each day",ppl:"About $299 a day (tennis only)",size:"Small groups (ratio not published)",price:"Tennis only: 1 day $299, 3 days $1,229, 5 days $1,599. With a room at the Legacy Hotel: $839, $2,309, $3,219 (average prices)",pn:299,when:"Weekdays year-round. Levels aren't listed; drills move from fed balls to live points",why:"Train where pros trained, with a 1-day option if you're already in Florida.",src:"https://www.imgacademy.com/adult-camps/adult-tennis-camp",st:"ok"},
+{id:"neth",cmp:{pk:["2-day camp",445,10,1,0],lod:"no",len:["wknd","week"]},r:"us",reg:"https://netennisholidays.com/schedule-registration/",regT:"Register with New England Tennis Holidays",n:"Adult tennis camp, 2 to 5 days on red clay",o:"New England Tennis Holidays",where:"Waterville Valley, NH",c:[43.9506,-71.5004],type:"Resort camp",lv:[1,5],allLv:1,len:"2 to 5 days, 5 hours of tennis a day with lunch",ppl:"About $40–$45 per court hour",size:"4 players per pro",price:"2 days $445, 3 days $615, 4 days $795, 5 days $995. $200 deposit. Lodging booked separately at partner rates",pn:445,when:"Outdoor season Memorial Day to Columbus Day in the White Mountains. 2027 clinic days are being posted",why:"Good value for 5 hours a day, with mountain views and 18 red-clay courts.",src:"https://netennisholidays.com/",st:"ok",ev:[["2027-05-31","2027-10-11","Outdoor camp season"]]},
+{id:"totaltennis",cmp:{pk:["weekend with room and meals",750,7.5,2,1],lod:"yes",len:["wknd","week"],yr:1},r:"us",dy:"we",n:"Weekend tennis camp with room and meals",o:"Total Tennis",where:"1811 Old Kings Hwy, Saugerties, NY",c:[42.0936,-73.9876],type:"Resort camp",lv:[1,5],allLv:1,len:"Friday evening to Sunday: 7 hours of group lessons plus a 30-minute private lesson",ppl:"About $750 a weekend with room and meals",size:"4 players per court",price:"$750 per person in a shared room, meals included (Dec 2026 group weekend); single room +$150; tax and tips extra",pn:750,when:"Weekends year-round; outdoor courts mid-May to mid-October. Book by phone 1-800-221-6496 ($300 deposit)",why:"An all-inclusive tennis weekend 2.5 hours from New York City.",src:"https://metrotennisgroup.com/event-6817833",st:"ok"},
 ];
 const BASES=[["nu","Northwestern campus, Evanston",42.05051,-87.67925],["wny","West New York, NJ",40.7857,-74.0094],["mid","Midtown Manhattan",40.7549,-73.984],["lic","Long Island City, Queens",40.7447,-73.9485],["fh","Forest Hills, Queens",40.7181,-73.8448],["bk","Downtown Brooklyn",40.6928,-73.9903],["phl","Philadelphia, Center City",39.9526,-75.1652],["sf","San Francisco, downtown",37.7880,-122.4075],["evd","Downtown Evanston",42.0464,-87.6814],["loop","Chicago Loop",41.8818,-87.6298],["edge","Edgewater, NJ",40.8270,-73.9757],["fl","Fort Lee, NJ",40.8509,-73.9701],["hob","Hoboken, NJ",40.7440,-74.0324],["jc","Jersey City, NJ",40.7178,-74.0431],["hack","Hackensack, NJ",40.8859,-74.0435],["par","Paramus, NJ",40.9445,-74.0754],["ridge","Ridgewood, NJ",40.9793,-74.1165],["mont","Montclair, NJ",40.8259,-74.2090],["morr","Morristown, NJ",40.7968,-74.4815]];
 const LV={beg:{v:1.75,t:"Beginner"},ab:{v:2.75,t:"Advanced beginner"},int:{v:3.25,t:"Intermediate"},adv:{v:4.25,t:"Advanced"},any:{v:null,t:"All levels"}};
@@ -716,6 +839,50 @@ const ld=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{if(k!=="cb.consent"&&localStorage.getItem("cb.consent")==='"none"')return;localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const PP={"superduper-jc":60,"asphalt-bpc":64,"liahan":69,"adv-rirc":45,"adv-mprc":79,"court16-lic":52,"court16-bk":56,"court16-fidi":56,"usta-ntc":66,"prospect-park":35,"mccarren":110,"protennislesson":40,"cptc":105,"tiger":43,"wilmette":47,"penn":70,"legacy":50,"court16-phl":45,"spta":30,"jphilip":65,"goldman":44,"ymca-sf":null,"julio":110,"pttdh":65,"pyc-chi":69,"nu-rec":32,"glenview":32,"totl":32,"lsf":38,"usta-chi":15,"skokie":3,"maywood":65,"infinite":67,"tprime":61,"knoll":35,"strand":41,"crestmont":52,"tiger":43,"firstserve":40,"hoboken":95,"vdm":108,"vdm-adv":115,"newk":155,"nike-acton":305,"nike-lq":342,"stratton":200};
+// NW = club news and deals, checked on each club's own site (NWCK). k: "deal" | "news"; t: short text; u: show until (YYYY-MM-DD);
+// pc: price per class with the deal (folds into price per hour; m = class minutes if it differs from the usual class); s: source. Daily refresh keeps this current.
+const NWCK="Dec 16, 2026";
+const NW={
+"superduper-jc":[{k:"news",t:"Winter session Jan 3 – Mar 29. Spring sign-up opens late February",s:"https://newjersey.superdupertennis.com/nj-jersey-city/adult-group-lessons-kkw2w-28pkw-8485w"},{k:"deal",t:"10% off when you take 2 classes a week (email Coach Leo for the code)",pc:54,m:60,s:"https://newjersey.superdupertennis.com/nj-jersey-city/adult-group-lessons-kkw2w-28pkw-8485w"}],
+"liahan":[{k:"deal",t:"30% off all class packs: 10 group-of-4 classes $691.60 ($69 each, normally $119). Trial class $67.50",pc:69.16,s:"https://liahantennisnyc.com/adult-programs/"}],
+"court16-lic":[{k:"deal",t:"Class packs: 10 for $520 ($52 each vs $65). Free trial class",pc:52,s:"https://www.court16.com/adult-tennis-classes"}],
+"court16-bk":[{k:"deal",t:"Class packs: 10 for $560 ($56 each vs $69). Free trial class",pc:56,s:"https://www.court16.com/adult-tennis-classes"}],
+"court16-fidi":[{k:"deal",t:"Class packs: 10 for $560 ($56 each vs $69). Free trial class",pc:56,s:"https://www.court16.com/adult-tennis-classes"}],
+"court16-phl":[{k:"deal",t:"Class packs: 10 for $410 ($41 each vs $45). Free trial class",pc:41,s:"https://www.court16.com/adult-tennis-classes"}],
+"prospect-park":[{k:"deal",t:"5 adult classes for $340 ($68 each vs $72); use them by May 2",pc:68,s:"https://www.prospectpark.org/visit-the-park/places-to-go/tennis-center/adult-group-classes/"},{k:"news",t:"Indoor season runs to May 2, 2027. Sign-up opens a week before each class",s:"https://www.prospectpark.org/visit-the-park/places-to-go/tennis-center/adult-group-classes/"}],
+"caryleeds":[{k:"deal",t:"10-class packs: Adv. Beginner $500 ($50 vs $60), Intermediate $750 ($75 vs $85); good for a year. Tennis Now: sign up with a friend, $20 off each",pc:50,s:"https://www.nyjtl.org/caryleeds/programs/adults/"}],
+"usta-ntc":[{k:"news",t:"Winter programs run Jan 12 – Apr 18, 2027",s:"https://ntc.usta.com/tennis-programs-and-camps/adult-programs"}],
+"nu-rec":[{k:"news",t:"Winter session Jan 3 – Mar 12. Sign-up is open; no refunds after Jan 3",u:"2027-01-03",s:"https://nutennis.com/tennis-programs/adult/"}],
+"wilmette":[{k:"news",t:"Winter sign-up open to non-residents since Dec 15",u:"2027-01-10",s:"https://ilwilmetteweb.myvscloud.com/webtrac/web/search.html?module=AR&type=TENNIS&display=Detail"}],
+"glenview":[{k:"news",t:"No classes Dec 21 – Jan 3. Holiday drills Dec 21–30, $49.50 a class",u:"2026-12-30",s:"https://glenviewparks.org/wp-content/uploads/2026/10/GTC-2026-2027-Winter-Adult-Schedule-Fees-V2.pdf"},{k:"deal",t:"Non-prime times about 15% off: 12 × 1 hr from $336 member, $437 non-resident",pc:28,m:60,s:"https://glenviewparks.org/wp-content/uploads/2026/10/GTC-2026-2027-Winter-Adult-Schedule-Fees-V2.pdf"}],
+"totl":[{k:"news",t:"Session 9 sign-up is open (4-week sessions)",s:"https://tennisonthelake.com/indoor-tennis"}],
+"maywood":[{k:"news",t:"Fall ends Dec 23. Holiday clinics Dec 27–31. Winter runs Jan 3 – Apr 18",u:"2027-01-10",s:"https://www.maywoodracquetsclub.com/adult-programs"},{k:"deal",t:"10-pack $585 ($58.50 a clinic vs $65). Full winter series $829 for 15 (about $55 each)",pc:55.27,s:"https://www.maywoodracquetsclub.com/adult-programs"}],
+"infinite":[{k:"news",t:"Winter sign-up closes Dec 26. Session Jan 4 – Apr 11, 14 weeks, no breaks",u:"2026-12-26",s:"https://infinitefuturetennis.com/adult-programs/adult-winter/"}],
+"tprime":[{k:"news",t:"No classes posted after Fri Dec 18; looks off for winter. Summer camp 2027 announced",s:"https://tennis-prime.com/pages/adult-tennis-lessons"}],
+"knoll":[{k:"news",t:"Winter clinics start Jan 2–7; some spots left. Register in person at the club",u:"2027-01-07",s:"https://www.knolltennis.com/"}],
+"strand":[{k:"news",t:"Winter season starts Dec 22 (to Mar 29). Registration open",u:"2027-01-05",s:"https://strandtc.com/adult-tennis-clinics"},{k:"deal",t:"Season rate $41 a class vs $63 pay as you go. 10-class Freedom Pass $570, any class, never expires",pc:41,m:60,s:"https://strandtc.com/adult-tennis-clinics"}],
+"crestmont":[{k:"news",t:"Winter registration open; clinics start Jan 4–8. Cardio drop-ins $25 if not sold out",u:"2027-01-08",s:"https://crestmontindoortennis.com/adult-program/"}],
+"centercourt":[{k:"news",t:"Winter session Jan 4 – Mar 26. Trial class: email the club",s:"https://centercourtacademy.com/sports/adult-tennis/"}],
+"firstserve":[{k:"news",t:"Session 2 runs Jan 25 – Mar 28 (10 classes)",s:"https://www.firstservetennisnj.com/winter-2026-2027"}],
+"goldman":[{k:"news",t:"Winter 8-week session starts Jan 4–10. Sign-up open since Oct 27",u:"2027-01-10",s:"https://www.lifetimeactivities.com/wp-content/uploads/SF-WINTER-2027-ADULT-TENNIS-16.pdf"}],
+"julio":[{k:"deal",t:"Holiday lesson packs to Dec 31: 10 for $950 (was $1,000), 20 for $1,800 (was $1,900)",u:"2026-12-31",pc:95,m:60,s:"https://www.juliostennisacademy.com/"}],
+"newk":[{k:"deal",t:"2-for-1 packages Nov – Feb: 3 days $465–$520, 6 days $1,145–$1,315 per person",u:"2027-02-28",s:"https://newktennis.com/adult-tennis/"}],
+"vdm":[{k:"news",t:"2027 dates posted. Next weekend clinic Jan 1–3; weeklong Feb 22–26 ($450)",s:"https://vandermeertennis.com/adult-tennis-clinics-weekend-clinics/"}],
+"img-adult":[{k:"deal",t:"Returning campers: $250 off 5 days, $100 off 3 days, plus 10% off the Legacy Hotel",s:"https://www.imgacademy.com/adult-camps/adult-tennis-camp"}],
+"neth":[{k:"news",t:"2027 clinic dates not posted yet. Season runs Memorial Day to Columbus Day",s:"https://netennisholidays.com/schedule-registration/"}]
+};
+const nwLive=p=>(NW[p.id]||[]).filter(x=>!x.u||ld(x.u)>=TODAY);
+function nwHr(p,x){if(x.pc==null)return null;if(/per (court )?hour|\/\s*hr\b|an hour/i.test(p.ppl||""))return x.pc;const m=x.m||lessonMin(p);return m?x.pc*60/m:null}
+function dealHr(p){const a=nwLive(p).filter(x=>x.k==="deal").map(x=>nwHr(p,x)).filter(v=>v!=null);return a.length?Math.min(...a):null}
+const nwDl=x=>x.u&&x.k==="deal"?" <small>until "+fd(ld(x.u))+"</small>":"";
+function nwLine(p){const L=nwLive(p);if(!L.length)return"";const d=L.find(x=>x.k==="deal"),n=L.find(x=>x.k==="news");
+ return`<ul class="nwl">${[n,d].filter(Boolean).map(x=>{const h=x.k==="deal"?nwHr(p,x):null;return`<li class="nw-${x.k}"><span class="nwk">${x.k==="deal"?"Deal":"News"}</span><span>${esc(x.t)}${h!=null&&!isTrip(p)?` <b class="nwh">≈ $${Math.round(h)}/hr</b>`:""}${nwDl(x)}</span></li>`}).join("")}</ul>`}
+// One-line strip above a list; opens to every news item and deal for the clubs shown.
+function nwStrip(ps,lab){const it=[];for(const p of ps)for(const x of nwLive(p))it.push({p,x});if(!it.length)return"";
+ const key=o=>(o.x.u?ld(o.x.u).getTime():9e15)+(o.x.k==="deal"?0:1);it.sort((a,b)=>key(a)-key(b));
+ const nm=p=>SH[p.id]||p.o.split(/[,(]/)[0],nd=it.filter(o=>o.x.k==="deal").length,top=it[0];
+ return`<details class="nws"><summary><span class="nwsh">${esc(lab||"Club news")}</span><span class="nwst"><b>${esc(nm(top.p))}:</b> ${esc(top.x.t.split(/[.;]/)[0])}</span><span class="nwsc">${it.length} update${it.length===1?"":"s"}${nd?", "+nd+" deal"+(nd===1?"":"s"):""}</span></summary>
+<ul>${it.map(({p,x})=>{const h=x.k==="deal"&&!isTrip(p)?nwHr(p,x):null;return`<li class="nw-${x.k}"><span class="nwk">${x.k==="deal"?"Deal":"News"}</span><span><b>${esc(nm(p))}</b> ${esc(x.t)}${h!=null?` <b class="nwh">≈ $${Math.round(h)}/hr</b>`:""}${nwDl(x)} <a href="${esc(x.s||p.src)}" target="_blank" rel="noopener">Source ↗</a></span></li>`}).join("")}</ul><p class="note">Checked on each club's own site, ${NWCK}. Updated daily.</p></details>`}
 const WK={
 "ymca-sf":{x:[["ab","0","15:00",60,"Cardio tennis 2.5–3.0 (members or $20 drop-in)"],["int","2345","12:00",60,"Cardio tennis 3.0–3.5 (members or $20 drop-in)"],["adv","2345","13:00",60,"Cardio tennis 3.5–4.0 (members or $20 drop-in)"],["adv","4","18:30",60,"Cardio tennis 3.5–4.0 (members or $20 drop-in)"]]},
 "superduper-jc":{f:"2027-01-03",t:"2027-03-29",x:[["beg","1","07:00",60,"Beginner @ Brunswick"],["ab","1","08:00",60,"Advanced Beginner @ Brunswick"],["int","1","09:00",60,"Intermediate @ Brunswick"],["int","2","07:00",60,"Intermediate @ Brunswick"],["beg int","2","08:00",60,"Beginner or Intermediate @ Brunswick (site lists both)"],["ab","2","09:00",60,"Advanced Beginner @ Brunswick"],["beg","3","16:00",60,"Beginner @ 413 Summit"],["ab","3","17:00",60,"Advanced Beginner @ 413 Summit"],["int","3","18:00",60,"Intermediate @ 413 Summit"],["beg","5","08:00",60,"Beginner @ Brunswick"],["ab","5","09:00",60,"Advanced Beginner @ Brunswick"],["beg","5","16:00",60,"Beginner @ 413 Summit"],["beg","5","17:00",60,"Beginner @ 413 Summit"],["ab","5","18:00",60,"Advanced Beginner @ 413 Summit"],["int","0","07:00",60,"Intermediate @ Brunswick"],["ab","0","08:00",60,"Advanced Beginner @ Brunswick"]]},
@@ -833,12 +1000,15 @@ const WK={
 "crestmont":{ck:"2026-12-09",ds:"op",f:"2027-01-03",t:"2027-04-11",x:[["beg","4","18:00",90,"Beginner"],["beg","5","12:00",90,"Beginner"],["int","0","10:30",90,"Intermediate ladies (waitlist)"],["int","2","10:30",90,"Intermediate ladies (waitlist)"],["int","3","13:30",90,"Intermediate ladies (waitlist)"],["int","5","10:30",90,"Intermediate ladies (waitlist)"],["int","0","08:00",90,"Intermediate men (waitlist)"],["int","3","19:00",90,"Intermediate men (waitlist)"],["int","4","20:30",90,"Intermediate men"],["int adv","1","12:30",90,"Int./Advanced ladies"],["int adv","3","19:00",90,"Int./Advanced ladies (waitlist)"],["int adv","5","12:00",90,"Int./Advanced ladies (waitlist)"],["int adv","0","08:00",90,"Int./Advanced men (waitlist)"],["int adv","4","19:00",90,"Int./Advanced men (waitlist)"],["ab int","0","09:30",60,"Cardio Tennis (waitlist)"],["ab int","1","08:00",60,"Cardio Tennis"],["ab int","2","09:30",60,"Cardio Tennis"],["ab int","2","19:00",60,"Cardio Tennis"],["ab int","3","09:00",60,"Cardio Tennis (waitlist)"],["ab int","3","10:00",60,"Cardio Tennis (waitlist)"]]}
 };
 const SH={"superduper-jc":"Super Duper NJ","asphalt-bpc":"Asphalt Green BPC","liahan":"Liahan Tennis","adv-rirc":"Roosevelt Island RC","adv-mprc":"Manhattan Plaza RC","court16-lic":"Court 16 LIC","court16-bk":"Court 16 Brooklyn","court16-fidi":"Court 16 FiDi","usta-ntc":"USTA National Tennis Center","sutton-east":"Sutton East / Vanderbilt","prospect-park":"Prospect Park TC","mccarren":"McCarren TC","protennislesson":"Protennislesson","cptc":"Central Park TC","sportime-ri":"SPORTIME Randall's","stadium":"Stadium Tennis","caryleeds":"Cary Leeds","commonpoint":"Commonpoint Queens","tiger":"Tiger Tennis","rb-tennis":"RB Tennis","penn":"Penn Tennis Center","goldman":"Goldman Tennis Center","nu-rec":"Northwestern Tennis","glenview":"Glenview Tennis Club","maywood":"Maywood Racquets","infinite":"Infinite Future","tprime":"Tennis Prime","knoll":"The Knoll","crestmont":"Crestmont","vdm":"Van der Meer","vdm-adv":"Van der Meer","newk":"Newcombe Ranch","firstserve":"First Serve","strand":"Strand"};
+const SORTS=[["best","Best match"],["dist","Nearest"],["price","Lowest price per hour"],["soon","Soonest class"],["open","Most open spots"],["rate","Top rated"]];
+const WTL=[["lv","Level fit","has classes at your level"],["di","Distance","closer to your home base"],["pr","Price","lower price per hour"],["dy","Your days","more class times on the days you picked"],["rv","Reviews","higher star ratings"]],WT0={lv:3,di:2,pr:2,dy:1,rv:1},WTN=["Off","Low","Medium","High"];
+function okWt(v){const o={...WT0};if(v&&typeof v==="object")for(const k in WT0)if([0,1,2,3].includes(v[k]))o[k]=v[k];return o}
 const okDys=v=>["any","wd","we"].includes(v)||/^[0-6](,[0-6]){0,6}$/.test(v||"");
-const S={kw:"",tb:ls.get("cb.tb",[]),ty:ls.get("cb.ty",[]),sn:ls.get("cb.sn",[]),pmax:ls.get("cb.pmax","0"),unk:ls.get("cb.unk2",true),lvl:ls.get("cb.lvl","ab"),sort:ls.get("cb.sort","dist"),maxd:ls.get("cb.maxd2","25"),dys:ls.get("cb.dys","any"),cv:ls.get("cb.cv","all"),booked:new Set(ls.get("cb.booked",[])),alerts:new Set(ls.get("cb.alerts",[])),emailAlerts:ls.get("cb.emAl",true),saved:new Set(ls.get("cb.saved",[])),base:ls.get("cb.base",{k:"nu",name:BASES[0][1],lat:BASES[0][2],lon:BASES[0][3]})};
-if(!okLvS(S.lvl))S.lvl="ab";if(!okDys(S.dys))S.dys="any";if(!["all","sb","b"].includes(S.cv))S.cv="all";
+const S={kw:"",tb:ls.get("cb.tb",[]),ty:ls.get("cb.ty",[]),sn:ls.get("cb.sn",[]),pmax:ls.get("cb.pmax","0"),unk:ls.get("cb.unk2",true),hf:ls.get("cb.hf",false),lvl:ls.get("cb.lvl","ab"),sort:ls.get("cb.sort2","best"),wt:okWt(ls.get("cb.wt",null)),maxd:ls.get("cb.maxd2","25"),dys:ls.get("cb.dys","any"),cv:ls.get("cb.cv","all"),booked:new Set(ls.get("cb.booked",[])),alerts:new Set(ls.get("cb.alerts",[])),emailAlerts:ls.get("cb.emAl",true),saved:new Set(ls.get("cb.saved",[])),fw:ls.get("cb.fw",[]),fwOn:ls.get("cb.fwOn",false),px:ls.get("cb.px",{}),bkSince:ls.get("cb.bkSince",{}),cmp:ls.get("cb.cmp",[]),goal:ls.get("cb.goal",null),base:ls.get("cb.base",{k:"nu",name:BASES[0][1],lat:BASES[0][2],lon:BASES[0][3]})};
+if(!okLvS(S.lvl))S.lvl="ab";if(S.sort==="fit"||!SORTS.some(x=>x[0]===S.sort))S.sort="best";if(!okDys(S.dys))S.dys="any";if(!["all","sb","b"].includes(S.cv))S.cv="all";
 let dbRef=null,writing=Promise.resolve();
-function persist(){ls.set("cb.tb",S.tb);ls.set("cb.ty",S.ty);ls.set("cb.sn",S.sn);ls.set("cb.pmax",S.pmax);ls.set("cb.unk2",S.unk);ls.set("cb.lvl",S.lvl);ls.set("cb.sort",S.sort);ls.set("cb.maxd2",S.maxd);ls.set("cb.dys",S.dys);ls.set("cb.cv",S.cv);ls.set("cb.booked",[...S.booked]);ls.set("cb.alerts",[...S.alerts]);ls.set("cb.saved",[...S.saved]);ls.set("cb.base",S.base);
- if(dbRef){const d={lvl:S.lvl,sort:S.sort,maxd:S.maxd,dys:S.dys,cv:S.cv,booked:[...S.booked],alerts:[...S.alerts],saved:[...S.saved],base:S.base};writing=writing.then(()=>dbRef.set(d)).catch(()=>{})}}
+function persist(){ls.set("cb.tb",S.tb);ls.set("cb.ty",S.ty);ls.set("cb.sn",S.sn);ls.set("cb.pmax",S.pmax);ls.set("cb.unk2",S.unk);ls.set("cb.hf",S.hf);ls.set("cb.lvl",S.lvl);ls.set("cb.sort2",S.sort);ls.set("cb.wt",S.wt);ls.set("cb.maxd2",S.maxd);ls.set("cb.dys",S.dys);ls.set("cb.cv",S.cv);ls.set("cb.booked",[...S.booked]);ls.set("cb.alerts",[...S.alerts]);ls.set("cb.saved",[...S.saved]);ls.set("cb.base",S.base);ls.set("cb.fw",S.fw);ls.set("cb.fwOn",S.fwOn);ls.set("cb.px",S.px);ls.set("cb.bkSince",S.bkSince);ls.set("cb.cmp",S.cmp);ls.set("cb.goal",S.goal||null);
+ if(dbRef){const d={lvl:S.lvl,sort:S.sort,wt:S.wt,maxd:S.maxd,dys:S.dys,cv:S.cv,booked:[...S.booked],alerts:[...S.alerts],saved:[...S.saved],base:{...S.base,pf:{goal:S.goal||null,fw:S.fw,fwOn:S.fwOn,ty:S.ty,pmax:S.pmax,wt:S.wt,g:ls.get("cb.gDone",null)}}};writing=writing.then(()=>dbRef.set(d)).catch(()=>{})}}
 function hav(a,b,c,d){const r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b),h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*3958.8*Math.asin(Math.sqrt(h))}
 const mins=t=>{if(!t)return Infinity;const h=/(\d+)\s*h/.exec(t),m=/(\d+)\s*min/.exec(t),m2=/h\s*(\d+)m/.exec(t);return(h?+h[1]*60:0)+(m?+m[1]:m2?+m2[1]:0)};
 function trip(p){if(!p.c)return null;const B=S.base;
@@ -869,22 +1039,30 @@ function nextTxt(p){const e=nextEv(p);if(!e)return"";const t=e.t.toLowerCase();
  return(p.ev.length>1&&!e.t?"Next date: ":"Starts ")+fd(e.s)+(e.en>e.s?"–"+fd(e.en):"")}
 function tripHtml(p){const t=trip(p);if(!t)return"";
  return`<div class="trip"><span class="mi">${fmtMi(t.mi)} mi</span><span class="go">Suggested: ${esc(t.go)}</span>${t.modes.map(m=>`<span class="nw">${m[0]} ${esc(m[1])}</span>`).join("")}<a href="${esc(dirUrl(p))}" target="_blank" rel="noopener">Directions</a><small>${t.exact==="nu"?"Google Maps routes from Northwestern campus, checked Dec 7, 2026 in the evening":t.exact==="wny"?"Google Maps routes from West New York, NJ, checked Dec 7, 2026 late evening. Transit times vary by time of day":"Estimated road distance from "+esc(S.base.name||"your location")+". Tap Directions for exact Google Maps times"}</small></div>`}
+const gRevUrl=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((SH[p.id]||p.o)+", "+(p.where||""));
+function rvTag(p){const a=(RV[p.id]||{}).a,g=GRV.r[p.id];if(!a&&!g)return"";
+ return(g?`<span class="tag tag-rv gsrc" title="Google rating, ${g[1]} reviews, from Google Maps">★ ${g[0].toFixed(1)} <small>(${g[1]}) Google Maps</small></span>`:"")+(a?`<span class="tag tag-rv" title="Average of ${a[1]} Courtside member rating${a[1]===1?"":"s"}">★ ${a[0].toFixed(1)} <small>(${a[1]}) Courtside</small></span>`:"")}
+function mTag(p){const b=score(p),c=b.c,pc=x=>Math.round(x*100)+"%";return`<span class="tag tag-m" title="Level fit ${pc(c.lv)}, distance ${pc(c.di)}, price ${pc(c.pr)}, your days ${pc(c.dy)}, reviews ${pc(c.rv)}">${Math.round(b.v*100)}% match</span>`}
+const sbNow=()=>{try{return sb}catch(e){return null}};
+function rateRow(p){const m=MYR[p.id]||0;if(!sbNow())return"";
+ return`<div class="rate"><span>Your rating</span>${meNow()?[1,2,3,4,5].map(i=>`<button type="button" class="star${i<=m?" on":""}" data-rate="${p.id}|${i}" aria-label="${i} star${i>1?"s":""}" aria-pressed="${i<=m}">${i<=m?"★":"☆"}</button>`).join("")+(m?` <button type="button" class="lnk" data-rate="${p.id}|0">Clear</button>`:""):`<button type="button" class="lnk" data-acct>Sign in to rate it</button>`}</div>`}
 function card(p,open,inSheet){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),t=trip(p);
  const dwf=dwFrom(S.dys),cl=(p.cls||[]).filter(c=>(S.lvl==="any"||c[0].split(" ").some(k=>k==="any"||lvKs().some(L=>k===L||k===L+"n")))&&(!dwf.length||!txtDays(c[1]).size||dwf.some(d=>txtDays(c[1]).has(d))));
  const ok=v=>v&&!/not published|see registration|^varies|not posted/i.test(v);
  const F=[];
  if(p.mob)F.push(["Where","Comes to you"]);else if(t)F.push(["Distance",fmtMi(t.mi)+" mi, "+t.go.replace(/\s*\(.*\)/,"").toLowerCase()]);
  if(ok(p.ppl))F.push(["Price",p.ppl]);else if(ok(p.price))F.push(["Price",p.price.split(/[.;]/)[0]]);
+ if(isTrip(p)){const k=campCost(p);if(k)F.push(["All in","$"+Math.round(k.tot).toLocaleString()+" for "+k.lab+(k.room?", incl. about $"+k.room+" room":k.inc?"":", no room needed")+(k.cph?". $"+Math.round(k.cph)+" per court hour"+(k.room||k.inc?" with the room":""):"")])}
  if(ok(p.size))F.push(["Group",/^[\d–-]+$/.test(p.size)?p.size+" players":p.size]);
  if(nx)F.push(["Dates",nx]);else if(p.bw)F.push(["Booking","Opens "+p.bw.d+" days ahead"]);
  return`<article class="card cd2"><div class="chd"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>${isTrip(p)?`<p class="plc">${esc((p.where||"").split(",").slice(-2).join(",").trim())}</p>`:""}</div>
-<div class="tags"><span class="tag tag-ty">${esc(tyBadge(p))}</span>${f&&f[1]!=="Open to your level"?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}</div>
-${F.length?`<dl class="kv">${F.slice(0,4).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
+<div class="tags"><span class="tag tag-ty">${esc(tyBadge(p))}</span>${f&&f[1]!=="Open to your level"?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${rvTag(p)}${!isTrip(p)&&S.sort==="best"&&v0()==="programs"?mTag(p):""}${!isTrip(p)&&S.sort==="open"&&openCnt(p)!=null?`<span class="tag tag-op">${openCnt(p)} open in next 2 weeks</span>`:""}</div>
+${nwLine(p)}${F.length?`<dl class="kv">${F.slice(0,4).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
 <p class="why">${esc(p.why)}${p.cx?` ${esc(cxShort(p.cx))}.`:""}</p>
 ${isTrip(p)?campStrip(p):""}${inSheet?"":secs(p,cl)}<details class="more"><summary>More details</summary>
 ${p.mob?"":tripHtml(p)}
 <dl class="dd"><dt>Level</dt><dd>NTRP ${lvTxt(p)}</dd><dt>Format</dt><dd>${esc(p.type)}</dd><dt>Session</dt><dd>${esc(p.len)}</dd>${p.bw?`<dt>Booking</dt><dd>${esc(p.bw.t)}</dd>`:""}${p.cx?`<dt>Cancel</dt><dd>${esc(p.cx)}</dd>`:""}<dt>Where</dt><dd>${esc(p.where)}</dd><dt>Price</dt><dd>${esc(p.price)}</dd><dt>Notes</dt><dd>${esc(p.when)}</dd></dl>
-<p class="src">${ST[p.st]}, ${CHECKED}. <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a></p></details>
+${rateRow(p)}<p class="src">${ST[p.st]}, ${CHECKED}. <a href="${esc(p.src)}" target="_blank" rel="noopener">Source</a>${p.mob?"":` · <a href="${esc(gRevUrl(p))}" target="_blank" rel="noopener">Google reviews ↗</a>`}</p></details>
 <div class="foot">${p.reg?`<a class="reg" href="${esc(p.reg)}" target="_blank" rel="noopener">${esc(p.regT||"Register")} ↗</a>`:`<span class="src">No online sign-up. See More details.</span>`}<button class="save" type="button" data-s="${p.id}" aria-pressed="${sv}">${sv?"Saved ✓":"☆ Save"}</button></div></article>`}
 const WE=/\b(sat|sun|weekends?)\b/i,WD=/\b(mon|tue|tues|wed|thu|thur|thurs|fri|weekdays?|monday|tuesday|wednesday|thursday|friday)\b/i,WEw=/\b(saturday|sunday)\b/i;
 function lineDays(t){const e=WE.test(t)||WEw.test(t),d=WD.test(t);return(d?"wd":"")+(e?" we":"")}
@@ -923,10 +1101,31 @@ function snSet(p){return mz("s"+p.id,()=>{const s=new Set(),w=WK[p.id],soon=new 
 const PML=[["0","Any price"],["30","$30 or less"],["45","$45 or less"],["60","$60 or less"],["90","$90 or less"]];
 const kwText=p=>mz("k"+p.id,()=>[p.n,p.o,p.where,p.why,p.type,SH[p.id],(p.cls||[]).map(c=>c[1]).join(" "),R[p.r]].join(" ").toLowerCase());
 function okDay(p){const dw=dwFrom(S.dys);if(!dw.length)return true;const d=daySet(p);return d?dw.some(x=>d.has(x)):S.unk}
+
+// Fits my week: the user's free slots, "dow|am" / "dow|pm" / "dow|ev".
+const fwHas=(d,tb)=>S.fw.includes(d+"|"+tb);
+const fwOnNow=()=>S.fwOn&&S.fw.length>0;
+function fitsWeek(p){if(!fwOnNow())return true;const w=WK[p.id];
+ if(w)return w.x.some(it=>lvOk(it[0])&&[...it[1]].some(c=>fwHas(+c,tbOfH(+it[2].slice(0,2)))&&itNext(w,it,+c)));
+ const d=daySet(p),t=timeSet(p);if(!d||!t)return S.unk;
+ for(const x of d)for(const y of t)if(fwHas(x,y))return true;return false}
+function fwSum(){if(!S.fw.length)return"No free times picked yet";const n=S.fw.length;return n+" free time"+(n===1?"":"s")+" a week"}
+function fwGroup(){const cell=(d,tb)=>{const on=fwHas(d,tb),lab=DWL[d]+" "+TBL.find(x=>x[0]===tb)[1].toLowerCase();return`<button type="button" class="fwc${on?" on":""}" data-fw="${d}|${tb}" aria-pressed="${on}" aria-label="${lab}">${on?"✓":""}</button>`};
+ return`<fieldset class="fg fwg" data-g="fw"><legend>Fits my week</legend><div class="fch"><div class="fwtop"><label class="fwon"><input type="checkbox" data-f="fwOn"${S.fwOn?" checked":""}${S.fw.length?"":" disabled"}><span>Only classes in my free times</span></label><span class="fwsum" id="fwSum">${esc(fwSum())}</span></div>
+<details class="fwd"${S.fw.length?"":" open"}><summary>${S.fw.length?"Edit my free times":"Pick the times you're free"}</summary>
+<div class="fwgrid" role="group" aria-label="My free times"><span></span>${TBL.map(([v,l,sub])=>`<span class="h">${l}<small>${sub}</small></span>`).join("")}${[1,2,3,4,5,6,0].map(d=>`<span class="dl">${DW[d]}</span>${TBL.map(([v])=>cell(d,v)).join("")}`).join("")}</div>
+<div class="fwq"><button type="button" data-fwq="wdev">Weekday evenings</button><button type="button" data-fwq="we">Weekends, any time</button><button type="button" data-fwq="am">Mornings</button><button type="button" data-fwq="clr">Clear</button></div></details></div></fieldset>`}
+function fwPreset(k){const a=new Set(S.fw);
+ if(k==="clr"){S.fw=[];S.fwOn=false;return}
+ const add=k==="wdev"?[1,2,3,4,5].map(d=>d+"|ev"):k==="we"?[0,6].flatMap(d=>TBL.map(t=>d+"|"+t[0])):[0,1,2,3,4,5,6].map(d=>d+"|am");
+ add.forEach(x=>a.add(x));S.fw=[...a];S.fwOn=true}
+function fwUI(){document.querySelectorAll("[data-fw]").forEach(b=>{const[d,t]=b.dataset.fw.split("|"),on=fwHas(+d,t);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"✓":""});
+ const i=document.querySelector("[data-f=fwOn]");if(i){i.checked=S.fwOn;i.disabled=!S.fw.length}const sm=document.getElementById("fwSum");if(sm)sm.textContent=fwSum()}
 function match(p,skip){
  if(isTrip(p))return false;
  if(skip!=="lvl"&&!okLvl(p))return false;if(!okDist(p))return false;
  if(skip!=="dw"&&!okDay(p))return false;
+ if(skip!=="fw"&&!fitsWeek(p))return false;
  if(skip!=="tb"&&S.tb.length){const t=timeSet(p);if(t?!S.tb.some(x=>t.has(x)):!S.unk)return false}
  if(skip!=="ty"&&S.ty.length&&!S.ty.some(x=>tySet(p).has(x)))return false;
  if(skip!=="sn"&&S.sn.length&&!S.sn.some(x=>snSet(p).has(x)))return false;
@@ -935,13 +1134,14 @@ function match(p,skip){
  return true}
 const optOk={lvl:(p,v)=>{const o=S.lvl;S.lvl=v;const r=okLvl(p);S.lvl=o;return r},dw:(p,v)=>{const d=daySet(p);return d?d.has(+v):false},tb:(p,v)=>{const t=timeSet(p);return t?t.has(v):false},ty:(p,v)=>tySet(p).has(v),sn:(p,v)=>snSet(p).has(v),pm:(p,v)=>v==="0"||(PP[p.id]!=null&&PP[p.id]<=+v)};
 const fCount=(f,v)=>P.filter(p=>match(p,f)&&optOk[f](p,v)).length;
-function nSel(){return dwFrom(S.dys).length+S.tb.length+S.ty.length+S.sn.length+(S.pmax!=="0"?1:0)+(S.kw?1:0)}
+function nSel(){return (fwOnNow()?1:0)+dwFrom(S.dys).length+S.tb.length+S.ty.length+S.sn.length+(S.pmax!=="0"?1:0)+(S.kw?1:0)}
 function fpanel(){const dw=dwFrom(S.dys),n=nSel(),mob=!(window.matchMedia&&matchMedia("(min-width:900px)").matches);
  const opt=(f,v,lab,on,type,sub)=>`<label class="fo"${sub?` title="${esc(sub)}"`:""}><input type="${type||"checkbox"}" name="f-${f}" data-f="${f}" value="${v}"${on?" checked":""}><span>${esc(lab)}${sub?` <small>${esc(sub)}</small>`:""}</span><span class="cnt" data-c="${f}|${v}"></span></label>`;
  const grp=(f,title,body,sel)=>`<fieldset class="fg" data-g="${f}"><legend>${title} <span class="fn" data-n="${f}">${sel?"("+sel+")":""}</span></legend><div class="fch">${body}</div></fieldset>`;
  return`<aside class="fp"><details class="fpw"${mob&&!fpOpen?"":" open"}><summary>Filters <span class="fn" id="fpN">${n?"("+n+" on)":""}</span></summary><div class="fpb">
 <div class="ftop"><h2 class="fh">Find a program</h2>
 <label class="fkw"><span class="sr">Keyword search</span><input id="kw" type="search" placeholder="Keyword: club, coach, town…" value="${esc(S.kw)}" aria-label="Keyword search" autocomplete="off"></label></div>
+${fwGroup()}
 ${grp("lvl","Level",[["beg","Beginner","1.0–2.0"],["ab","Advanced beginner","2.5–3.0"],["int","Intermediate","3.0–3.5"],["adv","Advanced","4.0+"],["any","All levels"]].map(([v,l,r])=>opt("lvl",v,l,v==="any"?S.lvl==="any":lvKs().includes(v),"checkbox",r)).join(""),"")}
 ${grp("dw","Days",[1,2,3,4,5,6,0].map(d=>opt("dw",d,DWL[d].slice(0,3),dw.includes(d))).join("")+`<span class="fq"><button type="button" data-dq="wd">Weekdays</button><button type="button" data-dq="we">Weekends</button><button type="button" data-dq="">Any day</button></span>`,dw.length)}
 ${grp("tb","Time of day",TBL.map(([v,l,sub])=>opt("tb",v,l,S.tb.includes(v),"checkbox",sub)).join(""),S.tb.length)}
@@ -949,11 +1149,12 @@ ${grp("ty","Type",TYL.map(([v,l])=>opt("ty",v,l,S.ty.includes(v))).join(""),S.ty
 ${grp("sn","Season",SNL.map(([v,l])=>opt("sn",v,l,S.sn.includes(v))).join(""),S.sn.length)}
 ${grp("pm","Price a lesson",PML.map(([v,l])=>opt("pm",v,l,S.pmax===v,"radio")).join(""),S.pmax!=="0"?1:0)}
 <div class="fend"><label class="fu"><input type="checkbox" data-f="unk"${S.unk?" checked":""}><span>Include programs that don't publish their days, times or price</span></label>
+<label class="fu"><input type="checkbox" data-f="hf"${S.hf?" checked":""}><span>Hide full and waitlist-only class times</span></label>
 <button class="chip" type="button" data-freset>Reset filters</button></div>
 </div></details></aside>`}
 let fOpen=new Set(),fpOpen=false;
 function achips(){const c=[],dw=dwFrom(S.dys);
- if(S.kw)c.push([`kw|`,`“${S.kw}”`]);dw.forEach(d=>c.push(["dw|"+d,DWL[d]]));S.tb.forEach(v=>c.push(["tb|"+v,TBL.find(x=>x[0]===v)[1]]));
+ if(fwOnNow())c.push(["fw|","Fits my week"]);if(S.kw)c.push([`kw|`,`“${S.kw}”`]);dw.forEach(d=>c.push(["dw|"+d,DWL[d]]));S.tb.forEach(v=>c.push(["tb|"+v,TBL.find(x=>x[0]===v)[1]]));
  S.ty.forEach(v=>c.push(["ty|"+v,TYL.find(x=>x[0]===v)[1]]));S.sn.forEach(v=>c.push(["sn|"+v,SNL.find(x=>x[0]===v)[1]]));if(S.pmax!=="0")c.push(["pm|",PML.find(x=>x[0]===S.pmax)[1]]);
  return c.map(([k,l])=>`<button class="achip" type="button" data-rm="${esc(k)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ✕</button>`).join("")}
 function results(){const L=sortList(P.filter(p=>match(p)));
@@ -962,7 +1163,7 @@ function results(){const L=sortList(P.filter(p=>match(p)));
  let n=`${L.length} program${L.length===1?"":"s"} within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}`;
  if(far)n+=`. <button class="lnk" type="button" data-more>Show ${far} farther away</button>`;
  if(more)n+=`. <button class="lnk" type="button" data-unk>Include ${more} that don't publish these details</button>`;
- return`<p class="note">${n}. Planning a tennis trip? See <a href="#camps">camps across the US</a>.</p>`+(L.length?`<div class="cgridl">${L.map(p=>card(p)).join("")}</div>`:`<div class="empty">No programs match. Remove a filter or choose a larger distance.</div>`)}
+ return`<p class="note">${n}. Planning a tennis trip? See <a href="#camps">camps across the US</a>.</p>`+(L.length?byState(L,"pst"):`<div class="empty">No programs match. Remove a filter or choose a larger distance.</div>`)}
 function refresh(){memo.clear();const res=document.getElementById("res");if(!res)return render();
  res.innerHTML=results();const ac=document.getElementById("achips");if(ac)ac.innerHTML=achips();
  document.querySelectorAll("[data-c]").forEach(el=>{const[f,v]=el.dataset.c.split("|");const k=fCount(f,v);el.textContent="("+k+")";el.closest(".fo").classList.toggle("zero",!k)});
@@ -972,8 +1173,12 @@ function refresh(){memo.clear();const res=document.getElementById("res");if(!res
  document.querySelectorAll("[data-f=dw]").forEach(i=>i.checked=dw.includes(+i.value));
  document.querySelectorAll("[data-f=tb]").forEach(i=>i.checked=S.tb.includes(i.value));document.querySelectorAll("[data-f=ty]").forEach(i=>i.checked=S.ty.includes(i.value));
  document.querySelectorAll("[data-f=sn]").forEach(i=>i.checked=S.sn.includes(i.value));document.querySelectorAll("[data-f=pm]").forEach(i=>i.checked=S.pmax===i.value);
- const u=document.querySelector("[data-f=unk]");if(u)u.checked=S.unk;const kw=document.getElementById("kw");if(kw&&document.activeElement!==kw)kw.value=S.kw}
-function sortSel(){return`<label><span>Sort</span><select id="so2"><option value="dist">Nearest</option><option value="soon">Starting soonest</option><option value="price">Lowest price per lesson</option><option value="fit">Best fit for my level</option></select></label>`.replace(`value="${S.sort}"`,`value="${S.sort}" selected`)}
+ fwUI();const u=document.querySelector("[data-f=unk]");if(u)u.checked=S.unk;const kw=document.getElementById("kw");if(kw&&document.activeElement!==kw)kw.value=S.kw}
+function sortSel(){return`<label><span>Sort by</span><select id="so2">${SORTS.map(([v,l])=>`<option value="${v}"${S.sort===v?" selected":""}>${l}</option>`).join("")}</select></label>`}
+let wtOpen=false;
+function wtPanel(){if(S.sort!=="best")return"";
+ return`<details class="wtp"${wtOpen?" open":""}><summary>Adjust what counts in Best match</summary><div class="wtb">${WTL.map(([k,l,sub])=>`<label class="wtr"><span class="wtl">${l}<small>${sub}</small></span><input type="range" min="0" max="3" step="1" data-wt="${k}" value="${S.wt[k]}" aria-valuetext="${WTN[S.wt[k]]}"><output>${WTN[S.wt[k]]}</output></label>`).join("")}
+<p class="wtn">Reviews use star ratings from Courtside members${GRV.on?" and Google":""}. A program with no ratings yet counts as average. Missing prices or schedules count as a bit below average.</p><button class="chip" type="button" data-wtreset>Reset to default</button></div></details>`}
 function nextDow(w,dw){let d=new Date(Math.max(TODAY,w.f?ld(w.f):TODAY));d.setDate(d.getDate()+((dw-d.getDay()+7)%7));return w.t&&d>ld(w.t)?null:d}
 const inR=(it,d)=>!it[6]||it[6].some(r=>ld(r[0])<=d&&d<=ld(r[1]));
 function itNext(w,it,dw){if(!it[6])return nextDow(w,dw);for(const r of it[6]){const d=nextDow({f:r[0],t:r[1]},dw);if(d)return d}return null}
@@ -986,38 +1191,81 @@ function clsSt(p,w,it,d){const o=it[7];
  if(o){if(!o.s)return null;if(o.f&&d&&d<ld(o.f)){const F=ld(o.f),e=new Date(F);e.setDate(e.getDate()+((d.getDay()-e.getDay()+7)%7));return o.d&&o.d[ymd(e)]?{k:o.d[ymd(e)],on:e,from:F}:{k:o.s,from:F}}return{k:o.s}}
  if(/\(waitlist\)/i.test(it[4]))return{k:"wl"};if(/likely full/i.test(it[4]))return{k:"lf"};
  return w.ds?{k:w.ds}:null}
+
+// Booking-opens countdown, ticked every 30 s.
+function cdIn(ms){const m=Math.max(0,Math.round(ms/6e4));if(m<1)return"now";if(m<60)return"in "+m+" min";const h=Math.floor(m/60);if(h<24)return"in "+h+"h"+(m%60?" "+(m%60)+"m":"");const d=Math.floor(h/24);return"in "+d+"d"+(h%24?" "+(h%24)+"h":"")}
+const opLab=o=>DW[o.getDay()]+" "+fd(o)+" "+t12(o.getHours(),o.getMinutes());
+function cdTick(){const n=Date.now();document.querySelectorAll("[data-cd]").forEach(el=>{const t=+el.dataset.cd;el.textContent=t<=n?"open now":cdIn(t-n)})}
+setInterval(cdTick,30000);
+function nextOpen(p,w,it,d0){const now=new Date();for(let k=0;k<12;k++){const d=new Date(d0);d.setDate(d.getDate()+7*k);if(w&&w.t&&d>ld(w.t))break;if(!inR(it,d))continue;const o=bwOpen(p,d,it[2]);if(o>now)return{d,o}}return null}
+function quickAlert(b){const[id,i,dy]=b.dataset.alq.split("|");const p=P.find(x=>x.id===id);if(!p)return;
+ const fake={dataset:{o:id,i,e:"",d:dy},focus(){}};openSheet(fake);lastFocus=b;
+ if(!alState())setAl("once")}
 function stTag(st,cal){if(!st||(cal&&st.from))return"";
+ if(st.k==="ns"){const ms=st.on-Date.now();return` <span class="st st-ns" title="${STT.ns}">${cal?"Opens":"Opens "+esc(opLab(st.on))+","} <span class="cdn" data-cd="${st.on.getTime()}">${cdIn(ms)}</span></span>`}
  const t=st.k==="ns"?"Opens "+fd(st.on):STL[st.k]+(st.on&&!cal?" "+fd(st.on):st.from?" from "+fd(st.from):"");
  return` <span class="st st-${st.k}" title="${STT[st.k]}">${t}</span>`}
+const rk=s=>{const m=String(s).replace(/[–—]/g,"-").match(/(\d\.\d)(?:\s*-\s*(\d\.\d))?/);return m?(m[2]?m[1]+"-"+m[2]:m[1]):""},gk=s=>/\b(ladies|women'?s)\b/i.test(s)?"f":/\bmen'?s\b/i.test(s)?"m":"";
+const FULLK=new Set(["fu","lf","wl"]),isFull=st=>!!st&&FULLK.has(st.k);
 function rngNote(it){if(!it[6])return"";const a=it[6],r0=a[0],rl=a[a.length-1];if(a.length===1&&r0[0]===r0[1])return" ("+fd(ld(r0[0]))+" only)";const st=a.find(r=>ld(r[1])>=TODAY);if(!st)return"";return ld(st[0])>TODAY?" (from "+fd(ld(st[0]))+")":""}
 function secs(p,cl){const w=WK[p.id];
  if(!w)return cl.length?`<details class="secs"><summary>${cl.length} class option${cl.length===1?"":"s"}${S.lvl!=="any"?" for your level":""}</summary><ul class="cls">${cl.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul></details>`:"";
- const dw=dwFrom(S.dys),rows=[];
+ const dw=dwFrom(S.dys),rows=[];let hid=0;
  w.x.forEach((it,i)=>{if(!lvOk(it[0]))return;if(S.tb.length&&!S.tb.includes(tbOfH(+it[2].slice(0,2))))return;
-  for(const c of it[1]){const d=+c;if(dw.length&&!dw.includes(d))continue;rows.push({it,i,d,nx:itNext(w,it,d)})}});
- if(!rows.length)return"";
+  for(const c of it[1]){const d=+c;if(dw.length&&!dw.includes(d))continue;if(fwOnNow()&&!fwHas(d,tbOfH(+it[2].slice(0,2))))continue;const nx=itNext(w,it,d);if(S.hf&&nx&&isFull(clsSt(p,w,it,nx))&&!bkState(bkKey(p,c,it[2],it[4]),nx)){hid++;continue}rows.push({it,i,d,nx})}});
+ if(!rows.length)return hid?`<p class="hfn">${hid} full class time${hid===1?"":"s"} hidden</p>`:"";
  rows.sort((a,b)=>((a.d+6)%7)-((b.d+6)%7)||a.it[2].localeCompare(b.it[2]));
  const span=w.f&&w.t?`${fd(ld(w.f))}–${fd(ld(w.t))}`:w.t?"until "+fd(ld(w.t)):"weekly";
- return`<details class="secs"><summary>${rows.length} class time${rows.length===1?"":"s"}${S.lvl!=="any"?" for your level":""}, ${esc(span)}${w.ck?`<span class="stck">. Spots as of ${fd(ld(w.ck))}</span>`:""}</summary><table class="sect"><thead><tr><th>Day</th><th>Time</th><th>Class</th><th><span class="sr">Book or save</span></th></tr></thead><tbody>${rows.map(r=>{const lab=cleanL(r.it[4]),stt=r.nx?stTag(clsSt(p,w,r.it,r.nx)):"";
-  const bu=r.it[5]||p.reg||p.src;return`<tr><td class="nw">${DW[r.d]}</td><td class="nw">${tRange(r.it[2],r.it[3])}</td><td>${esc(lab)}${r.it[6]?`<span class="rn">${esc(rngNote(r.it))}</span>`:""}${stt}</td><td class="nw">${r.nx?`<a class="sec-b" href="${esc(bu)}" target="_blank" rel="noopener" title="${r.it[5]?"Opens this exact class on the club's booking site":"Opens the club's booking page"}">Book ↗</a>${S.saved.has(p.id)?"":` <button class="sec-b" type="button" data-s="${p.id}">☆ Save</button>`}`:`<span class="wl">Ended</span>`}</td></tr>`}).join("")}</tbody></table></details>`}
+ return`<details class="secs"><summary>${rows.length} class time${rows.length===1?"":"s"}${S.lvl!=="any"?" for your level":""}, ${esc(span)}${w.ck?`<span class="stck">. Spots as of ${fd(ld(w.ck))}</span>`:""}${hid?`<span class="stck">, ${hid} full hidden</span>`:""}</summary><table class="sect"><thead><tr><th>Day</th><th>Time</th><th>Class</th><th><span class="sr">Book or save</span></th></tr></thead><tbody>${rows.map(r=>{const lab=cleanL(r.it[4]),stt=r.nx?stTag(clsSt(p,w,r.it,r.nx)):"";
+  const bu=r.it[5]||p.reg||p.src,cs=r.nx?clsSt(p,w,r.it,r.nx):null,bk0=bkKey(p,String(r.d),r.it[2],r.it[4]),nxo=r.nx&&p.bw?nextOpen(p,w,r.it,r.nx):null,bd=nxo&&nxo.d,alOn2=bd&&(S.alerts.has(bk0+"|*")||S.alerts.has(bk0+"|"+ymd(bd))),nxs=nxo&&!(cs&&cs.k==="ns")?` <span class="st st-ns" title="When booking opens for the next date that isn't open yet">${fd(bd)} opens ${esc(opLab(nxo.o))}, <span class="cdn" data-cd="${nxo.o.getTime()}">${cdIn(nxo.o-Date.now())}</span></span>`:"",bell=bd?` <button class="sec-b bell${alOn2?" on":""}" type="button" data-alq="${p.id}|${r.i}|${bd.getFullYear()}-${bd.getMonth()+1}-${bd.getDate()}" title="${alOn2?"Alert is on. Tap to see it":"Get a phone or email alert 15 minutes before booking opens"}">${alOn2?"🔔 On":"🔔 Alert me"}</button>`:"";return`<tr><td class="nw">${DW[r.d]}</td><td class="nw">${tRange(r.it[2],r.it[3])}</td><td>${esc(lab)}${r.it[6]?`<span class="rn">${esc(rngNote(r.it))}</span>`:""}${stt}${nxs}${bell}</td><td class="nw">${r.nx?`<a class="sec-b" href="${esc(bu)}" target="_blank" rel="noopener" title="${r.it[5]?"Opens this exact class on the club's booking site":"Opens the club's booking page"}">Book ↗</a>${S.saved.has(p.id)?"":` <button class="sec-b" type="button" data-s="${p.id}">☆ Save</button>`}`:`<span class="wl">Ended</span>`}</td></tr>`}).join("")}</tbody></table></details>`}
 
 const cxShort=c=>{const h=/(\d+)[ -]?(?:hrs?|hours?)/i.exec(c);return /no credits or refunds/i.test(c)?"No refunds":h?"Cancel "+h[1]+" hrs ahead":"Cancel policy in details"};
 const okLvl=p=>{const f=fit(p);return!f||f[0]!=="low"};
 const dist=p=>{const t=trip(p);return t?t.mi:null};
 const okDist=p=>{if(S.maxd==="0")return true;const d=dist(p);return d!=null&&d<=+S.maxd};
-function sortList(L){const rk={good:0,stretch:1,low:2},D=p=>dist(p)??1e9;
- if(S.sort==="price")L.sort((a,b)=>(PP[a.id]??1e9)-(PP[b.id]??1e9)||D(a)-D(b));
- else if(S.sort==="soon")L.sort((a,b)=>{const x=nextEv(a),y=nextEv(b);return(x?Math.max(x.s,TODAY):1e15)-(y?Math.max(y.s,TODAY):1e15)||D(a)-D(b)});
- else if(S.sort==="fit")L.sort((a,b)=>rk[(fit(a)||["good"])[0]]-rk[(fit(b)||["good"])[0]]||D(a)-D(b));
- else L.sort((a,b)=>D(a)-D(b));return L}
+// Ranking helpers. Everything is per page render (memo is cleared on each render/refresh).
+function lessonMin(p){return mz("m"+p.id,()=>{const w=WK[p.id];if(w&&w.x.length){const a=w.x.map(it=>+it[3]).filter(Boolean).sort((x,y)=>x-y);if(a.length)return a[a.length>>1]}
+ const t=(p.len||"")+" "+(p.ppl||"");let m=/(\d+)\s*-?\s*min/i.exec(t);if(m)return+m[1];m=/(\d+(?:\.\d+)?)\s*-?\s*(?:hrs?|hours?)\b/i.exec(t);if(m&&+m[1]<=4)return+m[1]*60;return null})}
+function pph(p){const d=dealHr(p),v=PP[p.id];if(v==null)return d;const b=/per (court )?hour|\/\s*hr\b|an hour/i.test(p.ppl||"")?v:(m=>m?v*60/m:v)(lessonMin(p));return d!=null&&d<b?d:b}
+function weekly(w,it,dw,end,f){let d=itNext(w,it,dw);while(d&&d<=end){if(inR(it,d))f(d);const n=new Date(d);n.setDate(n.getDate()+7);d=w.t&&n>ld(w.t)?null:n}}
+function openCnt(p){return mz("o"+p.id,()=>{const w=WK[p.id];if(!w)return null;let o=0,k=0;const end=new Date(TODAY.getTime()+14*864e5);
+ for(const it of w.x){if(!lvOk(it[0]))continue;for(const c of it[1])weekly(w,it,+c,end,d=>{const st=clsSt(p,w,it,d);if(st&&st.k!=="ns"){k++;if(st.k==="di"||st.k==="op")o++}})}return k?o:null})}
+function soonT(p){return mz("n"+p.id,()=>{let best=1e15;const w=WK[p.id],end=new Date(TODAY.getTime()+35*864e5);
+ if(w)for(const it of w.x){if(!lvOk(it[0]))continue;for(const c of it[1])weekly(w,it,+c,end,d=>{if(isFull(clsSt(p,w,it,d)))return;const t=d.getTime()+(+it[2].slice(0,2))*36e5;if(t<best)best=t})}
+ if(w&&best<1e15)return best;const e=nextEv(p);if(e){const t=e.s>TODAY?+e.s:+TODAY+3*864e5;if(t<best)best=t}return best})}// running-now programs with no posted class times rank after ones with a known class in the next few days
+function dayScore(p){const w=WK[p.id],dw=dwFrom(S.dys);
+ if(!w){const d=daySet(p);if(!d)return .4;return dw.length?Math.min(dw.filter(x=>d.has(x)).length/2,1):Math.min(d.size/3,1)}
+ let n=0;for(const it of w.x){if(!lvOk(it[0]))continue;for(const c of it[1])if(!dw.length||dw.includes(+c))n++}return Math.min(n/4,1)}
+// Ratings: RV[id]={a:[avg,n]} from Courtside members; GRV.r[id]=[stars,n] fetched live from Google (never stored).
+let RV={},MYR={};const GRV={on:false,r:{}};
+function rvOf(p){let s=0,n=0;const a=(RV[p.id]||{}).a,g=GRV.r[p.id];if(a){s+=a[0]*a[1];n+=a[1]}if(g){s+=g[0]*g[1];n+=g[1]}return n?{r:s/n,n}:null}
+const rvBay=p=>{const v=rvOf(p);return v?(v.r*v.n+4.2*5)/(v.n+5):4.2};
+function score(p){return mz("b"+p.id,()=>{const W=S.wt,f=fit(p),d=dist(p),pr=pph(p),R=S.maxd==="0"?50:Math.max(+S.maxd,5);
+ const c={lv:f?{good:1,stretch:.5,low:0}[f[0]]:1,di:p.mob?.8:d==null?.3:Math.max(0,1-d/R),pr:pr==null?.4:Math.max(0,Math.min(1,(110-pr)/90)),dy:dayScore(p),rv:Math.max(0,Math.min(1,(rvBay(p)-3.5)/1.5))};
+ let s=0,t=0;for(const k in WT0){s+=W[k]*c[k];t+=W[k]}return{v:t?s/t:0,c}})}
+function sortList(L){const D=p=>dist(p)??1e9,B=(a,b)=>score(b).v-score(a).v;
+ const by={best:(a,b)=>B(a,b)||D(a)-D(b),dist:(a,b)=>D(a)-D(b),price:(a,b)=>(pph(a)??1e9)-(pph(b)??1e9)||D(a)-D(b),soon:(a,b)=>soonT(a)-soonT(b)||D(a)-D(b),
+  open:(a,b)=>(openCnt(b)??-1)-(openCnt(a)??-1)||D(a)-D(b),rate:(a,b)=>(rvOf(b)?1:0)-(rvOf(a)?1:0)||rvBay(b)-rvBay(a)||B(a,b)};
+ return L.sort(by[S.sort]||by.best)}
 const isTrip=p=>p.r==="us";
 const CCOL=["#1d55b8","#0e7c86","#6b4fb3","#b0306a","#2f7d32","#8a5a14","#0f2d63","#c2410c"];
 const clubCol=p=>{const k=(SH[p.id]||p.o.split(/[,(]/)[0]).trim();let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return CCOL[h%CCOL.length]};
 const RGN=[["ne","Northeast"],["se","Southeast"],["mw","Midwest"],["s","South and Texas"],["w","West"]];
 const RGS={NY:"ne",NJ:"ne",PA:"ne",MA:"ne",NH:"ne",VT:"ne",ME:"ne",CT:"ne",RI:"ne",DE:"ne",MD:"ne",DC:"ne",FL:"se",GA:"se",SC:"se",NC:"se",VA:"se",WV:"se",TN:"se",AL:"se",MS:"se",KY:"se",MI:"mw",IL:"mw",WI:"mw",OH:"mw",IN:"mw",MN:"mw",IA:"mw",MO:"mw",KS:"mw",NE:"mw",ND:"mw",SD:"mw",TX:"s",OK:"s",LA:"s",AR:"s",CA:"w",AZ:"w",NV:"w",CO:"w",UT:"w",WA:"w",OR:"w",HI:"w",NM:"w",ID:"w",MT:"w",WY:"w",AK:"w"};
 const stOf=p=>{const m=(p.where||"").match(/,\s*([A-Z]{2})\b/);return m?m[1]:""};
+const RST={ev:"IL",chi:"IL",nj:"NJ",nyc:"NY",phl:"PA",sf:"CA"};
+const stateOf=p=>{const s=stOf(p);return STN[s]?s:RST[p.r]||""};
+function byState(L,pre,abc){const g=new Map();for(const p of L){const k=stateOf(p)||"zz";if(!g.has(k))g.set(k,[]);g.get(k).push(p)}
+ const nm=k=>k==="zz"?"Other places":STN[k],ks=[...g.keys()];if(abc)ks.sort((a,b)=>a==="zz"?1:b==="zz"?-1:nm(a).localeCompare(nm(b)));
+ const jump=ks.length>1?`<div class="stj" role="group" aria-label="Jump to a state"><span class="stjl">Jump to</span>${ks.map(k=>`<button type="button" class="stjb" data-stj="${pre}-${k}">${k==="zz"?"Other":k} <span class="cnt">${g.get(k).length}</span></button>`).join("")}</div>`:"";
+ return jump+ks.map(k=>`<section class="stg" id="${pre}-${k}" aria-label="${esc(nm(k))}"><h3 class="sth">${esc(nm(k))} <span>${g.get(k).length} ${pre==="cst"?"camp":"program"}${g.get(k).length===1?"":"s"}</span></h3><div class="cgridl">${g.get(k).map(p=>card(p)).join("")}</div></section>`).join("")}
 const CLEN=[["day","One day"],["wknd","Weekend (2–3 days)"],["week","Most of a week"]],CLOD=[["yes","Room and meals included"],["no","Tennis only"]];
-const CSORT=[["soon","Soonest dates"],["price","Lowest price"],["near","Closest to me"]];
+const CSORT=[["soon","Soonest dates"],["total","Lowest total cost, with lodging"],["cph","Lowest cost per court hour"],["price","Lowest camp price"],["near","Closest to me"],["rate","Top rated"]];
+// Camp cost: the package in cmp.pk = [label, price, court hours, nights, room included]. A room is added at LODGE a night
+// (our rough estimate) only when the camp is more than LODGE_MI from your home base and the price doesn't include one.
+const LODGE=150,LODGE_MI=60;
+function campCost(p){const k=(p.cmp||{}).pk;if(!k)return null;const[lab,c,ch,nt,inc]=k,d=dist(p),far=d==null||d>LODGE_MI,room=!inc&&far?nt*LODGE:0,tot=c+room;
+ return{lab,c,ch,nt,inc,room,tot,cph:ch?tot/ch:null}}
 let CS={m:"",len:"",lod:"",rg:"",sort:"soon"},cpOpen=false;
 const mKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 function campMonths(){const o=[];for(let i=0;i<9;i++){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+i,1);o.push([mKey(d),d.toLocaleString("en-US",{month:"short"})+(d.getMonth()===0||i===0?" "+d.getFullYear():"")])}return o}
@@ -1032,18 +1280,36 @@ function campStrip(p){const c=p.cmp||{},D=campDates(p),short=D.filter(x=>x.en-x.
  const stay=c.lod==="yes"?"Room and meals included":c.lod==="opt"?"Tennis only, or add a room package":c.lod==="no"?"Tennis only: book your own room nearby":"Ask about rooms";
  const lab=x=>fd(x.s)+(x.en>x.s?"–"+(x.s.getMonth()===x.en.getMonth()?x.en.getDate():fd(x.en)):"");
  const chips=short.map(x=>{const k=p.id+"|ev|"+x.k,on=S.booked.has(k);return`<button class="cdt${on?" on":""}" type="button" data-cg="${esc(k)}" aria-pressed="${on}" title="${on?"Tap to unmark":"Mark that you're going; it shows in This week"}">${esc(lab(x))}${on?" ✓ Going":""}</button>`}).join("");
- return`<div class="cstrip"><p class="cstay">${esc(stay)}</p>${chips?`<div class="cdts"><span class="cdl">Dates</span>${chips}</div><p class="cdh">Tap a date you're going to and it shows in This week.</p>`:`<p class="cdh">${long?esc("Season: "+lab(long)+". "):""}${c.yr?"Runs year-round: pick your dates with the camp.":"Dates not posted yet: save it to keep an eye on it."}</p>`}</div>`}
+ return`<div class="cstrip"><p class="cstay">${esc(stay)}</p>${chips?`<div class="cdts"><span class="cdl">Dates</span>${chips}</div><p class="cdh">Tap a date you're going to and it shows in This week.</p>`:`<p class="cdh">${long?esc("Season: "+lab(long)+". "):""}${c.yr?"Runs year-round: pick your dates with the camp.":"Dates not posted yet: save it to keep an eye on it."}</p>`}${cmpBtn(p)}</div>`}
+
+// Camp compare: up to 3 camps side by side.
+function cmpBtn(p){const on=S.cmp.includes(p.id);return`<button type="button" class="cmpb${on?" on":""}" data-cmp="${p.id}" aria-pressed="${on}">${on?"✓ In compare":"⇄ Compare"}</button>`}
+function cmpBar(){const n=S.cmp.filter(id=>P.some(p=>p.id===id)).length;if(!n)return"";
+ return`<div class="cmpbar" role="region" aria-label="Compare camps"><span>${n} camp${n===1?"":"s"} picked${n<2?". Pick one or two more":""}</span><span><button type="button" data-cmpclr>Clear</button> <button type="button" class="go" data-cmpgo${n<2?" disabled":""}>Compare ${n}</button></span></div>`}
+function openCompare(){const L=S.cmp.map(id=>P.find(p=>p.id===id)).filter(Boolean);if(L.length<2)return;
+ const pr=L.map(pnOf).filter(v=>v!=null),lo=pr.length>1?Math.min(...pr):null,ds=L.map(dist).filter(v=>v!=null),near=ds.length>1?Math.min(...ds):null;
+ const lab=x=>fd(x.s)+(x.en>x.s?"–"+(x.s.getMonth()===x.en.getMonth()?x.en.getDate():fd(x.en)):"");
+ const stay=c=>c.lod==="yes"?"Room and meals included":c.lod==="opt"?"Tennis only, room package optional":c.lod==="no"?"Tennis only":"Ask the camp";
+ const rows=[["Price",p=>esc(p.price)+(lo!=null&&pnOf(p)===lo?`<span class="best">Lowest</span>`:"")],
+  ["Per day or hour",p=>esc(p.ppl||NL)],["Length",p=>esc(p.len)],["Stay",p=>esc(stay(p.cmp||{}))],["Level",p=>"NTRP "+esc(lvTxt(p))],["Group",p=>esc(p.size||NL)],
+  ["Next dates",p=>{const D=campDates(p).filter(x=>x.en-x.s<60*864e5).slice(0,4);return D.length?D.map(lab).map(esc).join(", "):(p.cmp&&p.cmp.yr?"Year-round, you pick":"Not posted yet")}],
+  ["Where",p=>esc(p.where)+(dist(p)!=null?`<br><small>${fmtMi(dist(p))} mi from ${esc(S.base.name||"you")}</small>${near!=null&&dist(p)===near?`<span class="best">Closest</span>`:""}`:"")],
+  ["Why go",p=>esc(p.why)],["Sign up",p=>p.reg?`<a class="reg" href="${esc(p.reg)}" target="_blank" rel="noopener">${esc(p.regT||"Register")} ↗</a>`:`<a href="${esc(p.src)}" target="_blank" rel="noopener">Camp site ↗</a>`]];
+ lastFocus=document.querySelector("[data-cmpgo]");cur=null;
+ sheetBody.innerHTML=`<h2 class="ah">Compare camps</h2><div class="cmpw"><table class="cmpt"><thead><tr><th><span class="sr">Detail</span></th>${L.map(p=>`<th scope="col">${esc(p.n)}<small>${esc(p.o)}</small></th>`).join("")}</tr></thead><tbody>${rows.map(([k,f])=>`<tr><th scope="row">${k}</th>${L.map(p=>`<td>${f(p)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="spnote">Prices and dates as listed on each camp's own site. Check with the camp before you book travel.</p>`;
+ sheet.hidden=false;document.body.style.overflow="hidden";sheet.querySelector(".x").focus()}
 function campsView(){const n0=P.filter(isTrip).length;
  const row=(f,title,opts)=>`<fieldset class="fg"><legend>${title}</legend><div class="fch">${[["","Any"],...opts].map(([v,l])=>{const on=CS[f]===v,k=v?P.filter(p=>campOk(p,f)&&(f==="m"?campInMonth(p,v):f==="len"?((p.cmp||{}).len||[]).includes(v):f==="lod"?(v==="yes"?(p.cmp||{}).lod==="yes":(p.cmp||{}).lod!=="yes"):RGS[stOf(p)]===v)).length:null;return`<button type="button" class="fo cfo${on?" on":""}${k===0?" zero":""}" data-cf="${f}|${v}" aria-pressed="${on}"><span>${esc(l)}</span>${k!=null?`<span class="cnt">(${k})</span>`:""}</button>`}).join("")}</div></fieldset>`;
- let L=P.filter(p=>campOk(p));const by={soon:(a,b)=>campSoon(a)-campSoon(b),price:(a,b)=>(pnOf(a)??1e9)-(pnOf(b)??1e9),near:(a,b)=>(dist(a)??1e9)-(dist(b)??1e9)}[CS.sort];L=L.slice().sort(by);
+ let L=P.filter(p=>campOk(p));const cc=(p,k)=>{const x=campCost(p);return x&&x[k]!=null?x[k]:1e9},by={soon:(a,b)=>campSoon(a)-campSoon(b),price:(a,b)=>(pnOf(a)??1e9)-(pnOf(b)??1e9),near:(a,b)=>(dist(a)??1e9)-(dist(b)??1e9),
+  total:(a,b)=>cc(a,"tot")-cc(b,"tot"),cph:(a,b)=>cc(a,"cph")-cc(b,"cph")||cc(a,"tot")-cc(b,"tot"),rate:(a,b)=>(rvOf(b)?1:0)-(rvOf(a)?1:0)||rvBay(b)-rvBay(a)||campSoon(a)-campSoon(b)}[CS.sort];L=L.slice().sort(by);
  return`<p class="lead clead">Tennis trips worth a flight or a drive, checked on each camp's own site. Save one, or tap the dates you're going, and it shows up in This week next to your local classes.</p>
 <details class="fpw cpw"${cpOpen||matchMedia("(min-width:900px)").matches?" open":""}><summary>Filters <span class="fn">${["m","len","lod","rg"].filter(k=>CS[k]).length?"("+["m","len","lod","rg"].filter(k=>CS[k]).length+" on)":""}</span></summary><div class="fpb">${row("m","When",campMonths())}${row("len","Length",CLEN)}${row("lod","Stay",CLOD)}${row("rg","Region",RGN)}</div></details>
 <div class="rbar"><h2>${L.length} of ${n0} camps</h2><label>Sort <select id="csort">${CSORT.map(([v,l])=>`<option value="${v}"${CS.sort===v?" selected":""}>${l}</option>`).join("")}</select></label></div>
-${L.length?`<div class="cgridl">${L.map(p=>card(p)).join("")}</div>`:`<div class="empty">No camps match. Tap Any on a row to widen the search.</div>`}`}
+${L.length?(CS.sort==="total"||CS.sort==="cph"?`<p class="note">Totals add about $${LODGE} a night for a room when the camp is more than ${LODGE_MI} miles from ${esc(S.base.name||"your home base")} and the price does not include one. That room price is our rough estimate.</p>`:"")+byState(L,"cst",CS.sort==="soon"):`<div class="empty">No camps match. Tap Any on a row to widen the search.</div>`}${cmpBar()}`}
 const pnOf=p=>typeof p.pn==="number"?p.pn:null;
 function programs(saved){
- if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return`<div class="rbar"><h2>Saved programs</h2>${sortSel()}</div>`+bookedList()+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
- return`<div class="srch">${fpanel()}<section aria-labelledby="resH"><div class="rbar"><h2 id="resH">Adult tennis programs</h2>${sortSel()}</div><div class="achips" id="achips">${achips()}</div><div id="res">${results()}</div></section></div>`}
+ if(saved){const L=sortList(P.filter(p=>S.saved.has(p.id)));const nD=L.filter(p=>nextEv(p)).length;return spendBox()+bookedList()+`<div class="rbar"><h2>Saved programs</h2>${sortSel()}</div>`+`<p class="note">${L.length} saved program${L.length===1?"":"s"}.</p>`+(L.length?L.map(p=>card(p)).join(""):`<div class="empty">Nothing saved yet. Tap ☆ Save on any program.</div>`)}
+ return`<div class="srch">${fpanel()}<section aria-labelledby="resH"><div class="rbar"><h2 id="resH">Adult tennis programs</h2>${sortSel()}</div><div id="wtp">${wtPanel()}</div><div class="achips" id="achips">${achips()}</div><div id="res">${results()}</div></section></div>`}
 
 let wkOff=0,lastFocus=null,cur=null;
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -1057,7 +1323,7 @@ function calItems(day){const dw=String(day.getDay()),out=[];
  const keep=(p,bk,lvPass)=>S.cv==="b"?!!bk:bk?true:isTrip(p)?S.saved.has(p.id):S.saved.has(p.id)?lvPass:S.cv==="sb"?false:lvPass&&okDist(p);
  for(const p of P){const w=WK[p.id];
   if(w&&(!w.f||ld(w.f)<=day)&&(!w.t||day<=ld(w.t)))w.x.forEach((it,i)=>{if(!it[1].includes(dw)||!inR(it,day))return;const b=bkKey(p,dw,it[2],it[4]),bk=bkState(b,day);
-   if(keep(p,bk,lvOk(it[0])))out.push({p,i,t:it[2],d:it[3],l:cleanL(it[4]),k:"cls",b,bk,st:clsSt(p,w,it,day)})});
+   const st=clsSt(p,w,it,day);if(S.hf&&!bk&&isFull(st))return;if(keep(p,bk,lvOk(it[0])))out.push({p,i,t:it[2],d:it[3],l:cleanL(it[4]),k:"cls",b,bk,st})});
   (p.ev||[]).forEach((e,i)=>{const a=ld(e[0]),en=e[1]?ld(e[1]):a,span=(en-a)/864e5,b=p.id+"|ev|"+e[0],bk=S.booked.has(b)?"ev":"";
    const k=span<=4?(day>=a&&day<=en?(span===0?"dl":"camp"):""):(sameD(day,a)?"start":"");
    if(k&&keep(p,bk,okLvl(p)))out.push({p,e:i,l:e[2]||p.n,k,b,bk})})}
@@ -1071,7 +1337,7 @@ function calendar(){const mon=new Date(TODAY);mon.setDate(mon.getDate()-((mon.ge
  const cols=ds.map(d=>{const it=calItems(d),td=sameD(d,TODAY);
   return`<section class="dcol${td?" today":""}" aria-label="${DW[d.getDay()]} ${fd(d)}"><h3><span>${DW[d.getDay()]} ${d.getDate()}</span>${td?"<small>Today</small>":""}</h3>${it.length?it.map(x=>{const di=dist(x.p);
    return`<button style="--cc:${clubCol(x.p)}" class="ci ci-${x.k}${x.bk?" ci-bk":""}" type="button" data-o="${x.p.id}" data-i="${x.i??""}" data-e="${x.e??""}" data-d="${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}"><span class="tm">${x.t?tRange(x.t,x.d):x.k==="dl"?"Deadline":x.k==="start"?"Session starts":"All day"}</span><b>${esc(SH[x.p.id]||x.p.o.split(/[,(]/)[0].trim())}</b><span class="lb">${esc(x.l)}</span>${stTag(x.st,1)}${x.bk?`<span class="bkd">Booked ✓</span>`:""}${di!=null?`<small>${fmtMi(di)} mi${S.saved.has(x.p.id)?" · Saved":""}</small>`:""}</button>`}).join(""):`<p class="none">No classes</p>`}</section>`}).join("");
- return`<div class="wkbar"><h2>${lab}</h2><button class="chip" type="button" data-w="-1" aria-label="Previous week">‹ Prev</button><button class="chip" type="button" data-w="0">This week</button><button class="chip" type="button" data-w="1" aria-label="Next week">Next ›</button><label class="cvl"><span>Show</span><select id="cv"><option value="all"${S.cv==="all"?" selected":""}>All classes</option><option value="sb"${S.cv==="sb"?" selected":""}>Saved and booked</option><option value="b"${S.cv==="b"?" selected":""}>Only booked</option></select></label></div>
+ return`<div class="wkbar"><h2>${lab}</h2><button class="chip" type="button" data-w="-1" aria-label="Previous week">‹ Prev</button><button class="chip" type="button" data-w="0">This week</button><button class="chip" type="button" data-w="1" aria-label="Next week">Next ›</button><label class="cvl"><span>Show</span><select id="cv"><option value="all"${S.cv==="all"?" selected":""}>All classes</option><option value="sb"${S.cv==="sb"?" selected":""}>Saved and booked</option><option value="b"${S.cv==="b"?" selected":""}>Only booked</option></select></label><label class="cvl hfl"><input type="checkbox" data-f="hf"${S.hf?" checked":""}><span>Hide full</span></label></div>
 <details class="about"><summary>About these times</summary><p class="note">${S.cv==="b"?"Only classes you marked as booked, whatever the filters above. ":S.cv==="sb"?"Classes from programs you saved, plus anything you booked. ":""}${S.cv==="b"?"":`Classes for your level within ${S.maxd==="0"?"any distance":S.maxd+" mi"} of ${esc(S.base.name||"your location")}, shown only inside each club's published session dates. `} Holidays aren't marked, so check closures with the club. <b>Drop-in open</b> means you can still book that date on its own, <b>Spots open</b> means the session has room, <b>Waitlist</b> means it's full but you can join the waitlist, and <b>Full</b> means no spots. Spots change quickly, so they're checked daily and the club's booking page has the final word. Tap any class for details, travel and the sign-up link.${noT?` ${noT} more program${noT===1?"":"s"} don't publish class times, so they're only in <a href="#programs">Explore</a>.`:""}</p></details>
 <div class="week" style="--n:${ds.length}">${cols}</div>${S.cv!=="all"&&!ds.some(d=>calItems(d).length)?`<div class="empty">${S.cv==="b"?"Nothing booked this week. Tap a class and choose Booked.":"Nothing saved or booked this week."}</div>`:""}`}
 function openSheet(btn){const p=P.find(x=>x.id===btn.dataset.o);if(!p)return;lastFocus=btn;
@@ -1084,14 +1350,40 @@ function bkBox(){if(!cur)return"";const st=cur.ev?(S.booked.has(cur.b)?"ev":""):
  if(st)return`<div class="bkbox on"><b>In your Booked view ✓</b> ${st==="week"?"every week this session":st==="once"?"for "+fd(cur.day)+" only":""}<span class="ahint" style="flex-basis:100%">Only a note in this app. Your actual booking is with the club.</span><button class="chip" type="button" data-bk="off">Remove</button></div>`;
  return`<div class="bkbox"><b>Already booked with the club?</b><span class="ahint" style="flex-basis:100%">Mark it here so it shows in This week › Only booked. This doesn't book anything with the club.</span>${cur.ev?`<button class="chip" type="button" data-bk="ev">Mark as booked</button>`:`<button class="chip" type="button" data-bk="once">This date only</button><button class="chip" type="button" data-bk="week">Every week</button>`}</div>`}
 function setBk(m){const b=cur.b;if(cur.ev){m==="off"?S.booked.delete(b):S.booked.add(b)}
- else{const one=b+"|"+ymd(cur.day);if(m==="off"){S.booked.delete(b+"|*");S.booked.delete(one)}else if(m==="week"){S.booked.add(b+"|*");S.booked.delete(one)}else S.booked.add(one)}
+ else{const one=b+"|"+ymd(cur.day);if(m==="off"){S.booked.delete(b+"|*");S.booked.delete(one);delete S.bkSince[b+"|*"]}else if(m==="week"){S.booked.add(b+"|*");S.booked.delete(one);S.bkSince[b+"|*"]=ymd(cur.day)}else S.booked.add(one)}
  persist();document.getElementById("bkBox").innerHTML=bkBox();render()}
+
+// Cost tracker for Mine: booked classes x listed price (editable).
+const hrsOf=p=>{const m=/(\d+(?:\.\d+)?)\s*(?:court\s*)?(?:hours|hrs?)\b/i.exec(p.len||"");return m?+m[1]:null};
+function spendRows(){const now=new Date(),rows=new Map();
+ const add=(k,p,kind,date,min)=>{let r=rows.get(k);if(!r){const est=kind==="ev"?(isTrip(p)?pnOf(p):null):PP[p.id]??null;r={k,p,kind,est,price:S.px[k]!=null?S.px[k]:est,past:0,ahead:0,pm:0,am:0,mu:0,mo:0};rows.set(k,r)}
+  const past=date<=now;past?r.past++:r.ahead++;const mn2=min!=null?min:60;if(min==null)r.mu++;past?r.pm+=mn2:r.am+=mn2;
+  if(past&&date.getMonth()===now.getMonth()&&date.getFullYear()===now.getFullYear())r.mo++};
+ for(const key of S.booked){const q=key.split("|"),p=P.find(x=>x.id===q[0]);if(!p)continue;
+  if(q[1]==="ev"){const e=(p.ev||[]).find(e=>e[0]===q[2]);if(!e)continue;const h=hrsOf(p);add(p.id+"|ev",p,"ev",ld(e[0]),h!=null?h*60:null);continue}
+  const w=WK[p.id],it=w&&w.x.find(x=>x[2]===q[2]&&x[4]===q[3]),min=it&&it[3]?it[3]:null,[hh,mm]=q[2].split(":").map(Number);
+  if(q[4]!=="*"){const d=ld(q[4]);d.setHours(hh,mm);add(p.id+"|cls",p,"cls",d,min);continue}
+  const from=ld(S.bkSince[key]||(w&&w.f)||ymd(TODAY)),to=w&&w.t?ld(w.t):new Date(TODAY.getTime()+28*864e5);
+  const d=new Date(from);d.setDate(d.getDate()+((+q[1]-d.getDay()+7)%7));
+  for(let n=0;d<=to&&n<60;d.setDate(d.getDate()+7),n++){if(it&&!inR(it,d))continue;const x=new Date(d);x.setHours(hh,mm);add(p.id+"|cls",p,"cls",x,min)}}
+ return[...rows.values()]}
+const usd=v=>"$"+(Math.round(v)).toLocaleString();
+function spendBox(){const R0=spendRows();if(!R0.length)return"";
+ let spent=0,ahead=0,mo=0,hrs=0,hrsCost=0,miss=0,cnt=0;
+ for(const r of R0){if(r.price==null){miss+=r.past+r.ahead;continue}spent+=r.price*r.past;ahead+=r.price*r.ahead;mo+=r.price*r.mo;cnt+=r.past;
+  hrs+=(r.pm+r.am)/60;hrsCost+=r.price*(r.past+r.ahead);if(r.kind==="ev"&&hrsOf(r.p)==null){hrs-=(r.pm+r.am)/60;hrsCost-=r.price*(r.past+r.ahead)}}
+ let cntA=0;for(const r of R0)if(r.price!=null)cntA+=r.ahead;const guess=R0.some(r=>r.mu);
+ const avg=hrs?hrsCost/hrs:null,mn=TODAY.toLocaleString("en-US",{month:"long"});
+ const pl=n=>n+" class"+(n===1?"":"es"),tiles=[[usd(spent),"Spent so far, "+pl(cnt)],[usd(ahead),"Booked ahead, "+pl(cntA)],[usd(spent+ahead),"Total booked"],[avg!=null?usd(avg):"–",avg!=null?"Per court hour, over "+(Math.round(hrs*10)/10)+" h":"Per court hour"]];
+ return`<section class="spend" aria-labelledby="spH"><h2 id="spH">What I'm spending</h2><div class="sptiles">${tiles.map(([b,l])=>`<div class="sptile"><b>${b}</b><span>${esc(l)}</span></div>`).join("")}</div>
+<table class="sptbl"><thead><tr><th>Booked</th><th class="n">Done</th><th class="n">Ahead</th><th class="n hid">Hours</th><th class="n hid">Cost</th><th class="n">Price each</th></tr></thead><tbody>${R0.sort((a,b)=>(b.past+b.ahead)-(a.past+a.ahead)).map(r=>`<tr><td>${esc(SH[r.p.id]||r.p.o.split(/[,(]/)[0])}${r.kind==="ev"?` <small>(${isTrip(r.p)?"camp":"session"})</small>`:""}</td><td class="n">${r.past}</td><td class="n">${r.ahead}</td><td class="n hid">${r.kind==="ev"&&hrsOf(r.p)==null?"–":Math.round((r.pm+r.am)/6)/10}</td><td class="n hid">${r.price!=null?usd(r.price*(r.past+r.ahead)):"–"}</td><td class="n">$<input type="number" inputmode="decimal" min="0" step="1" data-px="${esc(r.k)}" value="${r.price!=null?r.price:""}" placeholder="?" aria-label="Price each for ${esc(SH[r.p.id]||r.p.n)}"></td></tr>`).join("")}</tbody></table>
+<p class="spnote">Counts the classes you marked as booked, at each club's listed drop-in or per-class price. Change a price if you pay a member, package or season rate; it's saved on this device.${guess?" Classes whose length isn't listed count as 1 hour.":""}${miss?` ${miss} booked class${miss===1?" has":"es have"} no price yet, so ${miss===1?"it isn't":"they aren't"} counted.`:""} Weekly bookings count every week from when you marked them (or the session start for older ones), up to 4 weeks ahead when the session has no end date.</p></section>`}
 function bookedList(){const L=[...S.booked].map(k=>{const q=k.split("|"),p=P.find(x=>x.id===q[0]);if(!p)return null;
   if(q[1]==="ev"){const e=(p.ev||[]).find(e=>e[0]===q[2]);return{k,s:q[2],t:`${e?fd(ld(e[0]))+(e[1]?" – "+fd(ld(e[1])):""):q[2]} · ${esc(SH[p.id]||p.o)} · ${esc(e&&e[2]||p.n)}`}}
   const when=q[4]==="*"?"Every "+DW[+q[1]]:DW[+q[1]]+" "+fd(ld(q[4]));
   return{k,s:q[4]==="*"?"0"+q[1]:q[4],t:`${when}, ${tRange(q[2],(WK[p.id]?.x.find(x=>x[2]===q[2]&&x[4]===q[3])||[])[3])} · ${esc(SH[p.id]||p.o)} · ${esc(q[3])}`}}).filter(Boolean).sort((a,b)=>a.s<b.s?-1:1);
  if(!L.length)return"";
- return`<h2 class="bkh">Booked classes</h2><ul class="bkl">${L.map(x=>`<li><span>${x.t}</span><button class="lnk" type="button" data-ub="${esc(x.k)}">Unbook</button></li>`).join("")}</ul><h2 class="bkh">Saved programs</h2>`}
+ return`<h2 class="bkh">Booked classes</h2><ul class="bkl">${L.map(x=>`<li><span>${x.t}</span><button class="lnk" type="button" data-ub="${esc(x.k)}">Unbook</button></li>`).join("")}</ul>`}
 function icsFor(ps){const pad=n=>String(n).padStart(2,"0"),dt=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),now=new Date(),st=now.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",tx=t=>String(t).replace(/[\\,;]/g,m=>"\\"+m).replace(/\n/g," ");
  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Courtside Board//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
  for(const p of ps)(p.ev||[]).forEach((e,i)=>{const a=ld(e[0]),b=e[1]?ld(e[1]):a;if(b<TODAY)return;const span=(b-a)/864e5,lab=e[2]||p.n,reg=/regist/i.test(lab);
@@ -1108,9 +1400,30 @@ function zUTC(y,mo,d,h,mi,tz){let t=Date.UTC(y,mo-1,d,h,mi);for(let k=0;k<2;k++)
 const alKey=(b,d)=>"al|"+b+"|"+d;
 const bwOpen=(p,d,t)=>{const o=new Date(d);o.setDate(o.getDate()-p.bw.d);const[h,m]=(p.bw.at||t||"00:00").split(":").map(Number);o.setHours(h,m,0,0);return o};
 function alState(){if(!cur||cur.ev||!cur.p.bw)return"";return S.alerts.has(cur.b+"|*")?"week":S.alerts.has(cur.b+"|"+ymd(cur.day))?"once":""}
-function alBox(){if(!cur||cur.ev)return"";const p=cur.p;if(!p.bw)return`<div class="bkbox"><span class="ahint">Booking-open alerts are available for clubs that publish a booking window (like Tennis Prime and Penn).</span></div>`;
+// Spot alerts: for clubs the spots job reads, a full or waitlist-only class can alert you when a place opens.
+const SPC=new Set(["maywood","tprime","centercourt","wilmette"]);
+function spKey(){if(!cur||cur.ev||!SPC.has(cur.p.id))return"";const p=cur.p,it=cur.it;
+ if(p.id==="wilmette"){const m=/keyword=([\d-]+)/.exec(it[5]||"");return m?"sp|wilmette|sec|"+m[1]:""}
+ const k="sp|"+p.id+"|"+ymd(cur.day)+"|"+it[2];
+ return p.id==="maywood"?k+"|"+rk(it[4])+"|"+gk(it[4]):p.id==="centercourt"&&it[5]?k+"|"+it[5].split("/").pop():k}
+function spBox(){const k=spKey();if(!k)return"";const on=S.alerts.has(k);
+ if(on)return`<div class="bkbox on"><b>🔔 Spot alert on</b><span class="ahint" style="flex-basis:100%">We check the club's booking page several times a day and alert you if a place opens for ${fd(cur.day)}.</span><button class="chip" type="button" data-al="spoff">Turn off</button></div>`;
+ if(!isFull(clsSt(cur.p,WK[cur.p.id],cur.it,cur.day))||new Date(cur.day.getTime()+864e5)<new Date())return"";
+ return`<div class="bkbox"><b>🔔 Alert me if a spot opens</b><span class="ahint" style="flex-basis:100%">This class is full. We check the club's booking page several times a day and send a phone notification (and email, if on) when a place frees up. First come, first served.</span><button class="chip" type="button" data-al="sp">Alert me</button></div>`}
+async function setSp(m){if(!sb||!me){openAcct();amsg="Sign in to get spot alerts on your phone or by email.";acctUI();return}
+ const k=spKey(),box=document.getElementById("alBox");if(!k)return;
+ if(m==="spoff"){S.alerts.delete(k);persist();await sb.from("reminders").delete().eq("user_id",me.id).eq("key",k).is("sent_at",null);box.innerHTML=alBox();return}
+ const p=cur.p,w=WK[p.id],tz=TZ[p.r]||"America/New_York",[hh,mi]=cur.it[2].split(":").map(Number),d=cur.day;
+ const end=p.id==="wilmette"&&w.t?zUTC(...w.t.split("-").map(Number),23,0,tz):zUTC(d.getFullYear(),d.getMonth()+1,d.getDate(),hh,mi,tz);
+ box.innerHTML=`<div class="bkbox"><span class="ahint">Turning on the spot alert…</span></div>`;const pushOk=await ensurePush();pushWhy=pushOk?"":pushWhy;
+ const row={user_id:me.id,key:k,fire_at:end.toISOString(),title:"A spot opened: "+(SH[p.id]||p.o.split(",")[0]),body:`${cleanL(cur.it[4])}, ${p.id==="wilmette"?"winter session":DW[d.getDay()]+" "+fd(d)+" "+tRange(cur.it[2],cur.it[3])}. Book soon, spots go fast.`,url:cur.it[5]||p.reg||p.src,email_ok:S.emailAlerts!==false};
+ const{error}=await sb.from("reminders").upsert([row],{onConflict:"user_id,key,fire_at",ignoreDuplicates:true});
+ if(error){box.innerHTML=alBox()+`<p class="ahint">Couldn't save the alert. Try again later.</p>`;return}
+ S.alerts.add(k);persist();box.innerHTML=alBox()+`<p class="ahint">${pushOk?"You'll get a notification on this device"+(S.emailAlerts!==false?" and an email if email alerts are set up.":"."):""}</p>`}
+function alBox(){const sp=spBox();return sp+alBox0(sp)}
+function alBox0(sp){if(!cur||cur.ev)return"";const p=cur.p;if(!p.bw)return sp?"":`<div class="bkbox"><span class="ahint">Booking-open alerts are available for clubs that publish a booking window (like Tennis Prime and Penn).</span></div>`;
  const st=alState(),opens=bwOpen(p,cur.day,cur.it[2]),otm=tRange(p.bw.at||cur.it[2],0);const past=opens<new Date();
- const when=past?`Booking for this date opened ${DW[opens.getDay()]} ${fd(opens)}, so you can book it now. Alerts cover the coming weeks.`:`Booking for this class opens ${DW[opens.getDay()]} ${fd(opens)} at ${otm}.`;
+ const when=past?`Booking for this date opened ${DW[opens.getDay()]} ${fd(opens)}, so you can book it now. Alerts cover the coming weeks.`:`Booking for this class opens ${DW[opens.getDay()]} ${fd(opens)} at ${otm}, <span class="cdbig" data-cd="${opens.getTime()}">${cdIn(opens-Date.now())}</span>.`;
  if(st)return`<div class="bkbox on"><b>🔔 Alert on</b> ${st==="week"?"for every week":"for "+fd(cur.day)}<span class="ahint" style="flex-basis:100%">${when} We'll alert you 15 min before.</span><button class="chip" type="button" data-al="off">Turn off</button></div>${pushHint()}`;
  return`<div class="bkbox"><b>🔔 Alert me when booking opens</b><span class="ahint" style="flex-basis:100%">${when}</span>${past?"":`<button class="chip" type="button" data-al="once">This date</button>`}<button class="chip" type="button" data-al="week">Every week</button></div>`}
 function occs(mode){const p=cur.p,w=WK[p.id],out=[],start=new Date(cur.day),lim=w&&w.t?ld(w.t):new Date(TODAY.getTime()+84*864e5);
@@ -1168,9 +1481,103 @@ function courtsView(){return`<div class="lv hv"><p class="lead">Public and club 
 <p class="note">This part is coming next. Know a good court near you? Tell us and we'll add it.</p><p><button class="reg" type="button" data-fb>Suggest a court</button></p></div>`}
 const meNow=()=>{try{return me}catch(e){return null}};
 function consentTxt(){const c=ls.get("cb.consent",null);return meNow()?"Saved to your account, so your picks follow you to any device.":c==="none"?"Not saved. Your picks reset when you close this page.":c==="local"?"Saved on this device only.":"Not chosen yet."}
-function mineLinks(){const me=meNow();return`<div class="mine"><div class="mrow"><div><b>Your data</b><span>${esc(consentTxt())}</span></div><button class="chip" type="button" data-consent>Change</button></div>
+function mineLinks(){const me=meNow();return`<div class="mine">${prefRow()}<div class="mrow"><div><b>Your data</b><span>${esc(consentTxt())}</span></div><button class="chip" type="button" data-consent>Change</button></div>
 <div class="mrow"><div><b>${me?"Signed in as "+esc(nameOf(me)):"Account"}</b><span>${me?"Saved programs, bookings and alerts sync across your devices.":"Create a free account to keep your picks on every device and get booking alerts."}</span></div><button class="chip" type="button" data-acct>${me?"Manage":"Sign in or create"}</button></div>
 <nav class="mlinks" aria-label="More"><a href="#levels">Level guide</a><a href="#help">How it works</a><button class="lnk" type="button" data-fb>Send feedback</button><button class="lnk" type="button" data-share>Share this app</button></nav></div>`}
+// Guided setup: a short chat that asks for preferences and applies them to filters and Best match.
+// Answers live in S (lvl, base, maxd, fw/fwOn, ty, pmax, wt) plus S.goal; synced inside prefs.base.pf (no new DB column).
+const GD=document.getElementById("guide"),gLog=document.getElementById("gLog"),gAns=document.getElementById("gAns"),gBar=document.querySelector("#guide .gbar i"),gSt=document.getElementById("gSt");
+const GFWO=[["wdam","Weekday mornings",[1,2,3,4,5],"am"],["wdpm","Weekday afternoons",[1,2,3,4,5],"pm"],["wdev","Weekday evenings",[1,2,3,4,5],"ev"],["weam","Weekend mornings",[0,6],"am"],["wepm","Weekend afternoons",[0,6],"pm"],["weev","Weekend evenings",[0,6],"ev"]];
+const fwSlots=k=>{const o=GFWO.find(x=>x[0]===k);return o?o[2].map(d=>d+"|"+o[3]):[]};
+const GGOALS=[["rally","Rally longer and more consistently"],["tech","Clean up my strokes"],["match","Play more points and matches"],["social","Meet people to play with"],["fit","Get fit and have fun"]];
+const GWTPICK=[["lv","Right level for me"],["di","Close to home"],["pr","Low price"],["dy","Fits my free times"],["rv","Great reviews"]];
+const GMDO=[["5","5 mi"],["10","10 mi"],["25","25 mi"],["60","60 mi"],["100","100 mi"],["0","Any distance"]];
+const GLVO=[["beg","Beginner","New, or back after many years (NTRP 1.0–2.0)"],["ab","Advanced beginner","I can rally slowly, still working on consistency (2.5–3.0)"],["int","Intermediate","I keep medium-pace rallies and play points (3.0–3.5)"],["adv","Advanced","I play matches and direct the ball (4.0+)"]];
+const wtTop=()=>{const w=okWt(S.wt);if(GWTPICK.every(x=>w[x[0]]===WT0[x[0]]))return[];return GWTPICK.map(x=>x[0]).filter(k=>w[k]===3)};
+const GS=[
+ {k:"lvl",q:()=>"Hi! A few quick taps and I'll tune the board to you. First, which sounds most like your tennis right now?",
+  opts:()=>GLVO.map(o=>[o[0],o[1],o[2]]),cur:()=>[S.lvl.split(" ")[0]],set:v=>{S.lvl=v[0]},say:()=>(GLVO.find(o=>o[0]===S.lvl.split(" ")[0])||[,"All levels"])[1]},
+ {k:"base",q:()=>"Where do you usually start from? I'll measure distance and travel time from there.",
+  opts:()=>BASES.map(b=>[b[0],b[1].split(",")[0]]).concat([["geo","Use my location"],["town","Another town…"]]),cur:()=>[S.base.k],set:null,say:()=>S.base.name||"My location"},
+ {k:"maxd",q:()=>`How far will you travel for a class from ${S.base.name||"there"}?`,
+  opts:()=>GMDO,cur:()=>[S.maxd],set:v=>{S.maxd=v[0]},say:()=>GMDO.find(o=>o[0]===S.maxd)[1]},
+ {k:"fw",multi:1,any:["any","Any time works"],q:()=>"When are you usually free to play? Pick all that fit.",
+  opts:()=>GFWO.map(o=>[o[0],o[1]]),cur:()=>{const c=GFWO.filter(o=>fwSlots(o[0]).every(s=>S.fw.includes(s))).map(o=>o[0]);return S.fwOn&&c.length?c:(ls.get("cb.gDone",null)?["any"]:[])},
+  set:v=>{if(v.includes("any")){S.fwOn=false;return}S.fw=[...new Set(v.flatMap(fwSlots))];S.fwOn=S.fw.length>0;S.dys="any"},
+  say:()=>{const c=GS[3].cur();return c.includes("any")||!c.length?"Any time works":c.map(k=>GFWO.find(o=>o[0]===k)[1]).join(", ")}},
+ {k:"ty",multi:1,any:["any","Show me everything"],q:()=>"What kind of tennis are you after?",
+  opts:()=>TYL,cur:()=>S.ty.length?S.ty:(ls.get("cb.gDone",null)?["any"]:[]),set:v=>{S.ty=v.includes("any")?[]:v},say:()=>S.ty.length?S.ty.map(k=>TYL.find(o=>o[0]===k)[1]).join(", "):"Everything"},
+ {k:"pmax",q:()=>"What's your budget for one group lesson?",
+  opts:()=>PML.map(o=>[o[0],o[0]==="0"?"No limit":o[1]]),cur:()=>[S.pmax],set:v=>{S.pmax=v[0]},say:()=>S.pmax==="0"?"No limit":PML.find(o=>o[0]===S.pmax)[1]},
+ {k:"wt",multi:1,max:2,any:["bal","A bit of everything"],q:()=>"When I rank programs as your Best match, what matters most? Pick up to two.",
+  opts:()=>GWTPICK,cur:()=>{const t=wtTop();return t.length?t:(ls.get("cb.gDone",null)?["bal"]:[])},
+  set:v=>{if(v.includes("bal")){S.wt={...WT0};return}const w={lv:2,di:1,pr:1,dy:1,rv:1};v.forEach(k=>w[k]=3);S.wt=w;S.sort="best"},
+  say:()=>{const t=wtTop();return t.length?t.map(k=>GWTPICK.find(o=>o[0]===k)[1]).join(", "):"A bit of everything"}},
+ {k:"goal",multi:1,max:2,q:()=>"Last one about tennis: what do you want out of it this season? Up to two.",
+  opts:()=>GGOALS,cur:()=>S.goal||[],set:v=>{S.goal=v},say:()=>(S.goal||[]).map(k=>GGOALS.find(o=>o[0]===k)[1]).join(", ")||"Not sure yet"},
+ {k:"save",q:()=>meNow()?`All set. I've saved this to your account (${nameOf(me)}), so it follows you to any device.`:"Where should I keep your answers?",
+  opts:()=>meNow()?[]:[["acct","Create a free account","On every device, plus booking alerts"],["local","Save on this device","No account needed"],["none","Don't save","Resets when you close the page"],["signin","I already have an account"]],
+  cur:()=>[],set:null,say:()=>({acct:"Create a free account",local:"Save on this device",none:"Don't save",signin:"Sign in"})[G.save]||""}
+];
+const G={i:0,seen:0,sel:[],save:"",busy:0};
+function gSay(i){return GS[i].say()}
+function gTip(){const g=S.goal||[],t=[];
+ if(g.includes("rally"))t.push("For consistency, look for live-ball drill clinics rather than stroke-only lessons.");
+ if(g.includes("match"))t.push("Leagues, round robins and match play sessions build point play; they're under Leagues and social play.");
+ if(g.includes("social"))t.push("Drop-ins and social play are the easiest way to meet hitting partners.");
+ if(g.includes("tech"))t.push("A few private lessons alongside a weekly clinic speed up stroke changes.");
+ return t[0]||""}
+function gSummary(){return`<ul class="gsum">${GS.slice(0,8).map((s,i)=>`<li><b>${["Level","Home base","Travel","Free times","Type","Budget","Matters most","Goals"][i]}:</b> ${esc(gSay(i))}</li>`).join("")}</ul>`}
+function gDraw(anim){const n=GS.length,i=G.i;gBar.style.width=Math.round(Math.min(i,n)/n*100)+"%";gSt.textContent=i<n?`${i+1} of ${n}`:"Done";
+ let h="";for(let j=0;j<Math.min(i,n);j++){h+=`<div class="gb bot">${esc(GS[j].q())}</div>`;if(GS[j].k!=="save"||G.save)h+=`<button type="button" class="gb me${anim&&j===i-1?" nw":""}" data-gj="${j}" aria-label="Change: ${esc(gSay(j))}">${esc(gSay(j))}</button>`}
+ if(i<n){h+=`<div class="gb bot${anim?" nw":""}" id="gCur">${esc(GS[i].q())}</div>`}
+ else{const tip=gTip();h+=`<div class="gb bot nw">Here's what I'll use. Tap any of your answers above to change it.${gSummary()}${tip?`<small>${esc(tip)}</small>`:""}</div>`}
+ gLog.innerHTML=h;
+ const cur=document.getElementById("gCur");if(anim&&cur&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const t=cur.textContent;cur.classList.add("typ");cur.textContent="•••";G.busy=1;setTimeout(()=>{cur.classList.remove("typ");cur.textContent=t;G.busy=0},380)}
+ gLog.scrollTop=gLog.scrollHeight;gOpts()}
+function gOpts(){const i=G.i,s=GS[i];
+ if(!s){gAns.innerHTML=`<div class="gnav"><button type="button" class="gback" data-gback>Back</button><button type="button" class="gnext" data-gfin>See my matches</button></div>`;gAns.querySelector(".gnext").focus();return}
+ if(s.k==="save"&&meNow()){gAns.innerHTML=`<div class="gnav"><button type="button" class="gback" data-gback>Back</button><button type="button" class="gnext" data-gnext>Show my summary</button></div>`;return}
+ const o=s.opts().concat(s.any?[s.any]:[]),sel=G.sel;
+ gAns.innerHTML=o.map(x=>`<button type="button" class="chip" data-go="${esc(x[0])}" aria-pressed="${sel.includes(x[0])}">${esc(x[1])}${x[2]?`<small>${esc(x[2])}</small>`:""}</button>`).join("")
+  +(s.k==="base"?`<form id="gTown" hidden><input type="search" id="gTownI" placeholder="Type a US city or town" aria-label="City or town" autocomplete="off" enterkeyhint="search"><button type="submit" class="gback">Find</button></form><p class="gmsg" id="gMsg" aria-live="polite"></p>`:"")
+  +`<div class="gnav">${i?`<button type="button" class="gback" data-gback>Back</button>`:`<button type="button" class="gback" data-gskip>Skip for now</button>`}${s.multi?`<button type="button" class="gnext" data-gnext${sel.length?"":" disabled"}>Next</button>`:sel.length?`<button type="button" class="gnext" data-gnext>Keep ${esc(gSay(i))}</button>`:""}</div>`;
+ const f=gAns.querySelector("[data-go]");if(f)f.focus({preventScroll:true})}
+function gGo(i,anim){G.i=i;const s=GS[i];G.sel=s?s.cur().filter(Boolean):[];G.seen=Math.max(G.seen,i);gDraw(anim)}
+function gCommit(){const s=GS[G.i];if(s.set)s.set(G.sel);memo.clear();persist();baseUI();gGo(G.i+1,true)}
+function openGuide(first){G.first=!!first;G.save="";G.seen=0;GD.hidden=false;document.body.style.overflow="hidden";gGo(0,true)}
+function closeGuide(){GD.hidden=true;document.body.style.overflow="";render()}
+GD.addEventListener("click",e=>{if(G.busy)return;const s=GS[G.i];
+ if(e.target.closest("[data-gclose]")||e.target.closest("[data-gskip]")){closeGuide();if(ls.get("cb.consent",null)==null)openConsent();return}
+ const j=e.target.closest("[data-gj]");if(j){gGo(+j.dataset.gj,false);return}
+ if(e.target.closest("[data-gback]")){gGo(Math.max(0,G.i-1),false);return}
+ if(e.target.closest("[data-gnext]")){if(s&&s.k==="save"){gFinish();return}gCommit();return}
+ if(e.target.closest("[data-gfin]")){closeGuide();location.hash="#programs";render();return}
+ const b=e.target.closest("[data-go]");if(!b||!s)return;const v=b.dataset.go;
+ if(s.k==="base"){if(v==="town"){const f=document.getElementById("gTown");f.hidden=false;document.getElementById("gTownI").focus();return}
+  if(v==="geo"){const m=document.getElementById("gMsg");m.textContent="Asking your browser for your location…";
+   if(!navigator.geolocation){m.textContent="Your browser can't share a location here. Pick a place or type a town.";return}
+   navigator.geolocation.getCurrentPosition(p=>{S.base={k:"geo",name:"My location",lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4)};G.sel=["geo"];gCommit()},()=>{m.textContent="Your browser didn't share a location. Pick a place or type a town."},{timeout:10000});return}
+  const bb=BASES.find(x=>x[0]===v);if(bb){S.base={k:bb[0],name:bb[1],lat:bb[2],lon:bb[3]};G.sel=[v];gCommit()}return}
+ if(s.k==="save"){G.save=v;gFinish();return}
+ if(s.multi){const any=s.any&&s.any[0];if(v===any)G.sel=G.sel.includes(any)?[]:[any];else{G.sel=G.sel.filter(x=>x!==any);G.sel=G.sel.includes(v)?G.sel.filter(x=>x!==v):[...G.sel,v];if(s.max&&G.sel.length>s.max)G.sel=G.sel.slice(-s.max)}
+  gAns.querySelectorAll("[data-go]").forEach(c=>c.setAttribute("aria-pressed",G.sel.includes(c.dataset.go)));const nx=gAns.querySelector("[data-gnext]");if(nx)nx.disabled=!G.sel.length;return}
+ G.sel=[v];gCommit()});
+GD.addEventListener("submit",async e=>{e.preventDefault();const q=document.getElementById("gTownI").value.trim(),m=document.getElementById("gMsg");if(q.length<2)return;m.textContent="Searching…";
+ try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&countryCode=US&name="+encodeURIComponent(q.split(",")[0].trim()));const J=await r.json();
+  const L=(J.results||[]).map(g=>{const ab=Object.keys(STN).find(k=>STN[k]===g.admin1);return{k:"town",name:(g.name+(ab?", "+ab:"")).slice(0,60),lat:+g.latitude.toFixed(4),lon:+g.longitude.toFixed(4)}});
+  if(!L.length){m.textContent="No US town found. Check the spelling.";return}
+  m.innerHTML=L.map((b,n)=>`<button type="button" class="chip" data-gt="${n}">${esc(b.name)}</button>`).join(" ");
+  m.onclick=ev=>{const t=ev.target.closest("[data-gt]");if(!t)return;S.base=L[+t.dataset.gt];G.sel=["town"];gCommit()}}catch(err){m.textContent="Couldn't search right now. Pick a place above instead."}});
+function gFinish(){const v=G.save;ls.set("cb.gDone",new Date().toISOString().slice(0,10));
+ if(!meNow()){if(v==="none"){try{Object.keys(localStorage).filter(x=>x.startsWith("cb.")).forEach(x=>localStorage.removeItem(x))}catch(err){}localStorage.setItem("cb.consent",JSON.stringify("none"))}
+  else{localStorage.setItem("cb.consent",JSON.stringify("local"));persist()}}
+ else persist();
+ G.i=GS.length;gDraw(false);
+ if((v==="acct"||v==="signin")&&typeof openAcct==="function"){closeGuide();amode=v==="acct"?"up":"in";openAcct()}}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!GD.hidden)closeGuide()});
+function prefRow(){const d=ls.get("cb.gDone",null);return`<div class="mrow"><div><b>Your tennis profile</b><span>${d?esc([gSay(0),(S.base.name||"").split(",")[0],gSay(2),S.fwOn?gSay(3):"",S.pmax!=="0"?gSay(5):""].filter(Boolean).join(" · ")):"Answer 9 quick questions and the board sorts and filters for you."}</span></div><button class="chip" type="button" data-guide>${d?"Redo":"Start"}</button></div>`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-guide]"))openGuide(false)});
 const cs=document.getElementById("consent");
 function openConsent(){const c=ls.get("cb.consent",null);
  document.getElementById("cLvl").value=S.lvl.split(" ")[0];const bs=document.getElementById("cBase");bs.innerHTML=BASES.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`).join("");bs.value=BASES.some(b=>b[0]===S.base.k)?S.base.k:"nu";
@@ -1185,7 +1592,8 @@ function render(){const h=(location.hash||"#calendar").slice(1),v=["programs","c
  view.classList.toggle("wide",v==="calendar"||v==="programs"||v==="camps");document.body.className="v-"+v;
  const tv={levels:"saved",help:"saved"}[v]||v;document.querySelectorAll("#tabs a").forEach(a=>{if(a.hash==="#"+tv)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  memo.clear();{const lv=lvlSel.querySelector(`option[value="${S.lvl}"]`);document.getElementById("ctxS").innerHTML=`<span class="cx1">${esc(S.lvl==="any"?"Any level":lvKs().map(k=>({beg:"Beginner",ab:"Adv. beginner",int:"Intermediate",adv:"Advanced"})[k]).join(" + "))} near ${esc(S.base.name||"you")}, ${S.maxd==="0"?"any distance":S.maxd+" mi"}</span><span class="ce">Change</span>`}lvlSel.querySelectorAll("[data-lv]").forEach(i=>i.checked=lvKs().includes(i.dataset.lv));mdSel.value=S.maxd;dySel.value=["any","wd","we"].includes(S.dys)?S.dys:"custom";
- const VT={calendar:"This week",programs:"Explore programs",camps:"Tennis camps across the US",courts:"Courts",saved:"Mine"};view.innerHTML=(VT[v]?`<h1 class="vt">${VT[v]}</h1>`:"")+(v==="programs"?programs(false):v==="calendar"?calendar():v==="levels"?levels():v==="help"?helpView():v==="courts"?courtsView():v==="camps"?campsView():mineLinks()+programs(true));if(v==="programs")refresh()}
+ const VT={calendar:"This week",programs:"Explore programs",camps:"Tennis camps across the US",courts:"Courts",saved:"Mine"};const nwS=v==="calendar"||v==="programs"?nwStrip(P.filter(p=>!isTrip(p)&&okDist(p)&&okLvl(p))):v==="camps"?nwStrip(P.filter(isTrip),"Camp news"):v==="saved"?nwStrip(P.filter(p=>S.saved.has(p.id)),"News from your saved clubs"):"";
+ view.innerHTML=(VT[v]?`<h1 class="vt">${VT[v]}</h1>`:"")+nwS+(v==="programs"?programs(false):v==="calendar"?calendar():v==="levels"?levels():v==="help"?helpView():v==="courts"?courtsView():v==="camps"?campsView():mineLinks()+programs(true));if(v==="programs")refresh()}
 function setBase(b){S.base=b;document.getElementById("town").value="";persist();baseUI();render()}
 sel.addEventListener("change",()=>{const k=sel.value;msg.textContent="";
  if(k==="other"){document.getElementById("ctx").open=true;document.getElementById("town").focus();sel.value=S.base.k;return}
@@ -1211,23 +1619,35 @@ lvlSel.addEventListener("change",e=>{const i=e.target.closest("[data-lv]");if(!i
 mdSel.addEventListener("change",()=>{S.maxd=mdSel.value;persist();render()});
 dySel.addEventListener("change",()=>{if(dySel.value!=="custom"){S.dys=dySel.value;persist();render()}});
 view.addEventListener("change",e=>{const t=e.target;if(t.id==="csort"){CS.sort=t.value;render();return}if(t.id==="cv"){S.cv=t.value;persist();render();return}
- if(t.id==="so2"){S.sort=t.value;persist();v0()==="programs"?refresh():render();return}
+ if(t.id==="so2"){S.sort=t.value;persist();const wp=document.getElementById("wtp");if(wp)wp.innerHTML=wtPanel();v0()==="programs"?refresh():render();return}
+ if(t.dataset.wt){S.wt[t.dataset.wt]=+t.value;persist();refresh();return}
  const f=t.dataset.f;if(!f)return;
  if(f==="lvl"){S.lvl=lvTog(t.value,t.checked);persist();render();return}
+ if(f==="hf"){S.hf=t.checked;persist();render();return}
+ if(f==="fwOn"){S.fwOn=t.checked;persist();refresh();return}
+ if(t.dataset.px){const v=t.value.trim();if(v===""||isNaN(+v))delete S.px[t.dataset.px];else S.px[t.dataset.px]=Math.max(0,Math.min(5000,+v));persist();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(f==="unk")S.unk=t.checked;else if(f==="pm")S.pmax=t.value;
  else if(f==="dw"){const a=dwFrom(S.dys).filter(x=>x!==+t.value);if(t.checked)a.push(+t.value);S.dys=dwTo(a)}
  else{const a=S[f].filter(x=>x!==t.value);if(t.checked)a.push(t.value);S[f]=a}
  persist();refresh()});
 const v0=()=>{const h=(location.hash||"#calendar").slice(1);return["programs","calendar","levels","saved","help","courts","camps"].includes(h)?h:"calendar"};
-let kwT=0;view.addEventListener("input",e=>{if(e.target.id!=="kw")return;clearTimeout(kwT);kwT=setTimeout(()=>{S.kw=e.target.value.trim().slice(0,60);refresh()},200)});
-view.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("fg"))d.open?fOpen.add(d.dataset.g):fOpen.delete(d.dataset.g);if(d.classList&&d.classList.contains("fpw")){if(d.classList.contains("cpw"))cpOpen=d.open;else fpOpen=d.open}},true);
-view.addEventListener("click",e=>{if(e.target.closest("[data-more]")){S.maxd="0";persist();render();return}
+let kwT=0;view.addEventListener("input",e=>{const r=e.target;if(r.dataset&&r.dataset.wt){const o=r.nextElementSibling;if(o)o.textContent=WTN[+r.value];r.setAttribute("aria-valuetext",WTN[+r.value]);return}if(e.target.id!=="kw")return;clearTimeout(kwT);kwT=setTimeout(()=>{S.kw=e.target.value.trim().slice(0,60);refresh()},200)});
+view.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("fg"))d.open?fOpen.add(d.dataset.g):fOpen.delete(d.dataset.g);if(d.classList&&d.classList.contains("wtp"))wtOpen=d.open;if(d.classList&&d.classList.contains("fpw")){if(d.classList.contains("cpw"))cpOpen=d.open;else fpOpen=d.open}},true);
+view.addEventListener("click",e=>{{const j=e.target.closest("[data-stj]");if(j){const t=document.getElementById(j.dataset.stj);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});return}}if(e.target.closest("[data-more]")){S.maxd="0";persist();render();return}
  const cf=e.target.closest("[data-cf]");if(cf){const[f,v]=cf.dataset.cf.split("|");CS[f]=CS[f]===v?"":v;const y=window.scrollY;render();window.scrollTo(0,y);return}
  const cg=e.target.closest("[data-cg]");if(cg){const k=cg.dataset.cg;S.booked.has(k)?S.booked.delete(k):S.booked.add(k);persist();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(e.target.closest("[data-unk]")){S.unk=true;persist();refresh();return}
+ if(e.target.closest("[data-wtreset]")){S.wt={...WT0};persist();const wp=document.getElementById("wtp");if(wp)wp.innerHTML=wtPanel();refresh();return}
+ const ra=e.target.closest("[data-rate]");if(ra){const[id,n]=ra.dataset.rate.split("|");rateIt(id,+n);return}
+ const fwb=e.target.closest("[data-fw]");if(fwb){const k=fwb.dataset.fw;S.fw=S.fw.includes(k)?S.fw.filter(x=>x!==k):[...S.fw,k];if(!S.fw.length)S.fwOn=false;else if(!S.fwOn&&S.fw.length===1)S.fwOn=true;persist();refresh();return}
+ const fwq=e.target.closest("[data-fwq]");if(fwq){fwPreset(fwq.dataset.fwq);persist();refresh();return}
+ const alq=e.target.closest("[data-alq]");if(alq){quickAlert(alq);return}
+ const cmb=e.target.closest("[data-cmp]");if(cmb){const id=cmb.dataset.cmp;S.cmp=S.cmp.includes(id)?S.cmp.filter(x=>x!==id):[...S.cmp,id].slice(-3);persist();const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(e.target.closest("[data-cmpgo]")){openCompare();return}
+ if(e.target.closest("[data-cmpclr]")){S.cmp=[];persist();const y=window.scrollY;render();window.scrollTo(0,y);return}
  const dq=e.target.closest("[data-dq]");if(dq){S.dys=dq.dataset.dq||"any";persist();refresh();return}
- if(e.target.closest("[data-freset]")){S.dys="any";S.tb=[];S.ty=[];S.sn=[];S.pmax="0";S.kw="";S.unk=true;persist();const k=document.getElementById("kw");if(k)k.value="";refresh();return}
- const rm=e.target.closest("[data-rm]");if(rm){const[f,v]=rm.dataset.rm.split("|");if(f==="kw"){S.kw="";const k=document.getElementById("kw");if(k)k.value=""}else if(f==="pm")S.pmax="0";else if(f==="dw")S.dys=dwTo(dwFrom(S.dys).filter(x=>x!==+v));else S[f]=S[f].filter(x=>x!==v);persist();refresh();return}
+ if(e.target.closest("[data-freset]")){S.fwOn=false;S.dys="any";S.tb=[];S.ty=[];S.sn=[];S.pmax="0";S.kw="";S.unk=true;S.hf=false;persist();const k=document.getElementById("kw");if(k)k.value="";refresh();return}
+ const rm=e.target.closest("[data-rm]");if(rm){const[f,v]=rm.dataset.rm.split("|");if(f==="kw"){S.kw="";const k=document.getElementById("kw");if(k)k.value=""}else if(f==="fw")S.fwOn=false;else if(f==="pm")S.pmax="0";else if(f==="dw")S.dys=dwTo(dwFrom(S.dys).filter(x=>x!==+v));else S[f]=S[f].filter(x=>x!==v);persist();refresh();return}
  const w=e.target.closest("[data-w]");if(w){wkOff=w.dataset.w==="0"?0:wkOff+ +w.dataset.w;render();return}
  const ic=e.target.closest("[data-ics]");if(ic){const p=P.find(x=>x.id===ic.dataset.ics);if(p)dlIcs([p],"courtside-"+p.id);return}
  if(e.target.closest("[data-icsall]")){dlIcs(P.filter(p=>S.saved.has(p.id)),"courtside-saved");return}
@@ -1235,23 +1655,46 @@ view.addEventListener("click",e=>{if(e.target.closest("[data-more]")){S.maxd="0"
  const ci=e.target.closest(".ci");if(ci){openSheet(ci);return}
  const s=e.target.closest("[data-s]");if(s){const id=s.dataset.s;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();v0()==="programs"?refresh():render()}});
 sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest(".x"))return closeSheet();
+ const ra=e.target.closest("[data-rate]");if(ra){const[id,n]=ra.dataset.rate.split("|");rateIt(id,+n);return}
  const bk=e.target.closest("[data-bk]");if(bk)return setBk(bk.dataset.bk);
- const al=e.target.closest("[data-al]");if(al)return setAl(al.dataset.al);
+ const al=e.target.closest("[data-al]");if(al)return /^sp/.test(al.dataset.al)?setSp(al.dataset.al):setAl(al.dataset.al);
  const ic=e.target.closest("[data-ics]");if(ic){const p=P.find(x=>x.id===ic.dataset.ics);if(p)dlIcs([p],"courtside-"+p.id);return}
  const s=e.target.closest("[data-s]");if(s){const id=s.dataset.s;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();const on=S.saved.has(id);s.setAttribute("aria-pressed",on);s.textContent=on?"Saved ✓":"☆ Save";render()}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSheet()});
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 baseUI();render();
+// Live spots from the clubs' booking pages, refreshed several times a day by a GitHub job (status.json).
+function applySt(J){let n=0;
+ for(const c of J.cls||[]){const w=WK[c.p];if(!w||!c.date||!c.t)continue;const day=ld(c.date),dw=String(day.getDay());
+  const byU=c.u&&w.x.some(x=>x[5]===c.u);let C=w.x.filter(it=>it[1].includes(dw)&&it[2]===c.t&&(c.p!=="maywood"||rk(it[4])===c.r)&&(!byU||it[5]===c.u)&&inR(it,day));if(C.length>1)C=C.filter(it=>gk(it[4])===c.g);if(C.length!==1)continue;
+  const it=C[0];it[7]=it[7]||{};(it[7].d=it[7].d||{})[c.date]=c.st;n++}
+ const wx=WK.wilmette?WK.wilmette.x:[];for(const[k,v]of Object.entries(J.sec||{}))if(v)for(const it of wx)if(it[5]&&it[5].includes("keyword="+k)){it[7]={...(it[7]||{}),s:v};n++}
+ const pv=J.prev||{};for(const p of["maywood","tprime","centercourt","wilmette"])if(WK[p]&&pv[p]){const s=ymd(new Date(pv[p]));if(!WK[p].ck||s>WK[p].ck)WK[p].ck=s}
+ // A club that stopped posting new classes (found by the daily refresh): end its schedule at the last posted date and say so.
+ for(const[p,v]of Object.entries(J.paused||{})){const w=WK[p],q=P.find(x=>x.id===p);if(!w||!v||!/^\d{4}-\d{2}-\d{2}$/.test(v.after)||!v.ck||Date.now()-Date.parse(v.ck)>7*864e5)continue;
+  if(!w.t||v.after<w.t){w.t=v.after;n++}const note=`No classes posted after ${ld(v.after).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}, so booking alerts for later dates are on hold.`;
+  if(q&&!String(q.when).includes("No classes posted after"))q.when=note+" "+q.when}
+ return n}
+fetch("status.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(J=>{if(J&&applySt(J)){if(typeof memo!=="undefined")memo.clear();render()}}).catch(()=>{});
 function applyRemote(d){if(!d)return;
  if(Array.isArray(d.saved))S.saved=new Set([...S.saved,...d.saved.filter(x=>typeof x==="string")]);
  if(Array.isArray(d.booked))S.booked=new Set([...S.booked,...d.booked.filter(x=>typeof x==="string")].slice(0,500));
  if(Array.isArray(d.alerts))S.alerts=new Set([...S.alerts,...d.alerts.filter(x=>typeof x==="string")].slice(0,300));
- if(d.lvl&&okLvS(d.lvl))S.lvl=d.lvl;if(["dist","soon","price","fit"].includes(d.sort))S.sort=d.sort;
+ if(d.lvl&&okLvS(d.lvl))S.lvl=d.lvl;if(SORTS.some(x=>x[0]===d.sort))S.sort=d.sort;if(d.wt)S.wt=okWt(d.wt);
  if(["5","10","25","60","100","250","0"].includes(String(d.maxd)))S.maxd=String(d.maxd);if(okDys(d.dys))S.dys=d.dys;if(["all","sb","b"].includes(d.cv))S.cv=d.cv;
- if(d.base&&typeof d.base.lat==="number")S.base={k:String(d.base.k),name:String(d.base.name||""),lat:d.base.lat,lon:d.base.lon}}
+ if(d.base&&typeof d.base.lat==="number")S.base={k:String(d.base.k),name:String(d.base.name||""),lat:d.base.lat,lon:d.base.lon};
+ const pf=d.base&&d.base.pf;if(pf&&typeof pf==="object"){if(Array.isArray(pf.goal))S.goal=pf.goal.filter(x=>typeof x==="string").slice(0,3);if(Array.isArray(pf.fw))S.fw=pf.fw.filter(x=>/^[0-6]\|(am|pm|ev)$/.test(x));if(typeof pf.fwOn==="boolean")S.fwOn=pf.fwOn&&S.fw.length>0;
+  if(Array.isArray(pf.ty))S.ty=pf.ty.filter(x=>TYL.some(o=>o[0]===x));if(PML.some(o=>o[0]===pf.pmax))S.pmax=pf.pmax;if(pf.wt&&!d.wt)S.wt=okWt(pf.wt);if(typeof pf.g==="string"&&/^\d{4}-\d\d-\d\d$/.test(pf.g))ls.set("cb.gDone",pf.g)}}
 const CFG=window.COURTSIDE_CONFIG||{},acctBtn=document.getElementById("acctBtn"),acctSheet=document.getElementById("acctSheet"),acctBody=document.getElementById("acctBody");
 let sb=null,me=null,amode="in",amsg="";
 try{if(CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase)sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey)}catch(e){sb=null}
+async function loadStats(rerender){if(!sb)return;try{const{data,error}=await sb.rpc("rating_stats");if(error)throw error;RV={};for(const x of data||[])RV[x.pid]={a:[+x.avg,+x.n]};if(rerender){memo.clear();render()}}catch(e){}}
+async function loadMine(){MYR={};if(!sb||!meNow())return;try{const{data}=await sb.from("ratings").select("pid,stars").eq("user_id",me.id);for(const x of data||[])MYR[x.pid]=x.stars}catch(e){}}
+function paintRate(id,msg){const p=P.find(x=>x.id===id);if(!p)return;document.querySelectorAll(".rate").forEach(el=>{if(el.querySelector(`[data-rate^="${CSS.escape(id)}|"]`)){el.outerHTML=rateRow(p).replace("</div>",msg?`<span class="rmsg">${esc(msg)}</span></div>`:"</div>")}})}
+async function rateIt(id,n){if(!sb||!meNow())return openAcct();const old=MYR[id]||0;if(n)MYR[id]=n;else delete MYR[id];paintRate(id,"Saving…");
+ try{const r=n?await sb.from("ratings").upsert({user_id:me.id,pid:id,stars:n,updated_at:new Date().toISOString()}):await sb.from("ratings").delete().eq("user_id",me.id).eq("pid",id);if(r.error)throw r.error;paintRate(id,n?"Thanks, saved":"Cleared");loadStats(false)}
+ catch(err){if(old)MYR[id]=old;else delete MYR[id];paintRate(id,"Couldn't save. Try again.")}}
+loadStats(true);
 const nameOf=u=>(u.user_metadata&&u.user_metadata.name)||u.email.split("@")[0];
 function acctUI(){acctBtn.hidden=!sb;acctBtn.textContent=me?"👤 "+nameOf(me):"Sign in";
  if(me){acctBody.innerHTML=`<p>Signed in as <b>${esc(me.email)}</b>. Your level, home base, saved programs and bookings are kept in your account, so they follow you to any phone or computer.</p><label class="arow" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="emAl" ${S.emailAlerts!==false?"checked":""}> Also email me booking alerts</label><div class="arow"><button class="abig" type="button" data-out>Sign out</button></div><details><summary>Delete my saved data</summary><p>This removes your saved programs, bookings and settings from your account. It can't be undone.</p><button class="lnk danger" type="button" data-wipe>Delete my saved data</button></details><p class="amsg" aria-live="polite">${esc(amsg)}</p>`;return}
@@ -1273,11 +1716,11 @@ acctSheet.addEventListener("submit",async e=>{e.preventDefault();const F=new For
  let r;if(amode==="up")r=await sb.auth.signUp({email,password:pw,options:{data:{name:String(F.get("name")||"").trim().slice(0,40)}}});else r=await sb.auth.signInWithPassword({email,password:pw});
  if(r.error){amsg=/invalid login/i.test(r.error.message)?"Email or password is wrong.":/already registered/i.test(r.error.message)?"That email already has an account. Sign in instead.":r.error.message;acctUI();return}
  if(amode==="up"&&!r.data.session){amsg="Account created. Check your email to confirm it, then sign in.";amode="in";acctUI();return}});
-async function onUser(u,out){me=u;acctUI();checkAdmin();
+async function onUser(u,out){me=u;acctUI();checkAdmin();loadMine().then(()=>{if(Object.keys(MYR).length)render()});
  if(!u){dbRef=null;if(out){S.saved=new Set();S.booked=new Set();S.alerts=new Set();ls.set("cb.saved",[]);ls.set("cb.booked",[]);ls.set("cb.alerts",[]);render()}return}
  try{const{data,error}=await sb.from("prefs").select("*").eq("user_id",u.id).maybeSingle();if(error)throw error;
   applyRemote(data);baseUI();render();
-  dbRef={set:d=>sb.from("prefs").upsert({user_id:u.id,...d,updated_at:new Date().toISOString()}).then(r=>{if(r.error&&/alerts/.test(r.error.message||"")){const{alerts,...o}=d;return sb.from("prefs").upsert({user_id:u.id,...o,updated_at:new Date().toISOString()}).then(q=>{if(q.error)throw q.error})}if(r.error)throw r.error})};persist();
+  dbRef={set:d=>sb.from("prefs").upsert({user_id:u.id,...d,updated_at:new Date().toISOString()}).then(r=>{if(r.error&&/alerts|wt/.test(r.error.message||"")){const{alerts,wt,...o}=d;return sb.from("prefs").upsert({user_id:u.id,...o,updated_at:new Date().toISOString()}).then(q=>{if(q.error)throw q.error})}if(r.error)throw r.error})};persist();
   if(!acctSheet.hidden)closeAcct()}catch(err){amsg="Signed in, but your saved data couldn't load. Try again later.";acctUI()}}
 if(sb){acctUI();let last;sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?ses.user:null;if(ev!=="SIGNED_OUT"&&(u?u.id:null)===(last?last.id:null))return;last=u;setTimeout(()=>onUser(u,ev==="SIGNED_OUT"),0)})}
 const fbSheet=document.getElementById("fbSheet"),fbBody=document.getElementById("fbBody"),fbN=document.getElementById("fbN");
@@ -1331,7 +1774,7 @@ document.getElementById("installBtn").addEventListener("click",async()=>{if(inst
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!acctSheet.hidden)closeAcct()});
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
-if(ls.get("cb.consent",null)==null)setTimeout(openConsent,300);
+if(ls.get("cb.consent",null)==null)setTimeout(()=>openGuide(true),300);
 document.addEventListener("click",e=>{if(e.target.closest("[data-consent]")){openConsent();return}if(e.target.closest("[data-acct]")){openAcct();return}if(e.target.closest("[data-fb]")){document.getElementById("fbBtn").click()}if(e.target.closest("[data-share]")){document.getElementById("shareBtn").click()}});
 }
 </script>
