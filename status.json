@@ -1,5 +1,5 @@
 {
- "ck": "2026-12-17T17:16:15.302Z",
+ "ck": "2026-12-18T02:30:13.916Z",
  "ok": {
   "wilmette": true,
   "maywood": false,
@@ -27,12 +27,30 @@
   },
   {
    "p": "centercourt",
+   "date": "2026-12-17",
+   "t": "20:30",
+   "r": "",
+   "g": "",
+   "st": "di",
+   "u": "https://centercourtchatham.playbypoint.com/programs/adult-tennis-2-0---2-5-evening-fall"
+  },
+  {
+   "p": "centercourt",
    "date": "2026-12-18",
    "t": "09:00",
    "r": "",
    "g": "",
    "st": "fu",
    "u": "https://centercourtchatham.playbypoint.com/programs/fast-start-beginner-basics-friday-9am-fall-"
+  },
+  {
+   "p": "centercourt",
+   "date": "2026-12-18",
+   "t": "09:00",
+   "r": "",
+   "g": "",
+   "st": "fu",
+   "u": "https://centercourtchatham.playbypoint.com/programs/women-s-clinic-2-5-friday-9am-fall-"
   },
   {
    "p": "centercourt",
@@ -51,6 +69,15 @@
    "g": "",
    "st": "di",
    "u": "https://centercourtchatham.playbypoint.com/programs/adult-tennis-academy-friday-1030am-fall-"
+  },
+  {
+   "p": "centercourt",
+   "date": "2026-12-19",
+   "t": "13:00",
+   "r": "",
+   "g": "",
+   "st": "di",
+   "u": "https://centercourtchatham.playbypoint.com/programs/fast-start-tennis-beginner-basics-saturday-sunday-fall-winter-spring"
   },
   {
    "p": "centercourt",
@@ -81,15 +108,6 @@
   },
   {
    "p": "centercourt",
-   "date": "2026-12-18",
-   "t": "09:00",
-   "r": "",
-   "g": "",
-   "st": "fu",
-   "u": "https://centercourtchatham.playbypoint.com/programs/women-s-clinic-2-5-friday-9am-fall-"
-  },
-  {
-   "p": "centercourt",
    "date": "2026-12-21",
    "t": "19:30",
    "r": "",
@@ -108,15 +126,6 @@
   },
   {
    "p": "centercourt",
-   "date": "2026-12-23",
-   "t": "20:30",
-   "r": "",
-   "g": "",
-   "st": "di",
-   "u": "https://centercourtchatham.playbypoint.com/programs/women-s-clinic-3-0-evening-fall-winter-spring"
-  },
-  {
-   "p": "centercourt",
    "date": "2026-12-22",
    "t": "20:30",
    "r": "",
@@ -126,21 +135,12 @@
   },
   {
    "p": "centercourt",
-   "date": "2026-12-17",
+   "date": "2026-12-23",
    "t": "20:30",
    "r": "",
    "g": "",
    "st": "di",
-   "u": "https://centercourtchatham.playbypoint.com/programs/adult-tennis-2-0---2-5-evening-fall"
-  },
-  {
-   "p": "centercourt",
-   "date": "2026-12-19",
-   "t": "13:00",
-   "r": "",
-   "g": "",
-   "st": "di",
-   "u": "https://centercourtchatham.playbypoint.com/programs/fast-start-tennis-beginner-basics-saturday-sunday-fall-winter-spring"
+   "u": "https://centercourtchatham.playbypoint.com/programs/women-s-clinic-3-0-evening-fall-winter-spring"
   }
  ],
  "sec": {
@@ -163,7 +163,7 @@
   "maywood": null,
   "tprime": null,
   "centercourt": "2026-12-17T21:34:53Z",
-  "wilmette": "2026-12-17T17:16:15.302Z"
+  "wilmette": "2026-12-18T02:30:13.916Z"
  },
  "paused": {
   "tprime": {
