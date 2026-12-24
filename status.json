@@ -1,7 +1,7 @@
 {
- "ck": "2026-12-24T03:28:55.176Z",
+ "ck": "2026-12-24T17:50:36.043Z",
  "ok": {
-  "wilmette": false,
+  "wilmette": true,
   "maywood": false,
   "tprime": false,
   "centercourt": true
@@ -163,7 +163,7 @@
   "maywood": null,
   "tprime": null,
   "centercourt": "2026-12-17T21:34:53Z",
-  "wilmette": "2026-12-23T17:58:40.051Z"
+  "wilmette": "2026-12-24T17:50:36.043Z"
  },
  "paused": {
   "tprime": {
