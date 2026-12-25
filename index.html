@@ -6,6 +6,7 @@
 <title>Courtside Board · adult tennis clinics and camps</title>
 <meta name="description" content="Adult tennis clinics, lessons and camps near Northwestern (Evanston), in North Jersey and across the US, by level, with a weekly calendar, bookings and saved lists.">
 <meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -637,13 +638,65 @@ nav#tabs a svg{width:20px;height:20px}
 .gans .gmsg{width:100%;font-size:13px;color:var(--mute);margin:0}
 .gsum{margin:4px 0 0;padding:0;list-style:none;font-size:14px}.gsum li{padding:1px 0}.gsum b{font-weight:600}
 @media(prefers-reduced-motion:no-preference){.gb.nw{animation:gin .2s ease-out}@keyframes gin{from{opacity:0;transform:translateY(6px)}}}
+/* Ask Courtside */
+#ask .gin{max-width:560px}
+.gb.me2{align-self:flex-end;background:var(--court);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+.acards{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.acard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.acard b{display:block;font-size:14px}.acard span{display:block;font-size:14px}.acard small{display:block;color:var(--mute);font-size:13px;margin:0}
+.acb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.acb .chip{min-height:36px;padding:4px 12px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.acb .chip[aria-pressed=true]{background:var(--tint);border-color:var(--court);color:var(--court)}
+.asug{display:flex;flex-wrap:wrap;gap:6px}.asug .chip{min-height:38px;padding:6px 12px;font-size:14px;text-align:left}
+#aF{display:flex;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+#aF textarea{flex:1;font:16px/1.35 var(--fs);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;resize:none;min-height:44px;max-height:120px;background:var(--card);color:var(--ink)}
+#aF .gnext{flex:0 0 auto;padding:0 18px;font:700 15px var(--fs);min-height:44px;border:0;border-radius:22px;background:var(--court);color:#fff;cursor:pointer}#aF .gnext:disabled{opacity:.45}
+.afoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);margin-top:6px}
+.afoot .lnk{font-size:12px}
+
+.secn{margin:2px 0 8px;font:500 13px/1.4 var(--fs);color:var(--mute)}.secn a{color:var(--link);font-weight:600}
+/* Declutter pass (Dec 17): calmer cards, fewer labels, more air */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cd2 .facts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font:500 14px/1.4 var(--fs);color:var(--ink)}
+.cd2 .facts li{display:inline-flex;align-items:baseline}
+.cd2 .facts{gap:5px 16px!important}
+.cd2 .facts li::before{content:"";flex:none;width:13px;height:13px;margin-right:5px;align-self:center;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.cd2 .facts li[data-k="Price"]::before,.cd2 .facts li[data-k="All in"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zm4.5-4.5a1.5 1.5 0 1 0 0 .01z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zm4.5-4.5a1.5 1.5 0 1 0 0 .01z'/%3E%3C/svg%3E")}
+.cd2 .facts li[data-k="Dates"]::before,.cd2 .facts li[data-k="Booking"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2h2v2h6V2h2v2h3v17H4V4h3zm-1 7v10h12V9z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2h2v2h6V2h2v2h3v17H4V4h3zm-1 7v10h12V9z'/%3E%3C/svg%3E")}
+.cd2 .facts li[data-k="Group"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='9' cy='7' r='3.5'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M2 20c0-4 3-6 7-6s7 2 7 6zm15-6c3 0 5 2 5 5h-5z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='9' cy='7' r='3.5'/%3E%3Ccircle cx='17' cy='9' r='2.5'/%3E%3Cpath d='M2 20c0-4 3-6 7-6s7 2 7 6zm15-6c3 0 5 2 5 5h-5z'/%3E%3C/svg%3E")}
+.cd2 .facts li[data-k="Dates"],.cd2 .facts li[data-k="Booking"],.cd2 .facts li[data-k="Group"]{color:var(--mute)}
+.cd2 .facts li[data-k="All in"]{flex-basis:100%}
+.cd2 .tags{margin:2px 0 10px}
+.cd2 .tag{font-size:11.5px;padding:5px 8px}
+.cd2 .chd{margin-bottom:6px}
+.cd2 .org{font-size:13.5px}
+.cd2 .nwl{margin:0 0 10px;gap:3px;font-size:13px}
+.cd2 .nwl li>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd2 .nwk{font-size:10.5px;letter-spacing:.04em}
+.cd2 .why{color:#3d4a63;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd2:has(.more[open]) .why,.cd2:has(.more[open]) .nwl li>span:last-child{-webkit-line-clamp:unset;display:block}
+.secs>summary .stck,.cd2 .secs>summary .stck{flex-basis:100%;font:500 12px/1.3 var(--fs);color:var(--mute);margin-top:-2px}
+.cd2 .secs>summary{padding:10px 0 6px;row-gap:0;min-height:0}
+.cd2 .more>summary{padding:6px 0;min-height:36px}
+.cd2 .foot{padding-top:10px}
+@media(min-width:601px){.cd2{padding:18px 22px}}
+@media(min-width:900px){.fg{padding:7px 0}.fg>legend{padding-top:7px;font-size:14px}.fch{gap:6px}
+.fch .fo{min-height:36px;padding:4px 12px;font-size:14px}.fch .fq button{min-height:36px}
+.fwg .fch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.fwg .fwtop{flex:0 1 auto}.fwg .fwd[open]{flex-basis:100%}}
+@media(max-width:600px){.cd2 .facts{font-size:13.5px}
+.wkbar h2{flex:1 1 auto!important;margin-right:4px}
+.wkbar .chip{padding:4px 10px}
+
+.wkbar .cvl:not(.hfl){flex:1 1 60%}
+.wkbar .hfl{flex:0 0 auto}
+.wkbar select{min-height:38px}}
 </style>
 </head>
 <body>
+
 <header>
 <svg class="lines" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><rect x="20" y="20" width="360" height="160"/><line x1="20" y1="40" x2="380" y2="40"/><line x1="20" y1="160" x2="380" y2="160"/><line x1="200" y1="20" x2="200" y2="180" stroke-width="3"/><line x1="110" y1="40" x2="110" y2="160"/><line x1="290" y1="40" x2="290" y2="160"/><line x1="110" y1="100" x2="290" y2="100"/></g></svg>
 <div class="wrap">
-<div class="acct" id="acct"><button class="abtn dko" type="button" id="fbBtn">Feedback<span class="fbn" id="fbN" hidden></span></button><button class="abtn dko" type="button" id="shareBtn">Share</button><button class="abtn" type="button" id="acctBtn" hidden>Sign in</button></div>
+<div class="acct" id="acct"><button class="abtn" type="button" data-ask>✦ Ask</button><button class="abtn dko" type="button" id="fbBtn">Feedback<span class="fbn" id="fbN" hidden></span></button><button class="abtn dko" type="button" id="shareBtn">Share</button><button class="abtn" type="button" id="acctBtn" hidden>Sign in</button></div>
 <h1><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#1f4e9e"/><path d="M4 7c6 3 6 13 0 16M26 7c-6 3-6 13 0 16" stroke="#fff" stroke-width="2" fill="none"/></svg>Courtside Board</h1>
 <p class="sub">Adult clinics, drop-ins, coaches and camps in Evanston near Northwestern, North Jersey, New York City, Philadelphia and San Francisco, plus the best-value camps across the US.</p>
 <details class="ctx" id="ctx"><summary id="ctxS">Your filters</summary>
@@ -667,6 +720,7 @@ nav#tabs a svg{width:20px;height:20px}
 <div id="acctSheet" class="ovl" role="dialog" aria-modal="true" aria-labelledby="acctH" hidden><div class="sheet-in"><button class="x" type="button" data-close>✕ Close</button><h2 id="acctH" class="ah">Your account</h2><div id="acctBody"></div></div></div>
 <div id="consent" class="ovl" role="dialog" aria-modal="true" aria-labelledby="cH" hidden><div class="sheet-in cin"><h2 id="cH" class="ah">Welcome to Courtside Board</h2><p class="lead">Adult tennis classes you can book this week, checked on each club's own site.</p><div class="cgrid"><label><span>My level</span><select id="cLvl"><option value="beg">Beginner (1.0–2.0)</option><option value="ab">Advanced beginner (2.5–3.0)</option><option value="int">Intermediate (3.0–3.5)</option><option value="adv">Advanced (4.0+)</option><option value="any">All levels</option></select></label><label><span>Near</span><select id="cBase"></select></label></div><p class="chave">Already have an account? <button type="button" class="lnk" data-cs="signin">Sign in</button></p><h3 class="ch3">Can we save your picks?</h3><p class="note">We'd save your level, home base, saved classes and bookings so the app opens ready for you next time. Nothing is shared or sold, and you can change this anytime under Mine.</p><div class="cbtns"><button type="button" data-cs="acct">Create a free account<small>Your picks on every device, plus booking alerts</small></button><button type="button" data-cs="local">Save on this device<small>No account needed</small></button><button type="button" data-cs="none">Don't save anything<small>Everything resets when you close the page</small></button></div></div></div>
 <div id="guide" class="ovl" role="dialog" aria-modal="true" aria-labelledby="gH" hidden><div class="sheet-in gin"><div class="ghd"><h2 id="gH">Set up your board</h2><span class="gst" id="gSt"></span><button class="x" type="button" data-gclose aria-label="Close setup">✕</button></div><div class="gbar"><i></i></div><div id="gLog" class="glog" aria-live="polite"></div><div id="gAns" class="gans"></div></div></div>
+<div id="ask" class="ovl" role="dialog" aria-modal="true" aria-labelledby="aH" hidden><div class="sheet-in gin"><div class="ghd"><h2 id="aH">Ask Courtside</h2><button class="x" type="button" data-aclose aria-label="Close assistant">✕</button></div><div id="aLog" class="glog" aria-live="polite"></div><form id="aF"><textarea id="aIn" rows="1" maxlength="1500" placeholder="Ask, or tell me your schedule" aria-label="Your message"></textarea><button class="gnext" id="aSend" type="submit">Send</button></form><div class="afoot"><span>AI can be wrong. Check the club's page before you book.</span><span><span id="aLeft"></span> <button type="button" class="lnk" data-aclear>New chat</button></span></div></div></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Class details" hidden><div class="sheet-in"><button class="x" type="button" aria-label="Close">✕ Close</button><div id="sheetBody"></div></div></div>
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
@@ -1056,8 +1110,8 @@ function card(p,open,inSheet){const f=fit(p),sv=S.saved.has(p.id),nx=nextTxt(p),
  if(ok(p.size))F.push(["Group",/^[\d–-]+$/.test(p.size)?p.size+" players":p.size]);
  if(nx)F.push(["Dates",nx]);else if(p.bw)F.push(["Booking","Opens "+p.bw.d+" days ahead"]);
  return`<article class="card cd2"><div class="chd"><h3>${esc(p.n)}</h3><p class="org">${esc(p.o)}</p>${isTrip(p)?`<p class="plc">${esc((p.where||"").split(",").slice(-2).join(",").trim())}</p>`:""}</div>
-<div class="tags"><span class="tag tag-ty">${esc(tyBadge(p))}</span>${f&&f[1]!=="Open to your level"?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${rvTag(p)}${!isTrip(p)&&S.sort==="best"&&v0()==="programs"?mTag(p):""}${!isTrip(p)&&S.sort==="open"&&openCnt(p)!=null?`<span class="tag tag-op">${openCnt(p)} open in next 2 weeks</span>`:""}</div>
-${nwLine(p)}${F.length?`<dl class="kv">${F.slice(0,4).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`:""}
+<div class="tags"><span class="tag tag-ty">${esc(tyBadge(p))}</span>${f&&f[1]!=="Open to your level"&&!(f[0]==="good"&&!isTrip(p)&&S.sort==="best"&&v0()==="programs")?`<span class="tag fit-${f[0]}">${f[1]}</span>`:""}${rvTag(p)}${!isTrip(p)&&S.sort==="best"&&v0()==="programs"?mTag(p):""}${!isTrip(p)&&S.sort==="open"&&openCnt(p)!=null?`<span class="tag tag-op">${openCnt(p)} open in next 2 weeks</span>`:""}</div>
+${nwLine(p)}${F.length?`<ul class="facts">${F.slice(0,4).map(([k,v])=>`<li data-k="${k}"><span class="sr">${k}: </span>${esc(v)}</li>`).join("")}</ul>`:""}
 <p class="why">${esc(p.why)}${p.cx?` ${esc(cxShort(p.cx))}.`:""}</p>
 ${isTrip(p)?campStrip(p):""}${inSheet?"":secs(p,cl)}<details class="more"><summary>More details</summary>
 ${p.mob?"":tripHtml(p)}
@@ -1112,7 +1166,7 @@ function fitsWeek(p){if(!fwOnNow())return true;const w=WK[p.id];
 function fwSum(){if(!S.fw.length)return"No free times picked yet";const n=S.fw.length;return n+" free time"+(n===1?"":"s")+" a week"}
 function fwGroup(){const cell=(d,tb)=>{const on=fwHas(d,tb),lab=DWL[d]+" "+TBL.find(x=>x[0]===tb)[1].toLowerCase();return`<button type="button" class="fwc${on?" on":""}" data-fw="${d}|${tb}" aria-pressed="${on}" aria-label="${lab}">${on?"✓":""}</button>`};
  return`<fieldset class="fg fwg" data-g="fw"><legend>Fits my week</legend><div class="fch"><div class="fwtop"><label class="fwon"><input type="checkbox" data-f="fwOn"${S.fwOn?" checked":""}${S.fw.length?"":" disabled"}><span>Only classes in my free times</span></label><span class="fwsum" id="fwSum">${esc(fwSum())}</span></div>
-<details class="fwd"${S.fw.length?"":" open"}><summary>${S.fw.length?"Edit my free times":"Pick the times you're free"}</summary>
+<details class="fwd"><summary>${S.fw.length?"Edit my free times":"Pick the times you're free"}</summary>
 <div class="fwgrid" role="group" aria-label="My free times"><span></span>${TBL.map(([v,l,sub])=>`<span class="h">${l}<small>${sub}</small></span>`).join("")}${[1,2,3,4,5,6,0].map(d=>`<span class="dl">${DW[d]}</span>${TBL.map(([v])=>cell(d,v)).join("")}`).join("")}</div>
 <div class="fwq"><button type="button" data-fwq="wdev">Weekday evenings</button><button type="button" data-fwq="we">Weekends, any time</button><button type="button" data-fwq="am">Mornings</button><button type="button" data-fwq="clr">Clear</button></div></details></div></fieldset>`}
 function fwPreset(k){const a=new Set(S.fw);
@@ -1216,8 +1270,8 @@ function secs(p,cl){const w=WK[p.id];
  if(!rows.length)return hid?`<p class="hfn">${hid} full class time${hid===1?"":"s"} hidden</p>`:"";
  rows.sort((a,b)=>((a.d+6)%7)-((b.d+6)%7)||a.it[2].localeCompare(b.it[2]));
  const span=w.f&&w.t?`${fd(ld(w.f))}–${fd(ld(w.t))}`:w.t?"until "+fd(ld(w.t)):"weekly";
- return`<details class="secs"><summary>${rows.length} class time${rows.length===1?"":"s"}${S.lvl!=="any"?" for your level":""}, ${esc(span)}${w.ck?`<span class="stck">. Spots as of ${fd(ld(w.ck))}</span>`:""}${hid?`<span class="stck">, ${hid} full hidden</span>`:""}</summary><table class="sect"><thead><tr><th>Day</th><th>Time</th><th>Class</th><th><span class="sr">Book or save</span></th></tr></thead><tbody>${rows.map(r=>{const lab=cleanL(r.it[4]),stt=r.nx?stTag(clsSt(p,w,r.it,r.nx)):"";
-  const bu=r.it[5]||p.reg||p.src,cs=r.nx?clsSt(p,w,r.it,r.nx):null,bk0=bkKey(p,String(r.d),r.it[2],r.it[4]),nxo=r.nx&&p.bw?nextOpen(p,w,r.it,r.nx):null,bd=nxo&&nxo.d,alOn2=bd&&(S.alerts.has(bk0+"|*")||S.alerts.has(bk0+"|"+ymd(bd))),nxs=nxo&&!(cs&&cs.k==="ns")?` <span class="st st-ns" title="When booking opens for the next date that isn't open yet">${fd(bd)} opens ${esc(opLab(nxo.o))}, <span class="cdn" data-cd="${nxo.o.getTime()}">${cdIn(nxo.o-Date.now())}</span></span>`:"",bell=bd?` <button class="sec-b bell${alOn2?" on":""}" type="button" data-alq="${p.id}|${r.i}|${bd.getFullYear()}-${bd.getMonth()+1}-${bd.getDate()}" title="${alOn2?"Alert is on. Tap to see it":"Get a phone or email alert 15 minutes before booking opens"}">${alOn2?"🔔 On":"🔔 Alert me"}</button>`:"";return`<tr><td class="nw">${DW[r.d]}</td><td class="nw">${tRange(r.it[2],r.it[3])}</td><td>${esc(lab)}${r.it[6]?`<span class="rn">${esc(rngNote(r.it))}</span>`:""}${stt}${nxs}${bell}</td><td class="nw">${r.nx?`<a class="sec-b" href="${esc(bu)}" target="_blank" rel="noopener" title="${r.it[5]?"Opens this exact class on the club's booking site":"Opens the club's booking page"}">Book ↗</a>${S.saved.has(p.id)?"":` <button class="sec-b" type="button" data-s="${p.id}">☆ Save</button>`}`:`<span class="wl">Ended</span>`}</td></tr>`}).join("")}</tbody></table></details>`}
+ return`<details class="secs"><summary>${rows.length} class time${rows.length===1?"":"s"}${S.lvl!=="any"?" for your level":""}, ${esc(span)}${w.ck||hid?`<span class="stck">${w.ck?`Spots checked ${fd(ld(w.ck))}`:""}${w.ck&&hid?", ":""}${hid?`${hid} full hidden`:""}</span>`:""}</summary>${rows.some(r=>!r.it[5])&&(p.reg||p.src)?`<p class="secn">${rows.every(r=>!r.it[5])?"No booking page for single classes. Sign up for the session:":"Classes without a Book button have no page of their own. Sign up here:"} <a href="${esc(p.reg||p.src)}" target="_blank" rel="noopener">${esc(p.reg?(p.regT||"the club's sign-up page"):"the club's website")} ↗</a></p>`:""}<table class="sect"><thead><tr><th>Day</th><th>Time</th><th>Class</th><th><span class="sr">Book or save</span></th></tr></thead><tbody>${rows.map(r=>{const lab=cleanL(r.it[4]),stt=r.nx?stTag(clsSt(p,w,r.it,r.nx)):"";
+  const bu=r.it[5]||p.reg||p.src,cs=r.nx?clsSt(p,w,r.it,r.nx):null,bk0=bkKey(p,String(r.d),r.it[2],r.it[4]),nxo=r.nx&&p.bw?nextOpen(p,w,r.it,r.nx):null,bd=nxo&&nxo.d,alOn2=bd&&(S.alerts.has(bk0+"|*")||S.alerts.has(bk0+"|"+ymd(bd))),nxs=nxo&&!(cs&&cs.k==="ns")?` <span class="st st-ns" title="When booking opens for the next date that isn't open yet">${fd(bd)} opens ${esc(opLab(nxo.o))}, <span class="cdn" data-cd="${nxo.o.getTime()}">${cdIn(nxo.o-Date.now())}</span></span>`:"",bell=bd?` <button class="sec-b bell${alOn2?" on":""}" type="button" data-alq="${p.id}|${r.i}|${bd.getFullYear()}-${bd.getMonth()+1}-${bd.getDate()}" title="${alOn2?"Alert is on. Tap to see it":"Get a phone or email alert 15 minutes before booking opens"}">${alOn2?"🔔 On":"🔔 Alert me"}</button>`:"";return`<tr><td class="nw">${DW[r.d]}</td><td class="nw">${tRange(r.it[2],r.it[3])}</td><td>${esc(lab)}${r.it[6]?`<span class="rn">${esc(rngNote(r.it))}</span>`:""}${stt}${nxs}${bell}</td><td class="nw">${r.nx?`${r.it[5]?`<a class="sec-b" href="${esc(bu)}" target="_blank" rel="noopener" title="Opens this exact class on the club's booking site">Book ↗</a>`:""}${S.saved.has(p.id)?"":` <button class="sec-b" type="button" data-s="${p.id}">☆ Save</button>`}`:`<span class="wl">Ended</span>`}</td></tr>`}).join("")}</tbody></table></details>`}
 
 const cxShort=c=>{const h=/(\d+)[ -]?(?:hrs?|hours?)/i.exec(c);return /no credits or refunds/i.test(c)?"No refunds":h?"Cancel "+h[1]+" hrs ahead":"Cancel policy in details"};
 const okLvl=p=>{const f=fit(p);return!f||f[0]!=="low"};
@@ -1323,7 +1377,7 @@ function calItems(day){const dw=String(day.getDay()),out=[];
  const keep=(p,bk,lvPass)=>S.cv==="b"?!!bk:bk?true:isTrip(p)?S.saved.has(p.id):S.saved.has(p.id)?lvPass:S.cv==="sb"?false:lvPass&&okDist(p);
  for(const p of P){const w=WK[p.id];
   if(w&&(!w.f||ld(w.f)<=day)&&(!w.t||day<=ld(w.t)))w.x.forEach((it,i)=>{if(!it[1].includes(dw)||!inR(it,day))return;const b=bkKey(p,dw,it[2],it[4]),bk=bkState(b,day);
-   const st=clsSt(p,w,it,day);if(S.hf&&!bk&&isFull(st))return;if(keep(p,bk,lvOk(it[0])))out.push({p,i,t:it[2],d:it[3],l:cleanL(it[4]),k:"cls",b,bk,st})});
+   if(sameD(day,TODAY)){const[h,m]=it[2].split(":").map(Number),e=new Date(day);e.setHours(h,m+(+it[3]||60));if(e<new Date())return}const st=clsSt(p,w,it,day);if(S.hf&&!bk&&isFull(st))return;if(keep(p,bk,lvOk(it[0])))out.push({p,i,t:it[2],d:it[3],l:cleanL(it[4]),k:"cls",b,bk,st})});
   (p.ev||[]).forEach((e,i)=>{const a=ld(e[0]),en=e[1]?ld(e[1]):a,span=(en-a)/864e5,b=p.id+"|ev|"+e[0],bk=S.booked.has(b)?"ev":"";
    const k=span<=4?(day>=a&&day<=en?(span===0?"dl":"camp"):""):(sameD(day,a)?"start":"");
    if(k&&keep(p,bk,okLvl(p)))out.push({p,e:i,l:e[2]||p.n,k,b,bk})})}
@@ -1331,6 +1385,7 @@ function calItems(day){const dw=String(day.getDay()),out=[];
 function calendar(){const mon=new Date(TODAY);mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+7*wkOff);
  let ds=[0,1,2,3,4,5,6].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
  {const dw=dwFrom(S.dys);if(dw.length)ds=ds.filter(d=>dw.includes(d.getDay()))}
+ if(wkOff===0)ds=ds.filter(d=>d>=TODAY);
  const end=new Date(mon);end.setDate(mon.getDate()+6);
  const lab=fd(mon)+" – "+(mon.getMonth()===end.getMonth()?end.getDate():fd(end))+", "+end.getFullYear();
  const noT=P.filter(p=>okLvl(p)&&okDist(p)&&okDay(p)&&!WK[p.id]&&!(p.ev||[]).length).length;
@@ -1481,7 +1536,7 @@ function courtsView(){return`<div class="lv hv"><p class="lead">Public and club 
 <p class="note">This part is coming next. Know a good court near you? Tell us and we'll add it.</p><p><button class="reg" type="button" data-fb>Suggest a court</button></p></div>`}
 const meNow=()=>{try{return me}catch(e){return null}};
 function consentTxt(){const c=ls.get("cb.consent",null);return meNow()?"Saved to your account, so your picks follow you to any device.":c==="none"?"Not saved. Your picks reset when you close this page.":c==="local"?"Saved on this device only.":"Not chosen yet."}
-function mineLinks(){const me=meNow();return`<div class="mine">${prefRow()}<div class="mrow"><div><b>Your data</b><span>${esc(consentTxt())}</span></div><button class="chip" type="button" data-consent>Change</button></div>
+function mineLinks(){const me=meNow();return`<div class="mine">${prefRow()}<div class="mrow"><div><b>Ask Courtside</b><span>Ask the AI assistant about classes and camps, or tell it your schedule and it updates your profile.</span></div><button class="chip" type="button" data-ask>Ask</button></div><div class="mrow"><div><b>Your data</b><span>${esc(consentTxt())}</span></div><button class="chip" type="button" data-consent>Change</button></div>
 <div class="mrow"><div><b>${me?"Signed in as "+esc(nameOf(me)):"Account"}</b><span>${me?"Saved programs, bookings and alerts sync across your devices.":"Create a free account to keep your picks on every device and get booking alerts."}</span></div><button class="chip" type="button" data-acct>${me?"Manage":"Sign in or create"}</button></div>
 <nav class="mlinks" aria-label="More"><a href="#levels">Level guide</a><a href="#help">How it works</a><button class="lnk" type="button" data-fb>Send feedback</button><button class="lnk" type="button" data-share>Share this app</button></nav></div>`}
 // Guided setup: a short chat that asks for preferences and applies them to filters and Best match.
@@ -1578,6 +1633,62 @@ function gFinish(){const v=G.save;ls.set("cb.gDone",new Date().toISOString().sli
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!GD.hidden)closeGuide()});
 function prefRow(){const d=ls.get("cb.gDone",null);return`<div class="mrow"><div><b>Your tennis profile</b><span>${d?esc([gSay(0),(S.base.name||"").split(",")[0],gSay(2),S.fwOn?gSay(3):"",S.pmax!=="0"?gSay(5):""].filter(Boolean).join(" · ")):"Answer 9 quick questions and the board sorts and filters for you."}</span></div><button class="chip" type="button" data-guide>${d?"Redo":"Start"}</button></div>`}
 document.addEventListener("click",e=>{if(e.target.closest("[data-guide]"))openGuide(false)});
+// Ask Courtside: free-text AI assistant (Supabase Edge Function "assistant", signed-in users, daily limit).
+// The app sends a compact digest of the board plus the user's own preferences; replies may carry actions
+// (prefs = update preferences like the guided setup, show = program cards).
+const AK=document.getElementById("ask"),aLog=document.getElementById("aLog"),aIn=document.getElementById("aIn"),aSend=document.getElementById("aSend");
+let AM=[];try{AM=JSON.parse(sessionStorage.getItem("cb.ask")||"[]")}catch(e){AM=[]}
+let aBusy=false,aLeft=null;
+const ASUG=["I'm free Tuesday evenings and Saturday mornings","Find me a drop-in class under $50 near me","Which camp is the best value for an advanced beginner?","Plan a month of classes for me under $200"];
+function digestOf(p){const d=dist(p),cut=(s,n)=>String(s||"").replace(/\s+/g," ").slice(0,n);
+ const nw=(NW[p.id]||[]).map(x=>(x.k==="deal"?"Deal: ":"News: ")+x.t).join("; ");
+ return`[${p.id}] ${cut(p.n,110)} | ${cut(p.o,70)} | ${cut(p.where,90)}${d!=null?` | ${fmtMi(d)} mi`:""} | ${cut(p.type,40)} | price ${cut(p.ppl||p.price,80)}${PP[p.id]?` (about $${PP[p.id]} a class)`:""} | ${cut(p.len,110)}${p.size&&p.size!==NL?` | ${cut(p.size,50)}`:""}
+ levels and times: ${(p.cls||[]).map(c=>cut(c[1],160)).join("; ")||"not published"}
+ notes: ${cut(p.when,220)}${nw?` | ${cut(nw,200)}`:""}${S.saved.has(p.id)?" | SAVED by the person":""}${p.reg?" | has Book link":""}`}
+function boardDigest(){const lim=Math.max(+S.maxd||9999,60);
+ return P.filter(p=>isTrip(p)||(dist(p)!=null&&dist(p)<=lim)||S.saved.has(p.id)).map(digestOf).join("\n")}
+function prefTxt(){return[`level ${S.lvl}`,`home base ${S.base.name||"not set"}`,`travel ${S.maxd==="0"?"any distance":S.maxd+" mi"}`,`free times ${S.fwOn?gSay(3):"any"}`,`types ${gSay(4)}`,`budget ${gSay(5)}`,`matters most ${gSay(6)}`,`goals ${gSay(7)}`].join("; ")}
+function aCard(id){const p=P.find(x=>x.id===id);if(!p)return"";const d=dist(p),sv=S.saved.has(p.id);
+ return`<div class="acard"><b>${esc(p.o)}</b><span>${esc(p.n)}</span><small>${[d!=null?fmtMi(d)+" mi":"",p.ppl&&p.ppl!==NL?p.ppl:""].filter(Boolean).map(esc).join(" · ")}</small><div class="acb"><button type="button" class="chip" data-ado="${esc(p.id)}">Details</button><button type="button" class="chip" data-asv="${esc(p.id)}" aria-pressed="${sv}">${sv?"★ Saved":"☆ Save"}</button>${p.reg?`<a class="chip" href="${esc(p.reg)}" target="_blank" rel="noopener">Book ↗</a>`:""}</div></div>`}
+function aDraw(){const me0=meNow();let h="";
+ if(!AM.length)h+=`<div class="gb bot">Hi! Ask me anything about classes, drop-ins, coaches or camps on the board, or just tell me about your tennis and I'll update your preferences.${me0?"":"<small>Sign in first: the assistant is free for members, with a daily limit.</small>"}</div>`;
+ for(const m of AM){if(m.r==="user")h+=`<div class="gb me2">${esc(m.t)}</div>`;else h+=`<div class="gb bot">${esc(m.t).replace(/\n/g,"<br>")}${m.ch?`<small>✓ Updated your ${esc(m.ch)}</small>`:""}${m.ids&&m.ids.length?`<div class="acards">${m.ids.map(aCard).join("")}</div>`:""}</div>`}
+ if(aBusy)h+=`<div class="gb bot typ">•••</div>`;
+ if(!me0)h+=`<div class="gnav"><button type="button" class="gnext" data-acct>Sign in or create a free account</button></div>`;
+ else if(!AM.length)h+=`<div class="asug">${ASUG.map(s=>`<button type="button" class="chip" data-asug>${esc(s)}</button>`).join("")}</div>`;
+ aLog.innerHTML=h;aLog.scrollTop=aLog.scrollHeight;aIn.disabled=aSend.disabled=!me0||aBusy;
+ document.getElementById("aLeft").textContent=aLeft!=null?`${aLeft} left today`:""}
+function openAsk(){AK.hidden=false;document.body.style.overflow="hidden";aDraw();if(meNow())aIn.focus()}
+function closeAsk(){AK.hidden=true;document.body.style.overflow="";render()}
+async function findTown(q){const t=q.toLowerCase(),b=BASES.find(x=>x[1].toLowerCase().includes(t.split(",")[0].trim())||t.includes(x[1].split(",")[0].toLowerCase()));if(b)return{k:b[0],name:b[1],lat:b[2],lon:b[3]};
+ try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&language=en&format=json&countryCode=US&name="+encodeURIComponent(q.split(",")[0].trim()));const J=await r.json();const st=(q.split(",")[1]||"").trim().toUpperCase();
+  const L=(J.results||[]).map(g=>({g,ab:Object.keys(STN).find(k=>STN[k]===g.admin1)}));const h=L.find(x=>st&&(x.ab===st||(STN[st]||"")===x.g.admin1))||L[0];
+  return h?{k:"town",name:(h.g.name+(h.ab?", "+h.ab:"")).slice(0,60),lat:+h.g.latitude.toFixed(4),lon:+h.g.longitude.toFixed(4)}:null}catch(e){return null}}
+async function applyAI(a){const ch=[];
+ if(a.level){S.lvl=a.level;ch.push("level")}if(a.max_miles){S.maxd=a.max_miles;ch.push("travel distance")}
+ if(a.free_times&&a.free_times.length){GS[3].set(a.free_times);ch.push("free times")}if(a.class_types){S.ty=a.class_types;ch.push("class types")}
+ if(a.max_price){S.pmax=a.max_price;ch.push("budget")}if(a.priorities){GS[6].set(a.priorities.length?a.priorities:["bal"]);ch.push("Best match priorities")}
+ if(a.goals){S.goal=a.goals;ch.push("goals")}
+ if(a.home_base){const b=await findTown(a.home_base);if(b){S.base=b;ch.push("home base")}}
+ if(ch.length){if(!ls.get("cb.gDone",null))ls.set("cb.gDone",new Date().toISOString().slice(0,10));memo.clear();persist();baseUI()}return ch}
+async function askSend(t){t=t.trim().slice(0,1500);if(!t||aBusy||!sb||!meNow())return;AM.push({r:"user",t});aBusy=true;aIn.value="";aDraw();
+ let rep={r:"assistant",t:""};
+ try{const{data,error}=await sb.functions.invoke("assistant",{body:{messages:AM.filter(m=>!m.err).slice(-12).map(m=>({role:m.r,text:m.t})),board:boardDigest(),prefs:prefTxt(),today:new Date().toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}});
+  if(error){let m="";try{const j=await error.context.json();m=j.msg||""}catch(e){}throw new Error(m||"Couldn't reach the assistant. Check your connection and try again.")}
+  rep.t=data.text||"";aLeft=data.left??aLeft;const ch=[];for(const a of data.actions||[]){if(a.type==="prefs")ch.push(...await applyAI(a));if(a.type==="show")rep.ids=[...new Set([...(rep.ids||[]),...a.ids])].slice(0,6)}
+  if(ch.length)rep.ch=[...new Set(ch)].join(", ")}
+ catch(e){rep={r:"assistant",t:e.message||"Something went wrong.",err:1}}
+ aBusy=false;AM.push(rep);
+ try{sessionStorage.setItem("cb.ask",JSON.stringify(AM.slice(-30)))}catch(e){}aDraw();if(meNow())aIn.focus()}
+document.getElementById("aF").addEventListener("submit",e=>{e.preventDefault();askSend(aIn.value)});
+aIn.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askSend(aIn.value)}});
+AK.addEventListener("click",e=>{if(e.target.closest("[data-aclose]")){closeAsk();return}
+ if(e.target.closest("[data-aclear]")){AM=[];sessionStorage.removeItem("cb.ask");aDraw();return}
+ const s=e.target.closest("[data-asug]");if(s){askSend(s.textContent);return}
+ const sv=e.target.closest("[data-asv]");if(sv){const id=sv.dataset.asv;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);persist();aDraw();return}
+ const d=e.target.closest("[data-ado]");if(d){const p=P.find(x=>x.id===d.dataset.ado);if(!p)return;lastFocus=d;sheetBody.innerHTML=card(p,true,true);sheet.hidden=false;sheet.querySelector(".x").focus()}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!AK.hidden&&sheet.hidden)closeAsk()});
+document.addEventListener("click",e=>{if(e.target.closest("[data-ask]"))openAsk()});
 const cs=document.getElementById("consent");
 function openConsent(){const c=ls.get("cb.consent",null);
  document.getElementById("cLvl").value=S.lvl.split(" ")[0];const bs=document.getElementById("cBase");bs.innerHTML=BASES.map(b=>`<option value="${b[0]}">${esc(b[1])}</option>`).join("");bs.value=BASES.some(b=>b[0]===S.base.k)?S.base.k:"nu";
@@ -1675,7 +1786,7 @@ function applySt(J){let n=0;
   if(!w.t||v.after<w.t){w.t=v.after;n++}const note=`No classes posted after ${ld(v.after).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}, so booking alerts for later dates are on hold.`;
   if(q&&!String(q.when).includes("No classes posted after"))q.when=note+" "+q.when}
  return n}
-fetch("status.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(J=>{if(J&&applySt(J)){if(typeof memo!=="undefined")memo.clear();render()}}).catch(()=>{});
+fetch("../status.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(J=>{if(J&&applySt(J)){if(typeof memo!=="undefined")memo.clear();render()}}).catch(()=>{});
 function applyRemote(d){if(!d)return;
  if(Array.isArray(d.saved))S.saved=new Set([...S.saved,...d.saved.filter(x=>typeof x==="string")]);
  if(Array.isArray(d.booked))S.booked=new Set([...S.booked,...d.booked.filter(x=>typeof x==="string")].slice(0,500));
